@@ -1,0 +1,689 @@
+{
+  "$defs": {
+    "Assessment": {
+      "additionalProperties": false,
+      "description": "A versioned interpretation of one anchor in one immutable frame.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "assessment",
+          "default": "assessment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Id"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "applicability": {
+          "default": "undetermined",
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "undetermined"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "observations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/Review",
+          "default": {
+            "schema_version": "0.1",
+            "status": "unreviewed",
+            "reviewer": null,
+            "reviewed_at": null,
+            "note": ""
+          }
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "frame_id",
+        "rubric_version",
+        "run_id"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "AssessmentCitation": {
+      "additionalProperties": false,
+      "description": "An evidence link to its exact source and current citation eligibility.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Anchor Id"
+        },
+        "relation": {
+          "title": "Relation",
+          "type": "string"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        }
+      },
+      "required": [
+        "id",
+        "anchor_id",
+        "relation",
+        "citation_eligibility"
+      ],
+      "title": "AssessmentCitation",
+      "type": "object"
+    },
+    "AssessmentFrameChoice": {
+      "additionalProperties": false,
+      "description": "One retained frame selected by the inquiry.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "rubric_version": {
+          "title": "Rubric Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "rubric_version"
+      ],
+      "title": "AssessmentFrameChoice",
+      "type": "object"
+    },
+    "AssessmentHistoryEntry": {
+      "additionalProperties": false,
+      "description": "One retained judgment and enough metadata to inspect or review it.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "assessment": {
+          "$ref": "#/$defs/Assessment"
+        },
+        "assessor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Assessor"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Created At"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/AssessmentCitation"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "reviewable": {
+          "title": "Reviewable",
+          "type": "boolean"
+        },
+        "revisable": {
+          "title": "Revisable",
+          "type": "boolean"
+        },
+        "claim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Claim"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authored_inquiry_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Authored Inquiry Id"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "assessment",
+        "assessor",
+        "created_at",
+        "citations",
+        "reviewable",
+        "revisable",
+        "claim",
+        "authored_inquiry_id"
+      ],
+      "title": "AssessmentHistoryEntry",
+      "type": "object"
+    },
+    "AssessmentPassageChoice": {
+      "additionalProperties": false,
+      "description": "A selected passage whose replay status has been observed.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "start",
+        "end",
+        "citation_eligibility"
+      ],
+      "title": "AssessmentPassageChoice",
+      "type": "object"
+    },
+    "AssessmentPositionChoice": {
+      "additionalProperties": false,
+      "description": "A position in the exact frame being assessed.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "definition",
+        "scope"
+      ],
+      "title": "AssessmentPositionChoice",
+      "type": "object"
+    },
+    "CitationEligibility": {
+      "enum": [
+        "unchecked",
+        "verified",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "An attributed claim anchored to an immutable quotation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "claim",
+          "default": "claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "claim_type": {
+          "enum": [
+            "empirical",
+            "causal",
+            "predictive",
+            "normative",
+            "definitional"
+          ],
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "speaker": {
+          "minLength": 1,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "attribution": {
+          "default": "unknown",
+          "enum": [
+            "author",
+            "quoted",
+            "unknown"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "claim_type",
+        "speaker"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Engagement": {
+      "enum": [
+        "substantive",
+        "mentions",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "description": "Independent state, stance, engagement, and assessor confidence.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "minLength": 1,
+          "title": "Position Key",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/State",
+          "default": "not_assessed"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance",
+          "default": "unspecified"
+        },
+        "engagement": {
+          "$ref": "#/$defs/Engagement",
+          "default": "unspecified"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "expressed_uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expressed Uncertainty"
+        },
+        "assessor_confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "position_key"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "description": "Human review provenance; unreviewed never silently means approved.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "default": "unreviewed",
+          "enum": [
+            "unreviewed",
+            "approved",
+            "rejected",
+            "changes_requested"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Stance": {
+      "enum": [
+        "endorses",
+        "rejects",
+        "mixed",
+        "neutral",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "State": {
+      "enum": [
+        "observed",
+        "not_observed",
+        "not_applicable",
+        "not_assessed",
+        "abstained",
+        "conflicting"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exact inquiry choices and a bounded page of assessments for a chosen pair.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "passages": {
+      "items": {
+        "$ref": "#/$defs/AssessmentPassageChoice"
+      },
+      "title": "Passages",
+      "type": "array"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/AssessmentFrameChoice"
+      },
+      "title": "Frames",
+      "type": "array"
+    },
+    "positions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AssessmentPositionChoice"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "current": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AssessmentHistoryEntry"
+      },
+      "title": "Current",
+      "type": "array"
+    },
+    "historical": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AssessmentHistoryEntry"
+      },
+      "title": "Historical",
+      "type": "array"
+    },
+    "ambiguous": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/AssessmentHistoryEntry"
+      },
+      "title": "Ambiguous",
+      "type": "array"
+    },
+    "offset": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "total": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "passages",
+    "frames"
+  ],
+  "title": "LiveAssessmentContext",
+  "type": "object"
+}

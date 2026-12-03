@@ -1,0 +1,21 @@
+{
+  "additionalProperties": false,
+  "description": "Bound the entire HTML file without omitting any selected inquiry data.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "max_bytes": {
+      "default": 8388608,
+      "exclusiveMinimum": 0,
+      "maximum": 8388608,
+      "title": "Max Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "ViewerLimits",
+  "type": "object"
+}

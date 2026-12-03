@@ -1,0 +1,125 @@
+{
+  "$defs": {
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "description": "An editorial target for one frame position.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "minLength": 1,
+          "title": "Position Key",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "position_key",
+        "value"
+      ],
+      "title": "Target",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An explicit editorial intention, never a truth or quality score.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "policy",
+      "default": "policy",
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "frame_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "document_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Document Ids",
+      "type": "array"
+    },
+    "metric": {
+      "default": "position_coverage",
+      "enum": [
+        "position_coverage",
+        "attention_share"
+      ],
+      "title": "Metric",
+      "type": "string"
+    },
+    "denominator": {
+      "const": "assessed_anchors",
+      "default": "assessed_anchors",
+      "title": "Denominator",
+      "type": "string"
+    },
+    "exclusions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclusions",
+      "type": "array"
+    },
+    "targets": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "authority": {
+      "minLength": 1,
+      "title": "Authority",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "frame_id",
+    "authority",
+    "rationale"
+  ],
+  "title": "Policy",
+  "type": "object"
+}

@@ -1,0 +1,56 @@
+{
+  "additionalProperties": false,
+  "description": "An attributed claim anchored to an immutable quotation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "claim",
+      "default": "claim",
+      "title": "Kind",
+      "type": "string"
+    },
+    "anchor_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Anchor Id",
+      "type": "string"
+    },
+    "claim_type": {
+      "enum": [
+        "empirical",
+        "causal",
+        "predictive",
+        "normative",
+        "definitional"
+      ],
+      "title": "Claim Type",
+      "type": "string"
+    },
+    "speaker": {
+      "minLength": 1,
+      "title": "Speaker",
+      "type": "string"
+    },
+    "attribution": {
+      "default": "unknown",
+      "enum": [
+        "author",
+        "quoted",
+        "unknown"
+      ],
+      "title": "Attribution",
+      "type": "string"
+    }
+  },
+  "required": [
+    "anchor_id",
+    "claim_type",
+    "speaker"
+  ],
+  "title": "Claim",
+  "type": "object"
+}

@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "AxisCoverage": {
+      "additionalProperties": false,
+      "description": "One declared dimension and its explicit participation in links.",
+      "properties": {
+        "axis": {
+          "enum": [
+            "property",
+            "process",
+            "perspective"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "linked": {
+          "title": "Linked",
+          "type": "integer"
+        },
+        "unlinked": {
+          "title": "Unlinked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axis",
+        "total",
+        "linked",
+        "unlinked"
+      ],
+      "title": "AxisCoverage",
+      "type": "object"
+    },
+    "CoordinateCoverage": {
+      "additionalProperties": false,
+      "description": "Exact declared coordinates over one pair or triple denominator.",
+      "properties": {
+        "axes": {
+          "items": {
+            "enum": [
+              "property",
+              "process",
+              "perspective"
+            ],
+            "type": "string"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "relationships": {
+          "title": "Relationships",
+          "type": "integer"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "integer"
+        },
+        "possible": {
+          "title": "Possible",
+          "type": "integer"
+        },
+        "unobserved": {
+          "title": "Unobserved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axes",
+        "relationships",
+        "observed",
+        "possible",
+        "unobserved"
+      ],
+      "title": "CoordinateCoverage",
+      "type": "object"
+    },
+    "InterchangeAnalysis": {
+      "additionalProperties": false,
+      "description": "Coverage over a single validated, content-identified P3IF graph.",
+      "properties": {
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "semantic_sha256": {
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/AxisCoverage"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "spaces": {
+          "items": {
+            "$ref": "#/$defs/CoordinateCoverage"
+          },
+          "title": "Spaces",
+          "type": "array"
+        },
+        "strength": {
+          "$ref": "#/$defs/MetricCoverage"
+        },
+        "confidence": {
+          "$ref": "#/$defs/MetricCoverage"
+        },
+        "relationship_count": {
+          "title": "Relationship Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "framework_id",
+        "semantic_sha256",
+        "axes",
+        "spaces",
+        "strength",
+        "confidence",
+        "relationship_count"
+      ],
+      "title": "InterchangeAnalysis",
+      "type": "object"
+    },
+    "MetricCoverage": {
+      "additionalProperties": false,
+      "description": "Field presence and reported values for one relationship measurement.",
+      "properties": {
+        "omitted": {
+          "title": "Omitted",
+          "type": "integer"
+        },
+        "null": {
+          "title": "Null",
+          "type": "integer"
+        },
+        "missing": {
+          "title": "Missing",
+          "type": "integer"
+        },
+        "zero": {
+          "title": "Zero",
+          "type": "integer"
+        },
+        "nonzero": {
+          "title": "Nonzero",
+          "type": "integer"
+        },
+        "reported": {
+          "title": "Reported",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "omitted",
+        "null",
+        "missing",
+        "zero",
+        "nonzero",
+        "reported"
+      ],
+      "title": "MetricCoverage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public sparse-method output bound to a verified private import identity.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Import Id",
+      "type": "string"
+    },
+    "analysis": {
+      "$ref": "#/$defs/InterchangeAnalysis"
+    }
+  },
+  "required": [
+    "import_id",
+    "analysis"
+  ],
+  "title": "P3IFAnalysis",
+  "type": "object"
+}

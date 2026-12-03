@@ -1,0 +1,88 @@
+.anchor-authoring {
+  min-width: 0;
+}
+.anchor-authoring h3 {
+  margin: 0 0 .2rem;
+}
+.anchor-authoring label {
+  display: grid;
+  gap: .24rem;
+  min-width: 0;
+}
+.anchor-authoring-open, .anchor-authoring-bounds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .5rem;
+  margin-block: .65rem .35rem;
+}
+.anchor-authoring-bounds {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+.anchor-authoring input {
+  min-width: 0;
+  width: 100%;
+  font-family: var(--mono, monospace);
+}
+.anchor-authoring .facts {
+  font-size: .79rem;
+  overflow-wrap: anywhere;
+}
+.anchor-authoring .facts dd {
+  font-family: var(--mono, monospace);
+}
+.anchor-authoring-range, .anchor-authoring-status {
+  margin-block: .3rem;
+  font-size: .82rem;
+}
+.anchor-authoring-status:empty {
+  margin: 0;
+}
+.anchor-authoring-excerpt {
+  width: 100%;
+  min-height: 8rem;
+  max-height: 22rem;
+  padding: .65rem .72rem;
+  border: 1px solid var(--dark-rule, #6d7b5c);
+  border-radius: 4px;
+  background: var(--panel, #fffdf6);
+  color: var(--ink, #192b23);
+  resize: vertical;
+  font: .82rem/1.5 var(--mono, monospace);
+  tab-size: 4;
+}
+.anchor-authoring-excerpt::selection, .anchor-authoring-preview::selection {
+  color: var(--ink, #192b23);
+  background: #f3d78c;
+}
+.anchor-authoring-span {
+  margin-block-start: .7rem;
+  border-block-start: 1px solid var(--rule, #a8af98);
+  padding-block-start: .15rem;
+}
+.anchor-authoring-preview {
+  max-height: 12rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.anchor-authoring-saved {
+  display: grid;
+  gap: .12rem;
+  overflow-wrap: anywhere;
+  background: var(--tint, #ebece0);
+  border-inline-start: 3px solid var(--accent, #426249);
+  margin-top: .4rem;
+  padding: .35rem .55rem;
+}
+@media (max-width: 560px) {
+  .anchor-authoring-open {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anchor-authoring-bounds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .anchor-authoring-open button, .anchor-authoring-bounds button {
+    justify-self: start;
+  }
+}

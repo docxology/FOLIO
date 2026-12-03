@@ -1,0 +1,187 @@
+{
+  "$defs": {
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionNotes": {
+      "items": {
+        "$ref": "#/$defs/ActionText"
+      },
+      "maxItems": 128,
+      "type": "array"
+    },
+    "ActionStatus": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "OutcomeObservation": {
+      "additionalProperties": false,
+      "description": "An observation and implication for one of an action's alternatives.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "observation": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "observation",
+        "implication"
+      ],
+      "title": "OutcomeObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An immutable observed outcome with a validated historical review snapshot.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "key": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "revision_of": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision Of"
+    },
+    "summary": {
+      "$ref": "#/$defs/ActionText"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/OutcomeObservation"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "title": "Observations",
+      "type": "array"
+    },
+    "evidence_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Evidence Ids",
+      "type": "array"
+    },
+    "review_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "title": "Review Ids",
+      "type": "array"
+    },
+    "limitations": {
+      "$ref": "#/$defs/ActionNotes",
+      "default": []
+    },
+    "author": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "recorded_at": {
+      "format": "date-time",
+      "title": "Recorded At",
+      "type": "string"
+    },
+    "kind": {
+      "const": "inquiry_action_outcome",
+      "default": "inquiry_action_outcome",
+      "title": "Kind",
+      "type": "string"
+    },
+    "action_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Id",
+      "type": "string"
+    },
+    "review_status_at_recording": {
+      "$ref": "#/$defs/ActionStatus"
+    }
+  },
+  "required": [
+    "key",
+    "version",
+    "summary",
+    "observations",
+    "evidence_ids",
+    "author",
+    "recorded_at",
+    "action_id",
+    "review_status_at_recording"
+  ],
+  "title": "InquiryActionOutcome",
+  "type": "object"
+}

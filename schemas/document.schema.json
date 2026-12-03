@@ -1,0 +1,99 @@
+{
+  "$defs": {
+    "ParserProvenance": {
+      "additionalProperties": false,
+      "description": "The complete extraction policy bound into a document's identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "none",
+          "default": "none",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "newline_policy": {
+          "const": "preserve",
+          "default": "preserve",
+          "title": "Newline Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ParserProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Bind original bytes, exact extracted text, provenance, and revision lineage.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "document",
+      "default": "document",
+      "title": "Kind",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "text_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Text Sha256",
+      "type": "string"
+    },
+    "parser": {
+      "$ref": "#/$defs/ParserProvenance"
+    },
+    "revision_of": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision Of"
+    }
+  },
+  "required": [
+    "source_sha256",
+    "text_sha256",
+    "parser"
+  ],
+  "title": "Document",
+  "type": "object"
+}

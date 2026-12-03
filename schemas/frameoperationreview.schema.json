@@ -1,0 +1,59 @@
+{
+  "$defs": {
+    "ReviewDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An independently retained acceptance or rejection of one operation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ReviewDecision"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "title": "Reviewer",
+      "type": "string"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "kind": {
+      "const": "frame_operation_review",
+      "default": "frame_operation_review",
+      "title": "Kind",
+      "type": "string"
+    },
+    "operation_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Operation Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "reviewer",
+    "rationale",
+    "reviewed_at",
+    "operation_id"
+  ],
+  "title": "FrameOperationReview",
+  "type": "object"
+}

@@ -1,0 +1,713 @@
+{
+  "$defs": {
+    "CitationEligibility": {
+      "enum": [
+        "unchecked",
+        "verified",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "Engagement": {
+      "enum": [
+        "substantive",
+        "mentions",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Evidence access and relevance, separate from an assessor's stance.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "evidence",
+          "default": "evidence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "claim_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Id"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "relation": {
+          "default": "contextual",
+          "enum": [
+            "support",
+            "challenge",
+            "mixed",
+            "contextual"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "access": {
+          "default": "not_checked",
+          "enum": [
+            "available",
+            "unavailable",
+            "not_checked"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "verified",
+            "unverified",
+            "failed"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "directness": {
+          "default": "unspecified",
+          "minLength": 1,
+          "title": "Directness",
+          "type": "string"
+        },
+        "scope_match": {
+          "default": "unspecified",
+          "minLength": 1,
+          "title": "Scope Match",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "dependency_clusters": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependency Clusters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "locator"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Freshness": {
+      "enum": [
+        "current",
+        "stale",
+        "ambiguous"
+      ],
+      "type": "string"
+    },
+    "PolicyResult": {
+      "additionalProperties": false,
+      "description": "A policy comparison labeled as editorial intention only.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "interpretation": {
+          "const": "editorial_intention",
+          "default": "editorial_intention",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "applied_exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Exclusions",
+          "type": "array"
+        },
+        "excluded_anchors": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Excluded Anchors",
+          "type": "array"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TargetResult"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "policy_id",
+        "name",
+        "available"
+      ],
+      "title": "PolicyResult",
+      "type": "object"
+    },
+    "PositionSummary": {
+      "additionalProperties": false,
+      "description": "Deduplicated current anchors and explicitly separate historical/missing states.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "assessed_anchors": {
+          "title": "Assessed Anchors",
+          "type": "integer"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "integer"
+        },
+        "not_observed": {
+          "title": "Not Observed",
+          "type": "integer"
+        },
+        "not_assessed": {
+          "title": "Not Assessed",
+          "type": "integer"
+        },
+        "abstained": {
+          "title": "Abstained",
+          "type": "integer"
+        },
+        "not_applicable": {
+          "title": "Not Applicable",
+          "type": "integer"
+        },
+        "conflicting": {
+          "title": "Conflicting",
+          "type": "integer"
+        },
+        "current_anchors": {
+          "title": "Current Anchors",
+          "type": "integer"
+        },
+        "historical_cells": {
+          "title": "Historical Cells",
+          "type": "integer"
+        },
+        "ambiguous_cells": {
+          "title": "Ambiguous Cells",
+          "type": "integer"
+        },
+        "position_coverage": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Position Coverage"
+        },
+        "attention_share": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attention Share"
+        },
+        "stance_counts": {
+          "items": {
+            "$ref": "#/$defs/StanceCount"
+          },
+          "title": "Stance Counts",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "dependency_clusters": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependency Clusters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key",
+        "assessed_anchors",
+        "observed",
+        "not_observed",
+        "not_assessed",
+        "abstained",
+        "not_applicable",
+        "conflicting",
+        "current_anchors",
+        "historical_cells",
+        "ambiguous_cells",
+        "position_coverage",
+        "attention_share",
+        "stance_counts",
+        "evidence_ids",
+        "dependency_clusters"
+      ],
+      "title": "PositionSummary",
+      "type": "object"
+    },
+    "ReportCell": {
+      "additionalProperties": false,
+      "description": "One attributable position judgment with its original quotation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "assessment_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/State"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance"
+        },
+        "engagement": {
+          "$ref": "#/$defs/Engagement"
+        },
+        "review": {
+          "$ref": "#/$defs/Review"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "undetermined"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "freshness": {
+          "$ref": "#/$defs/Freshness"
+        },
+        "freshness_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Freshness Reasons",
+          "type": "array"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility",
+          "default": "unchecked"
+        },
+        "citation_reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Citation Reasons",
+          "type": "array"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "expressed_uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expressed Uncertainty"
+        },
+        "assessor_confidence": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assessor Confidence"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "document_id",
+        "frame_id",
+        "assessment_id",
+        "position_key",
+        "quote",
+        "state",
+        "stance",
+        "engagement",
+        "review",
+        "applicability",
+        "freshness"
+      ],
+      "title": "ReportCell",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "description": "Human review provenance; unreviewed never silently means approved.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "default": "unreviewed",
+          "enum": [
+            "unreviewed",
+            "approved",
+            "rejected",
+            "changes_requested"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "Stance": {
+      "enum": [
+        "endorses",
+        "rejects",
+        "mixed",
+        "neutral",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "StanceCount": {
+      "additionalProperties": false,
+      "description": "A stance count with no implied evidence or truth judgment.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "stance",
+        "count"
+      ],
+      "title": "StanceCount",
+      "type": "object"
+    },
+    "State": {
+      "enum": [
+        "observed",
+        "not_observed",
+        "not_applicable",
+        "not_assessed",
+        "abstained",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "TargetResult": {
+      "additionalProperties": false,
+      "description": "Measured editorial deviation; unavailable results retain missing values.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "number"
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual"
+        },
+        "deviation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deviation"
+        },
+        "denominator": {
+          "title": "Denominator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position_key",
+        "target",
+        "actual",
+        "deviation",
+        "denominator"
+      ],
+      "title": "TargetResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An inquiry audit without any scalar truth or quality score.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "report",
+      "default": "report",
+      "title": "Kind",
+      "type": "string"
+    },
+    "cells": {
+      "items": {
+        "$ref": "#/$defs/ReportCell"
+      },
+      "title": "Cells",
+      "type": "array"
+    },
+    "summaries": {
+      "items": {
+        "$ref": "#/$defs/PositionSummary"
+      },
+      "title": "Summaries",
+      "type": "array"
+    },
+    "policies": {
+      "items": {
+        "$ref": "#/$defs/PolicyResult"
+      },
+      "title": "Policies",
+      "type": "array"
+    },
+    "total_assessments": {
+      "title": "Total Assessments",
+      "type": "integer"
+    },
+    "current_assessments": {
+      "title": "Current Assessments",
+      "type": "integer"
+    },
+    "historical_assessments": {
+      "title": "Historical Assessments",
+      "type": "integer"
+    },
+    "ambiguous_assessments": {
+      "title": "Ambiguous Assessments",
+      "type": "integer"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "cells",
+    "summaries",
+    "policies",
+    "total_assessments",
+    "current_assessments",
+    "historical_assessments",
+    "ambiguous_assessments"
+  ],
+  "title": "Report",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "P3IFChangeKind": {
+      "enum": [
+        "framework",
+        "property",
+        "process",
+        "perspective",
+        "relationship"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Address one genuine event in a directional pair of retained imports.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Import Id",
+      "type": "string"
+    },
+    "after_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Import Id",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/P3IFChangeKind"
+    },
+    "event_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Event Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "before_import_id",
+    "after_import_id",
+    "kind",
+    "event_id"
+  ],
+  "title": "P3IFChangeEvidenceRequest",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "A nonempty half-open span measured in Python Unicode code points.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "anchor",
+          "default": "anchor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "title": "Suffix",
+          "type": "string"
+        },
+        "offset_unit": {
+          "const": "unicode_codepoint",
+          "default": "unicode_codepoint",
+          "title": "Offset Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A newly recorded exact quotation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "anchor_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Anchor Id",
+      "type": "string"
+    },
+    "anchor": {
+      "$ref": "#/$defs/Anchor"
+    }
+  },
+  "required": [
+    "anchor_id",
+    "anchor"
+  ],
+  "title": "AnchorReceipt",
+  "type": "object"
+}

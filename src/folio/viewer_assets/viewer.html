@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Read-only offline FOLIO inquiry, exact passages and attributable assessment history.">
+  <meta http-equiv="Content-Security-Policy" content="$FOLIO_CSP">
+  <title>FOLIO inquiry</title>
+  <style>$FOLIO_CSS</style>
+</head>
+<body>
+  <a class="skip" href="#comparison">Skip to comparison</a>
+  <div class="page">
+    <header class="masthead">
+      <p class="wordmark">FOLIO <span>Inquiry library</span></p>
+      <label class="theme-control">Theme<select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </header>
+    <main>
+      <section class="introduction" aria-labelledby="inquiry-name">
+        <p class="eyebrow">Read-only offline export</p>
+        <h1 id="inquiry-name">Inquiry</h1>
+        <p id="inquiry-question" class="question"></p>
+        <p id="inquiry-definition" class="reading"></p>
+        <p id="universe" class="muted"></p>
+        <details id="inquiry-context"><summary>Inquiry scope and identity</summary><div id="inquiry-metadata"></div></details>
+      </section>
+      <section id="comparison" aria-labelledby="comparison-heading" tabindex="-1">
+        <div class="section-heading"><h2 id="comparison-heading">Passage comparison</h2><p id="result-count" role="status" aria-live="polite"></p></div>
+        <div id="first-result" class="first-result" hidden><p id="first-result-context" class="muted"></p><p id="first-result-quote" class="quote-preview"></p><button id="inspect-first" class="primary" type="button">Inspect first result</button></div>
+        <nav class="reading-tools" aria-label="Reading shortcuts"><a href="#gaps-heading">Source gaps</a><a href="#ledger-heading">History</a></nav>
+        <details id="filter-panel" open><summary>Filters <span id="filter-summary"></span></summary><form id="filters" aria-label="Filter passage comparison">
+          <label>Document<select id="filter-document"><option value="">All documents</option></select></label>
+          <label>Frame<select id="filter-frame"><option value="">All frames</option></select></label>
+          <label>State<select id="filter-state"><option value="">All states</option></select></label>
+          <label>Freshness<select id="filter-freshness"><option value="">All freshness</option><option value="current">Current</option><option value="stale">Historical / stale</option><option value="ambiguous">Ambiguous</option><option value="none">No assessment</option></select></label>
+          <button type="reset" id="reset-filters">Reset filters</button>
+        </form></details>
+        <details class="legend"><summary>State legend and reading rules</summary><dl id="legend"></dl><p>Stance, engagement, evidence access, assessor confidence and attributed review remain separate. The reviewer field records attribution. A state is an interpretation within its frame. Historical and ambiguous records remain visible. Missingness is never a zero or a truth score.</p></details>
+        <div id="comparison-results" class="paged-results" role="region" aria-label="Passage results" tabindex="-1"></div>
+        <nav id="pagination" class="pagination" aria-label="Comparison pages"><button id="previous-page" type="button">Previous</button><span id="page-number" role="status" aria-live="polite"></span><button id="next-page" type="button">Next</button></nav>
+        <noscript><p class="notice"><span class="reading">This export needs JavaScript to filter and inspect the embedded inquiry. The file contains no network dependencies.</span></p></noscript>
+      </section>
+      <section aria-labelledby="agenda-heading"><h2 id="agenda-heading">Reading and review agenda</h2><p class="reading">Administrative work projected from this snapshot. The order gives no scientific rank and proposes no experiments.</p><div id="agenda-results"></div></section>
+      <section aria-labelledby="gaps-heading"><h2 id="gaps-heading">Source coverage and gaps</h2><p class="reading">Gaps refer to the selected inquiry universe. Text outside selected passages and selected passages without a current assessment are listed separately.</p><div id="source-gaps"></div></section>
+      <section aria-labelledby="ledger-heading"><h2 id="ledger-heading">Actions and accountable history</h2><p class="reading">Proposals, independent decisions and recorded outcomes remain separate. Recording an outcome does not execute an action or imply its approval.</p><div id="action-ledger"></div></section>
+      <section aria-labelledby="policy-heading"><h2 id="policy-heading">Editorial policy comparisons</h2><p class="reading">Targets express editorial intention. Denominators and exclusions belong to each policy; these comparisons do not measure truth or quality.</p><div id="policies"></div></section>
+      <section aria-labelledby="sources-heading"><h2 id="sources-heading">Retained sources</h2><p class="reading">Exact extracted Unicode text is embedded below. Source text and imported metadata are read-only data.</p><div id="sources"></div></section>
+      <section aria-labelledby="audit-heading"><h2 id="audit-heading">Inspection notes</h2><div id="issues"></div><details><summary>Inspection limits and record counts</summary><div id="inspection-limits"></div></details></section>
+    </main>
+    <footer><p>FOLIO · Immutable records, explicit inquiry.</p><p id="export-identity" class="identity"></p><p>This file contains the selected inquiry snapshot. It does not refresh after workspace changes.</p></footer>
+  </div>
+  <dialog id="cell-dialog" aria-labelledby="detail-heading"><div class="dialog-top"><button id="close-dialog" type="button" autofocus><span aria-hidden="true">×</span> Close inspection</button><p>Read-only inspection</p></div><div class="dialog-body"><h2 id="detail-heading">Passage inspection</h2><div id="cell-detail"></div></div></dialog>
+  <script id="folio-data" type="application/json">$FOLIO_DATA</script>
+  <div id="folio-supplement" hidden>$FOLIO_SUPPLEMENT</div>
+  <script>$FOLIO_JS</script>
+</body>
+</html>

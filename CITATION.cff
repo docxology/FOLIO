@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Cite the paper for the methods and evaluation. Cite the software and exact source revision for computational use."
+type: software
+title: "FOLIO: Frame-Oriented Library of Inquiry Objects"
+version: 0.3.0
+date-released: "2026-11-06"
+authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: "Active Inference Institute"
+    orcid: "https://orcid.org/0000-0001-6232-9096"
+repository-code: "https://github.com/docxology/FOLIO"
+abstract: "A local-first inquiry library that binds exact quotations to versioned source representations and records the scope, evidence and review history of each assessment."
+license-url: "https://github.com/docxology/FOLIO/blob/main/LICENSE"
+keywords:
+  - exact citation
+  - provenance
+  - scholarly annotation
+  - P3IF
+preferred-citation:
+  type: unpublished
+  title: "FOLIO for Exact Citation and Traceable Review"
+  authors:
+    - family-names: Friedman
+      given-names: Daniel Ari
+      affiliation: "Active Inference Institute"
+      orcid: "https://orcid.org/0000-0001-6232-9096"
+  year: 2026
+  doi: "10.5281/zenodo.24803915"
+  url: "https://doi.org/10.5281/zenodo.24803915"

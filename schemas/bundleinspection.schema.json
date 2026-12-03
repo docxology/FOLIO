@@ -1,0 +1,104 @@
+{
+  "$defs": {
+    "BundleEntry": {
+      "additionalProperties": false,
+      "description": "Bind one allowed object name to its exact bytes.",
+      "properties": {
+        "name": {
+          "pattern": "^(sources|texts|records)/[0-9a-f]{64}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "size"
+      ],
+      "title": "BundleEntry",
+      "type": "object"
+    },
+    "BundleManifest": {
+      "additionalProperties": false,
+      "description": "Describe every retained workspace object, including unreferenced blobs.",
+      "properties": {
+        "kind": {
+          "const": "workspace_bundle",
+          "default": "workspace_bundle",
+          "title": "Kind",
+          "type": "string"
+        },
+        "format_version": {
+          "const": "0.2",
+          "default": "0.2",
+          "title": "Format Version",
+          "type": "string"
+        },
+        "scope": {
+          "const": "all_workspace_objects",
+          "default": "all_workspace_objects",
+          "title": "Scope",
+          "type": "string"
+        },
+        "entries": {
+          "items": {
+            "$ref": "#/$defs/BundleEntry"
+          },
+          "title": "Entries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "title": "BundleManifest",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Report byte and graph verification, without scientific certification.",
+  "properties": {
+    "bundle_path": {
+      "format": "path",
+      "title": "Bundle Path",
+      "type": "string"
+    },
+    "bundle_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Bundle Sha256",
+      "type": "string"
+    },
+    "archive_bytes": {
+      "minimum": 0,
+      "title": "Archive Bytes",
+      "type": "integer"
+    },
+    "manifest": {
+      "$ref": "#/$defs/BundleManifest"
+    },
+    "valid": {
+      "const": true,
+      "default": true,
+      "title": "Valid",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "bundle_path",
+    "bundle_sha256",
+    "archive_bytes",
+    "manifest"
+  ],
+  "title": "BundleInspection",
+  "type": "object"
+}

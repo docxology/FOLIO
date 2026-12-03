@@ -1,0 +1,158 @@
+{
+  "$defs": {
+    "InterchangeChangeGroup": {
+      "additionalProperties": false,
+      "description": "Added, removed, and modified IDs in one dimension or relationship set.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "property",
+            "process",
+            "perspective",
+            "relationship"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "before_total": {
+          "title": "Before Total",
+          "type": "integer"
+        },
+        "after_total": {
+          "title": "After Total",
+          "type": "integer"
+        },
+        "added": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Added",
+          "type": "array"
+        },
+        "removed": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Removed",
+          "type": "array"
+        },
+        "modified": {
+          "items": {
+            "$ref": "#/$defs/InterchangeModification"
+          },
+          "title": "Modified",
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "before_total",
+        "after_total",
+        "added",
+        "removed",
+        "modified"
+      ],
+      "title": "InterchangeChangeGroup",
+      "type": "object"
+    },
+    "InterchangeComparison": {
+      "additionalProperties": false,
+      "description": "Deterministic changes between two snapshots of the same framework.",
+      "properties": {
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "before_sha256": {
+          "title": "Before Sha256",
+          "type": "string"
+        },
+        "after_sha256": {
+          "title": "After Sha256",
+          "type": "string"
+        },
+        "framework_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Framework Fields",
+          "type": "array"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/InterchangeChangeGroup"
+          },
+          "title": "Groups",
+          "type": "array"
+        }
+      },
+      "required": [
+        "framework_id",
+        "before_sha256",
+        "after_sha256",
+        "framework_fields",
+        "groups"
+      ],
+      "title": "InterchangeComparison",
+      "type": "object"
+    },
+    "InterchangeModification": {
+      "additionalProperties": false,
+      "description": "Changed wire fields on one retained identity and its rewire status.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "rewired": {
+          "title": "Rewired",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "fields",
+        "rewired"
+      ],
+      "title": "InterchangeModification",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public stable-ID delta bound to both verified private import identities.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Import Id",
+      "type": "string"
+    },
+    "after_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Import Id",
+      "type": "string"
+    },
+    "comparison": {
+      "$ref": "#/$defs/InterchangeComparison"
+    }
+  },
+  "required": [
+    "before_import_id",
+    "after_import_id",
+    "comparison"
+  ],
+  "title": "P3IFComparison",
+  "type": "object"
+}

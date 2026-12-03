@@ -1,0 +1,469 @@
+{
+  "$defs": {
+    "AuditSnapshot": {
+      "additionalProperties": false,
+      "description": "Exact transport identity and analytical description of one input.",
+      "properties": {
+        "source_sha256": {
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "source_bytes": {
+          "title": "Source Bytes",
+          "type": "integer"
+        },
+        "analysis": {
+          "$ref": "#/$defs/InterchangeAnalysis"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "source_bytes",
+        "analysis"
+      ],
+      "title": "AuditSnapshot",
+      "type": "object"
+    },
+    "AxisCoverage": {
+      "additionalProperties": false,
+      "description": "One declared dimension and its explicit participation in links.",
+      "properties": {
+        "axis": {
+          "enum": [
+            "property",
+            "process",
+            "perspective"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "linked": {
+          "title": "Linked",
+          "type": "integer"
+        },
+        "unlinked": {
+          "title": "Unlinked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axis",
+        "total",
+        "linked",
+        "unlinked"
+      ],
+      "title": "AxisCoverage",
+      "type": "object"
+    },
+    "AxisDelta": {
+      "additionalProperties": false,
+      "description": "Signed after-minus-before changes in axis participation.",
+      "properties": {
+        "axis": {
+          "enum": [
+            "property",
+            "process",
+            "perspective"
+          ],
+          "title": "Axis",
+          "type": "string"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "linked": {
+          "title": "Linked",
+          "type": "integer"
+        },
+        "unlinked": {
+          "title": "Unlinked",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axis",
+        "total",
+        "linked",
+        "unlinked"
+      ],
+      "title": "AxisDelta",
+      "type": "object"
+    },
+    "ChangeCounts": {
+      "additionalProperties": false,
+      "description": "Stable-ID changes for one declaration kind.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "framework",
+            "property",
+            "process",
+            "perspective",
+            "relationship"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "added": {
+          "default": 0,
+          "title": "Added",
+          "type": "integer"
+        },
+        "removed": {
+          "default": 0,
+          "title": "Removed",
+          "type": "integer"
+        },
+        "modified": {
+          "default": 0,
+          "title": "Modified",
+          "type": "integer"
+        },
+        "rewired": {
+          "default": 0,
+          "title": "Rewired",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ChangeCounts",
+      "type": "object"
+    },
+    "CoordinateCoverage": {
+      "additionalProperties": false,
+      "description": "Exact declared coordinates over one pair or triple denominator.",
+      "properties": {
+        "axes": {
+          "items": {
+            "enum": [
+              "property",
+              "process",
+              "perspective"
+            ],
+            "type": "string"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "relationships": {
+          "title": "Relationships",
+          "type": "integer"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "integer"
+        },
+        "possible": {
+          "title": "Possible",
+          "type": "integer"
+        },
+        "unobserved": {
+          "title": "Unobserved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axes",
+        "relationships",
+        "observed",
+        "possible",
+        "unobserved"
+      ],
+      "title": "CoordinateCoverage",
+      "type": "object"
+    },
+    "CoordinateDelta": {
+      "additionalProperties": false,
+      "description": "Signed changes in one exact pair or triple coordinate space.",
+      "properties": {
+        "axes": {
+          "items": {
+            "enum": [
+              "property",
+              "process",
+              "perspective"
+            ],
+            "type": "string"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "relationships": {
+          "title": "Relationships",
+          "type": "integer"
+        },
+        "observed": {
+          "title": "Observed",
+          "type": "integer"
+        },
+        "possible": {
+          "title": "Possible",
+          "type": "integer"
+        },
+        "unobserved": {
+          "title": "Unobserved",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axes",
+        "relationships",
+        "observed",
+        "possible",
+        "unobserved"
+      ],
+      "title": "CoordinateDelta",
+      "type": "object"
+    },
+    "InterchangeAnalysis": {
+      "additionalProperties": false,
+      "description": "Coverage over a single validated, content-identified P3IF graph.",
+      "properties": {
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "semantic_sha256": {
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/AxisCoverage"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "spaces": {
+          "items": {
+            "$ref": "#/$defs/CoordinateCoverage"
+          },
+          "title": "Spaces",
+          "type": "array"
+        },
+        "strength": {
+          "$ref": "#/$defs/MetricCoverage"
+        },
+        "confidence": {
+          "$ref": "#/$defs/MetricCoverage"
+        },
+        "relationship_count": {
+          "title": "Relationship Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "framework_id",
+        "semantic_sha256",
+        "axes",
+        "spaces",
+        "strength",
+        "confidence",
+        "relationship_count"
+      ],
+      "title": "InterchangeAnalysis",
+      "type": "object"
+    },
+    "InterchangeAudit": {
+      "additionalProperties": false,
+      "description": "A versioned reproducibility receipt for an ordered snapshot comparison.",
+      "properties": {
+        "method": {
+          "const": "p3if.snapshot-audit.v1",
+          "default": "p3if.snapshot-audit.v1",
+          "title": "Method",
+          "type": "string"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "classification": {
+          "enum": [
+            "identical_bytes",
+            "encoding_only",
+            "declared_change"
+          ],
+          "title": "Classification",
+          "type": "string"
+        },
+        "before": {
+          "$ref": "#/$defs/AuditSnapshot"
+        },
+        "after": {
+          "$ref": "#/$defs/AuditSnapshot"
+        },
+        "framework_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Framework Fields",
+          "type": "array"
+        },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ChangeCounts"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "axes": {
+          "items": {
+            "$ref": "#/$defs/AxisDelta"
+          },
+          "title": "Axes",
+          "type": "array"
+        },
+        "coordinates": {
+          "items": {
+            "$ref": "#/$defs/CoordinateDelta"
+          },
+          "title": "Coordinates",
+          "type": "array"
+        },
+        "strength": {
+          "$ref": "#/$defs/MetricDelta"
+        },
+        "confidence": {
+          "$ref": "#/$defs/MetricDelta"
+        },
+        "relationship_delta": {
+          "title": "Relationship Delta",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "framework_id",
+        "classification",
+        "before",
+        "after",
+        "framework_fields",
+        "changes",
+        "axes",
+        "coordinates",
+        "strength",
+        "confidence",
+        "relationship_delta"
+      ],
+      "title": "InterchangeAudit",
+      "type": "object"
+    },
+    "MetricCoverage": {
+      "additionalProperties": false,
+      "description": "Field presence and reported values for one relationship measurement.",
+      "properties": {
+        "omitted": {
+          "title": "Omitted",
+          "type": "integer"
+        },
+        "null": {
+          "title": "Null",
+          "type": "integer"
+        },
+        "missing": {
+          "title": "Missing",
+          "type": "integer"
+        },
+        "zero": {
+          "title": "Zero",
+          "type": "integer"
+        },
+        "nonzero": {
+          "title": "Nonzero",
+          "type": "integer"
+        },
+        "reported": {
+          "title": "Reported",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "omitted",
+        "null",
+        "missing",
+        "zero",
+        "nonzero",
+        "reported"
+      ],
+      "title": "MetricCoverage",
+      "type": "object"
+    },
+    "MetricDelta": {
+      "additionalProperties": false,
+      "description": "Signed changes in one relationship score's presence and value categories.",
+      "properties": {
+        "omitted": {
+          "title": "Omitted",
+          "type": "integer"
+        },
+        "null": {
+          "title": "Null",
+          "type": "integer"
+        },
+        "missing": {
+          "title": "Missing",
+          "type": "integer"
+        },
+        "zero": {
+          "title": "Zero",
+          "type": "integer"
+        },
+        "nonzero": {
+          "title": "Nonzero",
+          "type": "integer"
+        },
+        "reported": {
+          "title": "Reported",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "omitted",
+        "null",
+        "missing",
+        "zero",
+        "nonzero",
+        "reported"
+      ],
+      "title": "MetricDelta",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public reproducibility output bound to two exact private import identities.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Import Id",
+      "type": "string"
+    },
+    "after_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Import Id",
+      "type": "string"
+    },
+    "audit": {
+      "$ref": "#/$defs/InterchangeAudit"
+    }
+  },
+  "required": [
+    "before_import_id",
+    "after_import_id",
+    "audit"
+  ],
+  "title": "P3IFAudit",
+  "type": "object"
+}

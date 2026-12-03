@@ -1,0 +1,182 @@
+{
+  "$defs": {
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "RelationKind": {
+      "enum": [
+        "complement",
+        "logical_contrary",
+        "blakean_contrary",
+        "compatible",
+        "independent",
+        "entails",
+        "transforms",
+        "refines",
+        "challenges",
+        "context_dependent"
+      ],
+      "type": "string"
+    },
+    "RelationProposal": {
+      "additionalProperties": false,
+      "description": "Scoped relation endpoints; a proposal never edits a frame's relations.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "endpoints": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "endpoints",
+        "scope",
+        "rationale"
+      ],
+      "title": "RelationProposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A proposal over exact immutable input frames and qualified endpoints.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "assumptions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "rationale": {
+      "minLength": 1,
+      "title": "Rationale",
+      "type": "string"
+    },
+    "proposer": {
+      "minLength": 1,
+      "title": "Proposer",
+      "type": "string"
+    },
+    "authored_at": {
+      "format": "date-time",
+      "title": "Authored At",
+      "type": "string"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Run Id"
+    },
+    "input_frame_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Input Frame Ids",
+      "type": "array"
+    },
+    "relation": {
+      "$ref": "#/$defs/RelationProposal"
+    }
+  },
+  "required": [
+    "rationale",
+    "proposer",
+    "authored_at",
+    "input_frame_ids",
+    "relation"
+  ],
+  "title": "RelationSpec",
+  "type": "object"
+}

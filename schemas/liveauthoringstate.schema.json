@@ -1,0 +1,54 @@
+{
+  "additionalProperties": false,
+  "description": "Same-origin authoring capability and admitted request sizes.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "live_authoring_state",
+      "default": "live_authoring_state",
+      "title": "Kind",
+      "type": "string"
+    },
+    "writable": {
+      "title": "Writable",
+      "type": "boolean"
+    },
+    "token": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Token"
+    },
+    "max_document_bytes": {
+      "title": "Max Document Bytes",
+      "type": "integer"
+    },
+    "max_json_bytes": {
+      "title": "Max Json Bytes",
+      "type": "integer"
+    },
+    "max_p3if_bytes": {
+      "default": 4194304,
+      "title": "Max P3If Bytes",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "writable",
+    "token",
+    "max_document_bytes",
+    "max_json_bytes"
+  ],
+  "title": "LiveAuthoringState",
+  "type": "object"
+}

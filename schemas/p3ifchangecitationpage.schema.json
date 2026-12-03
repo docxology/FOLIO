@@ -1,0 +1,191 @@
+{
+  "$defs": {
+    "P3IFChangeCitation": {
+      "additionalProperties": false,
+      "description": "Exact citation proofs for a stable declaration on both sides of a change.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/P3IFChangeKind"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "change": {
+          "$ref": "#/$defs/_Operation"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFCitationSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFCitationSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "event_id",
+        "change",
+        "before",
+        "after"
+      ],
+      "title": "P3IFChangeCitation",
+      "type": "object"
+    },
+    "P3IFChangeKind": {
+      "enum": [
+        "framework",
+        "property",
+        "process",
+        "perspective",
+        "relationship"
+      ],
+      "type": "string"
+    },
+    "P3IFCitationSpan": {
+      "additionalProperties": false,
+      "description": "Locate and hash the complete original UTF-8 declaration.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End",
+          "type": "integer"
+        },
+        "start_byte": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "end_byte": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "quote_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Quote Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer",
+        "start",
+        "end",
+        "start_byte",
+        "end_byte",
+        "quote_sha256"
+      ],
+      "title": "P3IFCitationSpan",
+      "type": "object"
+    },
+    "_Operation": {
+      "enum": [
+        "added",
+        "removed",
+        "modified"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Source-bound quotation locations and hashes with no excerpt text.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Source Sha256",
+      "type": "string"
+    },
+    "after_source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Source Sha256",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/P3IFChangeCitation"
+      },
+      "maxItems": 16,
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "maximum": 46001,
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "offset": {
+      "maximum": 46001,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "maximum": 46001,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "before_source_sha256",
+    "after_source_sha256",
+    "items",
+    "total",
+    "offset",
+    "next_offset"
+  ],
+  "title": "P3IFChangeCitationPage",
+  "type": "object"
+}

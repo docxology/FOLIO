@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 716" width="1160" height="716" role="img" aria-labelledby="folio-arch-title folio-arch-desc" font-family="'Helvetica Neue', Helvetica, Arial, 'DejaVu Sans', sans-serif">
+<title id="folio-arch-title">Trace a quotation from intake to review</title>
+<desc id="folio-arch-desc">FOLIO parses local sources and cites exact spans from the retained text. The verified store keeps source bytes, extracted text and immutable records. Inquiry records bind selected passages, frames, assessments and reviews. The CLI, loopback dashboard, verified bundles and offline viewers make these records usable. Local writes and imports return through the validated store. The registry below lists the source and citation, inquiry and review, and P3IF interchange record kinds.</desc>
+<rect class="background" x="0" y="0" width="1160" height="716" rx="0" fill="#ffffff"/>
+<text class="title" x="24" y="47" font-size="31" fill="#161616" font-weight="700">Trace a quotation from intake to review</text>
+<text class="subtitle" x="24" y="76" font-size="18" fill="#525252">Exact quotations stay fixed as judgments acquire a review history.</text>
+<rect class="box" x="24" y="102" width="254" height="227" rx="12" fill="#f3f3f3" stroke="#c4c4c4" stroke-width="1"/>
+<rect class="band" x="24" y="102" width="254" height="46" rx="12" fill="#161616"/>
+<rect class="band-base" x="24" y="125" width="254" height="23" rx="0" fill="#161616"/>
+<text class="head" x="40" y="132" font-size="17" fill="#ffffff" font-weight="700">Immutable sources</text>
+<text class="box-title" x="40" y="183" font-size="17" fill="#161616" font-weight="700">Parse locally</text>
+<text class="body" x="40" y="206" font-size="16" fill="#161616">UTF-8 text, DOCX and PDF</text>
+<text class="body" x="40" y="226" font-size="16" fill="#161616">text layers.</text>
+<text class="box-title" x="40" y="255" font-size="17" fill="#161616" font-weight="700">Cite exact spans</text>
+<text class="body" x="40" y="278" font-size="16" fill="#161616">Half-open Unicode</text>
+<text class="body" x="40" y="298" font-size="16" fill="#161616">codepoint ranges in the</text>
+<text class="body" x="40" y="318" font-size="16" fill="#161616">retained text.</text>
+<path class="arrow" d="M284 125H297" stroke="#161616" stroke-width="2" fill="none"/><path class="arrow" d="M296 120L304 125L296 130Z" fill="#161616"/>
+<rect class="box" x="310" y="102" width="254" height="227" rx="12" fill="#eeeeee" stroke="#c4c4c4" stroke-width="1"/>
+<rect class="band" x="310" y="102" width="254" height="46" rx="12" fill="#292929"/>
+<rect class="band-base" x="310" y="125" width="254" height="23" rx="0" fill="#292929"/>
+<text class="head" x="326" y="132" font-size="17" fill="#ffffff" font-weight="700">Verified object store</text>
+<text class="box-title" x="326" y="183" font-size="17" fill="#292929" font-weight="700">Retain by digest</text>
+<text class="body" x="326" y="206" font-size="16" fill="#161616">Store original bytes, text</text>
+<text class="body" x="326" y="226" font-size="16" fill="#161616">and records.</text>
+<text class="box-title" x="326" y="255" font-size="17" fill="#292929" font-weight="700">Verify references</text>
+<text class="body" x="326" y="278" font-size="16" fill="#161616">Check object bytes and</text>
+<text class="body" x="326" y="298" font-size="16" fill="#161616">required links.</text>
+<path class="arrow" d="M570 125H583" stroke="#161616" stroke-width="2" fill="none"/><path class="arrow" d="M582 120L590 125L582 130Z" fill="#161616"/>
+<rect class="box" x="596" y="102" width="254" height="227" rx="12" fill="#f8e8eb" stroke="#c4c4c4" stroke-width="1"/>
+<rect class="band" x="596" y="102" width="254" height="46" rx="12" fill="#a71930"/>
+<rect class="band-base" x="596" y="125" width="254" height="23" rx="0" fill="#a71930"/>
+<text class="head" x="612" y="132" font-size="17" fill="#ffffff" font-weight="700">Inquiry and review</text>
+<text class="box-title" x="612" y="183" font-size="17" fill="#a71930" font-weight="700">Scope and assess</text>
+<text class="body" x="612" y="206" font-size="16" fill="#161616">Select exact passages and</text>
+<text class="body" x="612" y="226" font-size="16" fill="#161616">apply a versioned frame.</text>
+<text class="box-title" x="612" y="255" font-size="17" fill="#a71930" font-weight="700">Retain decisions</text>
+<text class="body" x="612" y="278" font-size="16" fill="#161616">Keep evidence, judgments</text>
+<text class="body" x="612" y="298" font-size="16" fill="#161616">and attributed reviews.</text>
+<path class="arrow" d="M856 125H869" stroke="#161616" stroke-width="2" fill="none"/><path class="arrow" d="M868 120L876 125L868 130Z" fill="#161616"/>
+<rect class="box" x="882" y="102" width="254" height="227" rx="12" fill="#f3f3f3" stroke="#c4c4c4" stroke-width="1"/>
+<rect class="band" x="882" y="102" width="254" height="46" rx="12" fill="#161616"/>
+<rect class="band-base" x="882" y="125" width="254" height="23" rx="0" fill="#161616"/>
+<text class="head" x="898" y="132" font-size="17" fill="#ffffff" font-weight="700">Reading and export</text>
+<text class="box-title" x="898" y="183" font-size="17" fill="#161616" font-weight="700">Read and author</text>
+<text class="body" x="898" y="206" font-size="16" fill="#161616">CLI and local dashboard</text>
+<text class="body" x="898" y="226" font-size="16" fill="#161616">with optional writes.</text>
+<text class="box-title" x="898" y="255" font-size="17" fill="#161616" font-weight="700">Share snapshots</text>
+<text class="body" x="898" y="278" font-size="16" fill="#161616">Verified ZIP bundles and</text>
+<text class="body" x="898" y="298" font-size="16" fill="#161616">self-contained HTML views.</text>
+<path class="arrow" d="M1009 335V364H437V343" stroke="#a71930" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/><path class="arrow" d="M432 344L437 335L442 344Z" fill="#a71930"/>
+<text class="note" x="723" y="389" font-size="16" fill="#a71930" text-anchor="middle">Authoring and imports pass through validated storage</text>
+<text class="section-title" x="24" y="438" font-size="22" fill="#161616" font-weight="700">19 immutable record kinds</text>
+<text class="source" x="1136" y="438" font-size="14" fill="#525252" text-anchor="end"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">src/folio/record_types.py</tspan></text>
+<rect class="box" x="24" y="455" width="255" height="237" rx="12" fill="#f3f3f3" stroke="#c4c4c4" stroke-width="1"/>
+<text class="box-title" x="40" y="485" font-size="17" fill="#161616" font-weight="700">Source and citation</text>
+<circle class="dot" cx="43" cy="518" r="3" fill="#161616"/>
+<text class="kind" x="53" y="523" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">document</tspan></text>
+<circle class="dot" cx="43" cy="541" r="3" fill="#161616"/>
+<text class="kind" x="53" y="546" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">source_structure</tspan></text>
+<circle class="dot" cx="43" cy="564" r="3" fill="#161616"/>
+<text class="kind" x="53" y="569" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">anchor</tspan></text>
+<circle class="dot" cx="43" cy="587" r="3" fill="#161616"/>
+<text class="kind" x="53" y="592" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">reanchor_proposal</tspan></text>
+<circle class="dot" cx="43" cy="610" r="3" fill="#161616"/>
+<text class="kind" x="53" y="615" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">reanchor_review</tspan></text>
+<rect class="box" x="299" y="455" width="563" height="237" rx="12" fill="#f8e8eb" stroke="#c4c4c4" stroke-width="1"/>
+<text class="box-title" x="315" y="485" font-size="17" fill="#a71930" font-weight="700">Frames, judgments and inquiry actions</text>
+<circle class="dot" cx="318" cy="518" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="523" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">frame</tspan></text>
+<circle class="dot" cx="318" cy="541" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="546" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">configuration</tspan></text>
+<circle class="dot" cx="318" cy="564" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="569" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">frame_operation</tspan></text>
+<circle class="dot" cx="318" cy="587" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="592" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">frame_operation_review</tspan></text>
+<circle class="dot" cx="318" cy="610" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="615" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">claim</tspan></text>
+<circle class="dot" cx="318" cy="633" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="638" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">evidence</tspan></text>
+<circle class="dot" cx="318" cy="656" r="3" fill="#a71930"/>
+<text class="kind" x="328" y="661" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">run</tspan></text>
+<circle class="dot" cx="583.5" cy="518" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="523" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">assessment</tspan></text>
+<circle class="dot" cx="583.5" cy="541" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="546" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">policy</tspan></text>
+<circle class="dot" cx="583.5" cy="564" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="569" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">inquiry</tspan></text>
+<circle class="dot" cx="583.5" cy="587" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="592" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">inquiry_action</tspan></text>
+<circle class="dot" cx="583.5" cy="610" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="615" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">inquiry_action_review</tspan></text>
+<circle class="dot" cx="583.5" cy="633" r="3" fill="#a71930"/>
+<text class="kind" x="593.5" y="638" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">inquiry_action_outcome</tspan></text>
+<rect class="box" x="882" y="455" width="254" height="237" rx="12" fill="#eeeeee" stroke="#c4c4c4" stroke-width="1"/>
+<text class="box-title" x="898" y="485" font-size="17" fill="#292929" font-weight="700">P3IF interchange</text>
+<circle class="dot" cx="901" cy="518" r="3" fill="#292929"/>
+<text class="kind" x="911" y="523" font-size="16" fill="#161616"><tspan font-family="Menlo, 'DejaVu Sans Mono', Consolas, monospace">p3if_import</tspan></text>
+<text class="body" x="898" y="556" font-size="16" fill="#525252">Retains the exact</text>
+<text class="body" x="898" y="576" font-size="16" fill="#525252">snapshot, its graph identity</text>
+<text class="body" x="898" y="596" font-size="16" fill="#525252">and the projected frames.</text>
+</svg>

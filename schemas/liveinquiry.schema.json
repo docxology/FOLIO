@@ -1,0 +1,1110 @@
+{
+  "$defs": {
+    "ActionStatus": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "AgendaCategory": {
+      "enum": [
+        "source_problem",
+        "ambiguous_judgment",
+        "selected_unassessed",
+        "unselected_text",
+        "action_review",
+        "outcome_history"
+      ],
+      "type": "string"
+    },
+    "CellStatus": {
+      "enum": [
+        "no_assessment",
+        "historical_only",
+        "ambiguous",
+        "observed",
+        "not_observed",
+        "conflicting",
+        "not_assessed",
+        "abstained",
+        "not_applicable",
+        "undetermined",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "CitationEligibility": {
+      "enum": [
+        "unchecked",
+        "verified",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "Count": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Freshness": {
+      "enum": [
+        "current",
+        "stale",
+        "ambiguous"
+      ],
+      "type": "string"
+    },
+    "InquiryObject": {
+      "additionalProperties": false,
+      "description": "An immutable inquiry, independent of any current assessment result.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "document_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "anchor_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Anchor Ids",
+          "type": "array"
+        },
+        "frame_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Frame Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry",
+          "default": "inquiry",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "name",
+        "question",
+        "definition",
+        "scope",
+        "document_ids",
+        "anchor_ids",
+        "frame_ids",
+        "rationale"
+      ],
+      "title": "InquiryObject",
+      "type": "object"
+    },
+    "OperatorAction": {
+      "additionalProperties": false,
+      "description": "Review disposition and separately retained outcomes for one action.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ActionStatus"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        },
+        "outcome_count": {
+          "$ref": "#/$defs/Count"
+        },
+        "verified_outcome_count": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "citation_eligibility",
+        "outcome_count",
+        "verified_outcome_count"
+      ],
+      "title": "OperatorAction",
+      "type": "object"
+    },
+    "OperatorAnalytics": {
+      "additionalProperties": false,
+      "description": "Finite projections over the same inspected inquiry and citation state.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "inquiry_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inquiry Id",
+          "type": "string"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/OperatorFrame"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "documents": {
+          "items": {
+            "$ref": "#/$defs/OperatorDocument"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "passages": {
+          "items": {
+            "$ref": "#/$defs/OperatorPassage"
+          },
+          "title": "Passages",
+          "type": "array"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/OperatorCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/OperatorPosition"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/OperatorGap"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "queue": {
+          "items": {
+            "$ref": "#/$defs/OperatorQueueItem"
+          },
+          "title": "Queue",
+          "type": "array"
+        },
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/OperatorAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "inquiry_id",
+        "frames",
+        "documents",
+        "passages",
+        "cells",
+        "positions",
+        "gaps",
+        "queue",
+        "actions"
+      ],
+      "title": "OperatorAnalytics",
+      "type": "object"
+    },
+    "OperatorBurden": {
+      "additionalProperties": false,
+      "description": "The number and codepoint length of distinct source intervals.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "intervals": {
+          "$ref": "#/$defs/Count"
+        },
+        "codepoints": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "required": [
+        "intervals",
+        "codepoints"
+      ],
+      "title": "OperatorBurden",
+      "type": "object"
+    },
+    "OperatorCell": {
+      "additionalProperties": false,
+      "description": "One resolved inquiry cell and freshness counts over its retained rows.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CellStatus"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        },
+        "current_judgments": {
+          "$ref": "#/$defs/Count"
+        },
+        "historical_judgments": {
+          "$ref": "#/$defs/Count"
+        },
+        "ambiguous_judgments": {
+          "$ref": "#/$defs/Count"
+        },
+        "projection": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScopeProjection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "origin_inquiry_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Origin Inquiry Id"
+        },
+        "outside_witness_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Outside Witness Ids",
+          "type": "array"
+        },
+        "witness_for": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Witness For",
+          "type": "array"
+        },
+        "passage_status": {
+          "$ref": "#/$defs/PassageStatus",
+          "default": "no_assessment"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "document_id",
+        "frame_id",
+        "position_key",
+        "status",
+        "citation_eligibility",
+        "current_judgments",
+        "historical_judgments",
+        "ambiguous_judgments"
+      ],
+      "title": "OperatorCell",
+      "type": "object"
+    },
+    "OperatorDocument": {
+      "additionalProperties": false,
+      "description": "Selected document identity and observed source availability.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        },
+        "text_codepoints": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Count"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "available",
+        "citation_eligibility",
+        "text_codepoints"
+      ],
+      "title": "OperatorDocument",
+      "type": "object"
+    },
+    "OperatorFrame": {
+      "additionalProperties": false,
+      "description": "An exact selected frame, including an unavailable selection.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/OperatorPositionLabel"
+          },
+          "title": "Positions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "available",
+        "positions"
+      ],
+      "title": "OperatorFrame",
+      "type": "object"
+    },
+    "OperatorGap": {
+      "additionalProperties": false,
+      "description": "A source gap measured within a single document and position.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "source_available": {
+          "title": "Source Available",
+          "type": "boolean"
+        },
+        "outside_selected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OperatorBurden"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected_unassessed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OperatorBurden"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "document_id",
+        "frame_id",
+        "position_key",
+        "source_available",
+        "outside_selected",
+        "selected_unassessed"
+      ],
+      "title": "OperatorGap",
+      "type": "object"
+    },
+    "OperatorPassage": {
+      "additionalProperties": false,
+      "description": "Selected passage identity for citation and filter denominators.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "citation_eligibility": {
+          "$ref": "#/$defs/CitationEligibility"
+        }
+      },
+      "required": [
+        "id",
+        "document_id",
+        "available",
+        "citation_eligibility"
+      ],
+      "title": "OperatorPassage",
+      "type": "object"
+    },
+    "OperatorPosition": {
+      "additionalProperties": false,
+      "description": "Cell counts for one document, frame and position context.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "total_cells": {
+          "$ref": "#/$defs/Count"
+        },
+        "verified_citations": {
+          "$ref": "#/$defs/Count"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/$defs/OperatorStateCount"
+          },
+          "title": "States",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "frame_id",
+        "position_key",
+        "total_cells",
+        "verified_citations",
+        "states"
+      ],
+      "title": "OperatorPosition",
+      "type": "object"
+    },
+    "OperatorPositionLabel": {
+      "additionalProperties": false,
+      "description": "A position label within its exact frame version.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "title": "OperatorPositionLabel",
+      "type": "object"
+    },
+    "OperatorQueueItem": {
+      "additionalProperties": false,
+      "description": "One stable agenda item and the union of its exact source intervals.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/AgendaCategory"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "record_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Record Ids",
+          "type": "array"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Id"
+        },
+        "position_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Key"
+        },
+        "spans": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "title": "Spans",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "intervals": {
+          "$ref": "#/$defs/Count"
+        },
+        "codepoints": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "required": [
+        "category",
+        "title",
+        "detail",
+        "id",
+        "intervals",
+        "codepoints"
+      ],
+      "title": "OperatorQueueItem",
+      "type": "object"
+    },
+    "OperatorStateCount": {
+      "additionalProperties": false,
+      "description": "A count within the exhaustive partition of a context's actual cells.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/CellStatus"
+        },
+        "count": {
+          "$ref": "#/$defs/Count"
+        }
+      },
+      "required": [
+        "status",
+        "count"
+      ],
+      "title": "OperatorStateCount",
+      "type": "object"
+    },
+    "PassageStatus": {
+      "enum": [
+        "no_assessment",
+        "historical_only",
+        "ambiguous",
+        "observed",
+        "not_observed",
+        "conflicting",
+        "not_assessed",
+        "abstained",
+        "not_applicable",
+        "undetermined",
+        "unavailable",
+        "mismatch",
+        "via_witness"
+      ],
+      "type": "string"
+    },
+    "PolicyResult": {
+      "additionalProperties": false,
+      "description": "A policy comparison labeled as editorial intention only.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "policy_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Policy Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "interpretation": {
+          "const": "editorial_intention",
+          "default": "editorial_intention",
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "applied_exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Applied Exclusions",
+          "type": "array"
+        },
+        "excluded_anchors": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Excluded Anchors",
+          "type": "array"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TargetResult"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "policy_id",
+        "name",
+        "available"
+      ],
+      "title": "PolicyResult",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "The domain and boundaries in which a frame has meaning.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "population": {
+          "title": "Population",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "boundaries": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "scale",
+        "time",
+        "population",
+        "purpose"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "ScopeProjection": {
+      "enum": [
+        "authored_here",
+        "projected",
+        "origin_unknown"
+      ],
+      "type": "string"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "description": "A half-open interval in exact extracted Unicode codepoints.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Span",
+      "type": "object"
+    },
+    "TargetResult": {
+      "additionalProperties": false,
+      "description": "Measured editorial deviation; unavailable results retain missing values.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "number"
+        },
+        "actual": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Actual"
+        },
+        "deviation": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Deviation"
+        },
+        "denominator": {
+          "title": "Denominator",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "position_key",
+        "target",
+        "actual",
+        "deviation",
+        "denominator"
+      ],
+      "title": "TargetResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Verified inquiry analytics without transferring full source and anchor bodies.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "live_inquiry",
+      "default": "live_inquiry",
+      "title": "Kind",
+      "type": "string"
+    },
+    "inquiry": {
+      "$ref": "#/$defs/InquiryObject"
+    },
+    "analytics": {
+      "$ref": "#/$defs/OperatorAnalytics"
+    },
+    "issues": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    },
+    "policies": {
+      "items": {
+        "$ref": "#/$defs/PolicyResult"
+      },
+      "title": "Policies",
+      "type": "array"
+    },
+    "revision_status": {
+      "$ref": "#/$defs/Freshness"
+    }
+  },
+  "required": [
+    "inquiry",
+    "analytics",
+    "issues",
+    "policies",
+    "revision_status"
+  ],
+  "title": "LiveInquiry",
+  "type": "object"
+}

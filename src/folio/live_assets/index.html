@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FOLIO Workspace</title>
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" href="/assets/spatial.css">
+  <link rel="stylesheet" href="/assets/authoring.css">
+  <link rel="stylesheet" href="/assets/anchor_authoring.css">
+  <link rel="stylesheet" href="/assets/inquiry_authoring.css">
+  <link rel="stylesheet" href="/assets/assessment_authoring.css">
+  <link rel="stylesheet" href="/assets/p3if.css">
+  <script defer src="/assets/spatial.js"></script>
+  <script defer src="/assets/inspector.js"></script>
+  <script defer src="/assets/anchor_authoring.js"></script>
+  <script defer src="/assets/inquiry_authoring.js"></script>
+  <script defer src="/assets/assessment_authoring.js"></script>
+  <script defer src="/assets/authoring.js"></script>
+  <script defer src="/assets/p3if_transition.js"></script>
+  <script defer src="/assets/p3if.js"></script>
+  <script defer src="/assets/dashboard.js"></script>
+</head>
+<body>
+  <a href="#overview" class="skip">Skip to workspace overview</a>
+  <aside class="rail">
+    <div class="identity"><strong>FOLIO</strong><span>Workspace</span></div>
+    <nav aria-label="Workspace sections">
+      <a href="#overview" aria-current="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zM3 11h18M11 3v18"/></svg>Overview</a>
+      <a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Inquiry catalog</a>
+      <a href="#p3if"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 4 6m8 6 8-6m-8 6v8"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="12" cy="20" r="2"/></svg>P3IF workbench</a>
+      <a href="#authoring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>Author workspace</a>
+      <a href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></svg>Search and provenance</a>
+    </nav>
+    <div class="local">
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v13c0 4 16 4 16 0V5M4 11c0 4 16 4 16 0"/></svg>Local workspace</div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v3"/></svg><span id="workspace-access">Read only</span></div>
+    </div>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <header class="masthead">
+      <div><h1>Workspace overview</h1><p>Explore retained inquiries, sources, and exact provenance.</p></div>
+      <div class="refresh">
+        <button id="refresh" type="button">Refresh workspace</button>
+        <div class="snapshot"><strong>Local snapshot</strong><span id="workspace-state" role="status">Connecting…</span></div>
+      </div>
+    </header>
+    <noscript><p class="notice">Enable JavaScript to use the local workspace dashboard.</p></noscript>
+    <p class="notice" id="workspace-error" role="alert" hidden></p>
+    <dl id="metrics" class="metrics" aria-label="Retained workspace totals"></dl>
+    <section id="spatial" class="space" aria-label="Corpus space, time and revisions"></section>
+    <div id="space-pages" class="pager" aria-label="Spatial and timeline scope"></div>
+    <section id="catalog" class="section" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <h2 id="catalog-title">Inquiry catalog</h2>
+        <form id="catalog-form" class="inline-form">
+          <label for="catalog-query" class="sr-only">Find inquiries by title, question, key or ID</label>
+          <input type="search" id="catalog-query" maxlength="512" placeholder="Find inquiries by title, question, key or ID">
+          <button type="submit">Find inquiries</button>
+        </form>
+      </div>
+      <p id="catalog-status" class="muted" role="status" tabindex="-1"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Title</th><th scope="col">Revision</th><th scope="col">Documents</th><th scope="col">Anchors</th><th scope="col">Frames</th><th scope="col"><span class="sr-only">Inspect</span></th></tr></thead>
+          <tbody id="catalog-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager" id="catalog-pages" aria-label="Inquiry catalog pages"></div>
+    </section>
+    <section id="p3if" class="section p3if" aria-labelledby="p3if-title" tabindex="-1">
+      <div class="section-heading">
+        <h2 id="p3if-title">P3IF workbench</h2>
+        <p class="muted">Browse imported Properties, Processes, and Perspectives. <a href="https://github.com/docxology/p3if/blob/main/docs/manuscript/METHODS.md#coordinate-transitions" target="_blank" rel="noopener noreferrer">Public P3IF methods</a></p>
+      </div>
+      <div id="p3if-content"></div>
+    </section>
+    <section id="authoring" class="section" aria-labelledby="authoring-title" tabindex="-1">
+      <div class="section-heading"><h2 id="authoring-title">Author workspace</h2><p class="muted">Retain a source, select an exact passage, and declare an inquiry.</p></div>
+      <div id="authoring-content"><p class="muted" role="status">Checking authoring access…</p></div>
+    </section>
+    <section id="search" class="section" aria-labelledby="search-title">
+      <div class="section-heading"><h2 id="search-title">Search and provenance</h2><p class="muted">Exact, case-sensitive text with Unicode offsets</p></div>
+      <div class="search-grid">
+        <form id="search-form">
+          <label for="search-query">Search verified source text</label>
+          <div class="inline-form"><textarea id="search-query" rows="2" maxlength="512" required></textarea><button type="submit">Search corpus</button></div>
+          <label id="search-line-ending" hidden><input id="search-crlf" type="checkbox"> Match CRLF line breaks</label>
+        </form>
+        <form id="record-form">
+          <label for="record-query">Inspect an immutable record ID</label>
+          <div class="inline-form"><input id="record-query" type="text" minlength="64" maxlength="64" pattern="[0-9a-f]{64}" spellcheck="false" required><button type="submit">Inspect ID</button></div>
+        </form>
+      </div>
+      <p id="search-status" class="muted" role="status" tabindex="-1"></p>
+      <div id="search-results"></div>
+      <div class="pager" id="search-pages" aria-label="Search result pages"></div>
+    </section>
+    <section class="section breakdown" aria-labelledby="breakdown-title">
+      <div class="section-heading"><h2 id="breakdown-title">Corpus breakdown</h2><p class="muted">Retained metadata. Citation eligibility is checked during inspection.</p></div>
+      <div id="breakdown"></div>
+    </section>
+    <footer><span id="snapshot-id"></span><label><input type="checkbox" id="auto-refresh" checked> Refresh every 30 seconds while visible</label></footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <div><button type="button" id="detail-back" hidden>Back</button><h2 id="detail-title" tabindex="-1">Inspect record</h2></div>
+      <button type="button" id="detail-close" autofocus>Close</button>
+    </div>
+    <section id="detail-roles" class="detail-roles" aria-labelledby="detail-roles-title" hidden></section>
+    <div id="detail-body" aria-live="polite"></div>
+  </dialog>
+</body>
+</html>

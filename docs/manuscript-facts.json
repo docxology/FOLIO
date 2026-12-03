@@ -1,0 +1,646 @@
+{
+  "schema": "folio.manuscript-facts.v2",
+  "note": "Every quantity the manuscript prints. docs/hydrate_manuscript.py injects these values into docs/manuscript.src.md to generate docs/manuscript.md. Kinds: computed (a test recomputes the value from repository files), asserted (a named test or generator asserts it), recorded (an external or held source states it).",
+  "facts": {
+    "bench.folio.240.inquiry_inspect.uncached": {
+      "value": "221.83 / 272.25",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_anchor_replay.cold": {
+      "value": "207.54 / 222.76",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_anchor_replay.warm": {
+      "value": "2.97 / 3.36",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_search_hit.cold": {
+      "value": "11,877.81 / 12,083.11",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_search_hit.warm": {
+      "value": "85.83 / 90.85",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_search_miss.cold": {
+      "value": "11,623.89 / 11,940.04",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.live_search_miss.warm": {
+      "value": "83.79 / 89.19",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.offline_render.uncached": {
+      "value": "226.01 / 249.62",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.240.workspace_verify.uncached": {
+      "value": "11,858.30 / 13,375.70",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.inquiry_inspect.uncached": {
+      "value": "231.15 / 269.23",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_anchor_replay.cold": {
+      "value": "221.71 / 238.28",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_anchor_replay.warm": {
+      "value": "4.67 / 5.22",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_search_hit.cold": {
+      "value": "23,237.63 / 23,342.53",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_search_hit.warm": {
+      "value": "167.98 / 176.12",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_search_miss.cold": {
+      "value": "23,382.95 / 23,598.14",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.live_search_miss.warm": {
+      "value": "169.45 / 191.58",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.offline_render.uncached": {
+      "value": "241.68 / 260.07",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.480.workspace_verify.uncached": {
+      "value": "23,298.57 / 23,498.16",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.inquiry_inspect.uncached": {
+      "value": "201.33 / 207.00",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_anchor_replay.cold": {
+      "value": "192.91 / 197.28",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_anchor_replay.warm": {
+      "value": "1.71 / 1.92",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_search_hit.cold": {
+      "value": "3,991.09 / 4,687.30",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_search_hit.warm": {
+      "value": "30.11 / 31.75",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_search_miss.cold": {
+      "value": "3,849.77 / 4,033.04",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.live_search_miss.warm": {
+      "value": "28.28 / 30.86",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.offline_render.uncached": {
+      "value": "206.50 / 222.01",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.80.workspace_verify.uncached": {
+      "value": "3,920.89 / 4,746.93",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.ingest.docx": {
+      "value": "5.68 / 7.04",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.ingest.md": {
+      "value": "4.29 / 6.56",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.ingest.pdf": {
+      "value": "219.29 / 282.46",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.ingest.txt": {
+      "value": "4.23 / 5.71",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.large": {
+      "value": "480",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.large.hit_cold_pages": {
+      "value": "3",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.large.hit_cold_s": {
+      "value": "23.24",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.large.hit_warm_ms": {
+      "value": "167.98",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.large.hit_warm_pages": {
+      "value": "1",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.medium": {
+      "value": "240",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.samples": {
+      "value": "12",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.scope": {
+      "value": "4",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.small": {
+      "value": "80",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.folio.worked": {
+      "value": "77.12 / 93.68",
+      "kind": "computed",
+      "source": "docs/benchmark-data/folio.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.absent": {
+      "value": "11",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.case_rounds": {
+      "value": "5,120",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.cases": {
+      "value": "16",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.fallback.examined": {
+      "value": "2217",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.fallback.operations": {
+      "value": "141",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.fallback.wall": {
+      "value": "346.9",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.lookups": {
+      "value": "65",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.paired_wall": {
+      "value": "69.3",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.passes": {
+      "value": "256",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.pointer.examined": {
+      "value": "1208",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.pointer.operations": {
+      "value": "96",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.pointer.wall": {
+      "value": "277.4",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.present": {
+      "value": "65",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.samples": {
+      "value": "320",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.saved": {
+      "value": "45",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.nav.sides": {
+      "value": "76",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a01.import_pair": {
+      "value": "59.90",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a01.replay_citations": {
+      "value": "64.41",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a01.transition_page": {
+      "value": "25.31",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a01.verify_workspace": {
+      "value": "13.10",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a04.import_pair": {
+      "value": "60.16",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a04.replay_citations": {
+      "value": "103.66",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a04.retain_changes": {
+      "value": "138.13",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a04.transition_page": {
+      "value": "40.48",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a04.verify_workspace": {
+      "value": "26.75",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a09.import_pair": {
+      "value": "59.58",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a09.replay_citations": {
+      "value": "63.98",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a09.transition_page": {
+      "value": "36.16",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a09.verify_workspace": {
+      "value": "21.90",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a13.import_pair": {
+      "value": "59.93",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a13.replay_citations": {
+      "value": "102.08",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a13.retain_changes": {
+      "value": "133.57",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a13.transition_page": {
+      "value": "39.86",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.a13.verify_workspace": {
+      "value": "26.45",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.absent_sides": {
+      "value": "4",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.checks": {
+      "value": "4,200",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.citation_sides": {
+      "value": "20",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.events": {
+      "value": "6",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.present_sides": {
+      "value": "16",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.samples": {
+      "value": "210",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.replay.workspaces": {
+      "value": "840",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-replay.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.1.declarations": {
+      "value": "6,897",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.1.fallback.examined": {
+      "value": "2,217",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.1.fallback.wall": {
+      "value": "187.2",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.1.pointer.examined": {
+      "value": "1,208",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.1.pointer.wall": {
+      "value": "147.0",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.10.declarations": {
+      "value": "68,709",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.10.fallback.examined": {
+      "value": "21,576",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.10.fallback.wall": {
+      "value": "664.7",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.10.pointer.examined": {
+      "value": "11,522",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.10.pointer.wall": {
+      "value": "396.7",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.repeats": {
+      "value": "32",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "bench.scale.sides": {
+      "value": "76",
+      "kind": "computed",
+      "source": "docs/benchmark-data/p3if-navigation-scale.json, checked against samples in tests/test_manuscript_facts.py"
+    },
+    "example.denominator": {
+      "value": "3",
+      "kind": "asserted",
+      "source": "tests/test_inquiry_scope.py, the five-anchor coverage case"
+    },
+    "example.numerator": {
+      "value": "2",
+      "kind": "asserted",
+      "source": "tests/test_inquiry_scope.py, the five-anchor coverage case"
+    },
+    "figure.digest_prefix": {
+      "value": "12",
+      "kind": "asserted",
+      "source": "docs/figures/render_p3if.py prints this many hexadecimal digits of each source digest"
+    },
+    "fix.a01.absent": {
+      "value": "0",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a01.events": {
+      "value": "0",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a01.present": {
+      "value": "4",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a04.absent": {
+      "value": "2",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a04.events": {
+      "value": "3",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a04.present": {
+      "value": "4",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a09.absent": {
+      "value": "0",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a09.events": {
+      "value": "0",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a09.present": {
+      "value": "4",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a13.absent": {
+      "value": "2",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a13.events": {
+      "value": "3",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "fix.a13.present": {
+      "value": "4",
+      "kind": "computed",
+      "source": "Recomputed from tests/fixtures/p3if-public/case-manifest.json by tests/test_manuscript_facts.py"
+    },
+    "passage.denominator": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "passage.numerator": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "pdf.pin": {
+      "value": "7.0.0",
+      "kind": "computed",
+      "source": "Recomputed from pyproject.toml by tests/test_manuscript_facts.py"
+    },
+    "quotation.interval": {
+      "value": "14.1–20.0%",
+      "kind": "recorded",
+      "source": "https://doi.org/10.1186/s41073-025-00173-z"
+    },
+    "quotation.rate": {
+      "value": "16.9%",
+      "kind": "recorded",
+      "source": "https://doi.org/10.1186/s41073-025-00173-z"
+    },
+    "quotation.studies": {
+      "value": "46",
+      "kind": "recorded",
+      "source": "https://doi.org/10.1186/s41073-025-00173-z"
+    },
+    "registry.kinds": {
+      "value": "19",
+      "kind": "computed",
+      "source": "Recomputed from folio.record_types.MODELS by tests/test_manuscript_facts.py"
+    },
+    "scope.denominator": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "scope.i1_selected": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "scope.i2_excluded": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "scope.i2_selected": {
+      "value": "2",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "scope.numerator": {
+      "value": "1",
+      "kind": "asserted",
+      "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
+    },
+    "software.version": {
+      "value": "0.3.0",
+      "kind": "computed",
+      "source": "Recomputed from pyproject.toml by tests/test_manuscript_facts.py"
+    },
+    "span.q1_end": {
+      "value": "51",
+      "kind": "computed",
+      "source": "Recomputed from examples/worked-inquiry.txt by tests/test_manuscript_facts.py"
+    },
+    "span.q1_start": {
+      "value": "0",
+      "kind": "computed",
+      "source": "Recomputed from examples/worked-inquiry.txt by tests/test_manuscript_facts.py"
+    },
+    "span.q2_end": {
+      "value": "114",
+      "kind": "computed",
+      "source": "Recomputed from examples/worked-inquiry.txt by tests/test_manuscript_facts.py"
+    },
+    "span.q2_start": {
+      "value": "52",
+      "kind": "computed",
+      "source": "Recomputed from examples/worked-inquiry.txt by tests/test_manuscript_facts.py"
+    },
+    "verifiability.citations": {
+      "value": "74.5%",
+      "kind": "recorded",
+      "source": "https://aclanthology.org/2023.findings-emnlp.467/"
+    },
+    "verifiability.sentences": {
+      "value": "51.5%",
+      "kind": "recorded",
+      "source": "https://aclanthology.org/2023.findings-emnlp.467/"
+    }
+  }
+}

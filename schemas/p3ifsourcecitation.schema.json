@@ -1,0 +1,112 @@
+{
+  "$defs": {
+    "P3IFChangeKind": {
+      "enum": [
+        "framework",
+        "property",
+        "process",
+        "perspective",
+        "relationship"
+      ],
+      "type": "string"
+    },
+    "P3IFCitationSpan": {
+      "additionalProperties": false,
+      "description": "Locate and hash the complete original UTF-8 declaration.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End",
+          "type": "integer"
+        },
+        "start_byte": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "end_byte": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "quote_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Quote Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pointer",
+        "start",
+        "end",
+        "start_byte",
+        "end_byte",
+        "quote_sha256"
+      ],
+      "title": "P3IFCitationSpan",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exact location or observed absence of one declaration in a verified source.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "kind": {
+      "$ref": "#/$defs/P3IFChangeKind"
+    },
+    "declaration_id": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Declaration Id",
+      "type": "string"
+    },
+    "span": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/P3IFCitationSpan"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "source_sha256",
+    "kind",
+    "declaration_id",
+    "span"
+  ],
+  "title": "P3IFSourceCitation",
+  "type": "object"
+}

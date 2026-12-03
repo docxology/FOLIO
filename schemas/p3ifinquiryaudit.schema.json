@@ -1,0 +1,672 @@
+{
+  "$defs": {
+    "EligibilityState": {
+      "enum": [
+        "verified",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "P3IFChangeEvidence": {
+      "additionalProperties": false,
+      "description": "An exact observed change across two verified P3IF sources.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/P3IFChangeKind"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "change": {
+          "$ref": "#/$defs/_Operation"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "rewired": {
+          "title": "Rewired",
+          "type": "boolean"
+        },
+        "before": {
+          "$ref": "#/$defs/P3IFChangeSource"
+        },
+        "after": {
+          "$ref": "#/$defs/P3IFChangeSource"
+        }
+      },
+      "required": [
+        "framework_id",
+        "kind",
+        "event_id",
+        "change",
+        "fields",
+        "rewired",
+        "before",
+        "after"
+      ],
+      "title": "P3IFChangeEvidence",
+      "type": "object"
+    },
+    "P3IFChangeKind": {
+      "enum": [
+        "framework",
+        "property",
+        "process",
+        "perspective",
+        "relationship"
+      ],
+      "type": "string"
+    },
+    "P3IFChangeSource": {
+      "additionalProperties": false,
+      "description": "Bind a change side and its declaration or absence to verified source bytes.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "import_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Import Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Id",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "semantic_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "parser": {
+          "$ref": "#/$defs/ParserProvenance"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFChangeSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "import_id",
+        "name",
+        "document_id",
+        "structure_id",
+        "source_sha256",
+        "text_sha256",
+        "semantic_sha256",
+        "parser",
+        "span"
+      ],
+      "title": "P3IFChangeSource",
+      "type": "object"
+    },
+    "P3IFChangeSpan": {
+      "additionalProperties": false,
+      "description": "Locate and hash the complete UTF-8 declaration with a bounded preview.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End",
+          "type": "integer"
+        },
+        "start_byte": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "end_byte": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "quote_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Quote Sha256",
+          "type": "string"
+        },
+        "exact": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "preview_truncated": {
+          "title": "Preview Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pointer",
+        "start",
+        "end",
+        "start_byte",
+        "end_byte",
+        "quote_sha256",
+        "exact",
+        "preview_truncated"
+      ],
+      "title": "P3IFChangeSpan",
+      "type": "object"
+    },
+    "P3IFInquiryAuditAssessment": {
+      "additionalProperties": false,
+      "description": "A current exact-origin judgment with a separately observed citation result.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "review_status": {
+          "$ref": "#/$defs/_ReviewStatus"
+        },
+        "citation_integrity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EligibilityState"
+            },
+            {
+              "const": "no_citations",
+              "type": "string"
+            }
+          ],
+          "title": "Citation Integrity"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/P3IFInquiryAuditEvidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "anchor_id",
+        "frame_id",
+        "run_id",
+        "review_status",
+        "citation_integrity",
+        "evidence"
+      ],
+      "title": "P3IFInquiryAuditAssessment",
+      "type": "object"
+    },
+    "P3IFInquiryAuditBinding": {
+      "additionalProperties": false,
+      "description": "One directional locator, followed by the independently replayed result.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "before_import_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Before Import Id",
+          "type": "string"
+        },
+        "after_import_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "After Import Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/P3IFChangeKind"
+        },
+        "event_id": {
+          "maxLength": 256,
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Event Id",
+          "type": "string"
+        },
+        "change": {
+          "enum": [
+            "added",
+            "removed",
+            "modified"
+          ],
+          "title": "Change",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/_BindingStatus"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFChangeEvidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFInquiryAuditSide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "after": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFInquiryAuditSide"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "issues": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "before_import_id",
+        "after_import_id",
+        "kind",
+        "event_id",
+        "change",
+        "status"
+      ],
+      "title": "P3IFInquiryAuditBinding",
+      "type": "object"
+    },
+    "P3IFInquiryAuditEvidence": {
+      "additionalProperties": false,
+      "description": "A link referenced by an assessment with freshly observed citation integrity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "evidence_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Id"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "enum": [
+                "support",
+                "challenge",
+                "mixed",
+                "contextual"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Relation"
+        },
+        "citation_integrity": {
+          "$ref": "#/$defs/EligibilityState"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "citation_integrity"
+      ],
+      "title": "P3IFInquiryAuditEvidence",
+      "type": "object"
+    },
+    "P3IFInquiryAuditSide": {
+      "additionalProperties": false,
+      "description": "Membership of one replayed document and its declaration, when present.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/_BindingStatus"
+        },
+        "anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Id"
+        },
+        "document_selected": {
+          "title": "Document Selected",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "document_selected"
+      ],
+      "title": "P3IFInquiryAuditSide",
+      "type": "object"
+    },
+    "P3IFInquiryUnresolvedAssessment": {
+      "additionalProperties": false,
+      "description": "A matching candidate whose exact origin or current review is unresolved.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Assessment Id",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "run_unavailable",
+            "run_invalid",
+            "ambiguous_lineage"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "assessment_id",
+        "reason"
+      ],
+      "title": "P3IFInquiryUnresolvedAssessment",
+      "type": "object"
+    },
+    "ParserProvenance": {
+      "additionalProperties": false,
+      "description": "The complete extraction policy bound into a document's identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "none",
+          "default": "none",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "newline_policy": {
+          "const": "preserve",
+          "default": "preserve",
+          "title": "Newline Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ParserProvenance",
+      "type": "object"
+    },
+    "_AuditReviewStatus": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_ReviewStatus"
+        },
+        {
+          "enum": [
+            "no_assessments",
+            "mixed",
+            "unavailable"
+          ],
+          "type": "string"
+        }
+      ]
+    },
+    "_BindingStatus": {
+      "enum": [
+        "verified",
+        "incomplete",
+        "unavailable",
+        "invalid"
+      ],
+      "type": "string"
+    },
+    "_Operation": {
+      "enum": [
+        "added",
+        "removed",
+        "modified"
+      ],
+      "type": "string"
+    },
+    "_ReviewStatus": {
+      "enum": [
+        "unreviewed",
+        "approved",
+        "rejected",
+        "changes_requested"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A finite inquiry audit with independent comparison and review results.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/_BindingStatus"
+        },
+        {
+          "const": "unbound",
+          "type": "string"
+        }
+      ],
+      "title": "Status"
+    },
+    "review_status": {
+      "$ref": "#/$defs/_AuditReviewStatus",
+      "default": "no_assessments"
+    },
+    "bindings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/P3IFInquiryAuditBinding"
+      },
+      "title": "Bindings",
+      "type": "array"
+    },
+    "assessments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/P3IFInquiryAuditAssessment"
+      },
+      "title": "Assessments",
+      "type": "array"
+    },
+    "unresolved_assessments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/P3IFInquiryUnresolvedAssessment"
+      },
+      "title": "Unresolved Assessments",
+      "type": "array"
+    },
+    "issues": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Issues",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "status"
+  ],
+  "title": "P3IFInquiryAudit",
+  "type": "object"
+}

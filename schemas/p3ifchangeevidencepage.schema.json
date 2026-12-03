@@ -1,0 +1,325 @@
+{
+  "$defs": {
+    "P3IFChangeEvidence": {
+      "additionalProperties": false,
+      "description": "An exact observed change across two verified P3IF sources.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/P3IFChangeKind"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "change": {
+          "$ref": "#/$defs/_Operation"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "rewired": {
+          "title": "Rewired",
+          "type": "boolean"
+        },
+        "before": {
+          "$ref": "#/$defs/P3IFChangeSource"
+        },
+        "after": {
+          "$ref": "#/$defs/P3IFChangeSource"
+        }
+      },
+      "required": [
+        "framework_id",
+        "kind",
+        "event_id",
+        "change",
+        "fields",
+        "rewired",
+        "before",
+        "after"
+      ],
+      "title": "P3IFChangeEvidence",
+      "type": "object"
+    },
+    "P3IFChangeKind": {
+      "enum": [
+        "framework",
+        "property",
+        "process",
+        "perspective",
+        "relationship"
+      ],
+      "type": "string"
+    },
+    "P3IFChangeSource": {
+      "additionalProperties": false,
+      "description": "Bind a change side and its declaration or absence to verified source bytes.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "import_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Import Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Id",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "semantic_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "parser": {
+          "$ref": "#/$defs/ParserProvenance"
+        },
+        "span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/P3IFChangeSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "import_id",
+        "name",
+        "document_id",
+        "structure_id",
+        "source_sha256",
+        "text_sha256",
+        "semantic_sha256",
+        "parser",
+        "span"
+      ],
+      "title": "P3IFChangeSource",
+      "type": "object"
+    },
+    "P3IFChangeSpan": {
+      "additionalProperties": false,
+      "description": "Locate and hash the complete UTF-8 declaration with a bounded preview.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "pointer": {
+          "title": "Pointer",
+          "type": "string"
+        },
+        "start": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End",
+          "type": "integer"
+        },
+        "start_byte": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Start Byte",
+          "type": "integer"
+        },
+        "end_byte": {
+          "exclusiveMinimum": 0,
+          "maximum": 33554432,
+          "title": "End Byte",
+          "type": "integer"
+        },
+        "quote_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Quote Sha256",
+          "type": "string"
+        },
+        "exact": {
+          "maxLength": 4096,
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "preview_truncated": {
+          "title": "Preview Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "pointer",
+        "start",
+        "end",
+        "start_byte",
+        "end_byte",
+        "quote_sha256",
+        "exact",
+        "preview_truncated"
+      ],
+      "title": "P3IFChangeSpan",
+      "type": "object"
+    },
+    "ParserProvenance": {
+      "additionalProperties": false,
+      "description": "The complete extraction policy bound into a document's identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "none",
+          "default": "none",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "newline_policy": {
+          "const": "preserve",
+          "default": "preserve",
+          "title": "Newline Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ParserProvenance",
+      "type": "object"
+    },
+    "_Operation": {
+      "enum": [
+        "added",
+        "removed",
+        "modified"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A bounded, read-only page of exact quotations in transition order.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Import Id",
+      "type": "string"
+    },
+    "after_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Import Id",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/P3IFChangeEvidence"
+      },
+      "maxItems": 16,
+      "title": "Items",
+      "type": "array"
+    },
+    "total": {
+      "maximum": 46001,
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "offset": {
+      "maximum": 46001,
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "maximum": 46001,
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "before_import_id",
+    "after_import_id",
+    "items",
+    "total",
+    "offset",
+    "next_offset"
+  ],
+  "title": "P3IFChangeEvidencePage",
+  "type": "object"
+}

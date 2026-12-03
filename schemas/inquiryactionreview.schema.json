@@ -1,0 +1,65 @@
+{
+  "$defs": {
+    "ActionDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A decision on one exact immutable action, without replacing other decisions.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ActionDecision"
+    },
+    "reviewer": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "rationale": {
+      "$ref": "#/$defs/ActionText"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    },
+    "kind": {
+      "const": "inquiry_action_review",
+      "default": "inquiry_action_review",
+      "title": "Kind",
+      "type": "string"
+    },
+    "action_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "reviewer",
+    "rationale",
+    "reviewed_at",
+    "action_id"
+  ],
+  "title": "InquiryActionReview",
+  "type": "object"
+}

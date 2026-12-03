@@ -1,0 +1,100 @@
+{
+  "$defs": {
+    "ParserProvenance": {
+      "additionalProperties": false,
+      "description": "The complete extraction policy bound into a document's identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "none",
+          "default": "none",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "newline_policy": {
+          "const": "preserve",
+          "default": "preserve",
+          "title": "Newline Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ParserProvenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Successful deterministic replay of the document and revision lineage.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "valid": {
+      "const": true,
+      "default": true,
+      "title": "Valid",
+      "type": "boolean"
+    },
+    "parser": {
+      "$ref": "#/$defs/ParserProvenance"
+    },
+    "text_length": {
+      "minimum": 0,
+      "title": "Text Length",
+      "type": "integer"
+    },
+    "structure_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Structure Id",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "document_id",
+    "parser",
+    "text_length",
+    "structure_id"
+  ],
+  "title": "DocumentValidation",
+  "type": "object"
+}

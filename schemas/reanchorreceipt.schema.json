@@ -1,0 +1,197 @@
+{
+  "$defs": {
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "A nonempty half-open span measured in Python Unicode code points.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "anchor",
+          "default": "anchor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "title": "Suffix",
+          "type": "string"
+        },
+        "offset_unit": {
+          "const": "unicode_codepoint",
+          "default": "unicode_codepoint",
+          "title": "Offset Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "ReanchorDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ReanchorReview": {
+      "additionalProperties": false,
+      "description": "An independent immutable decision; prior decisions remain retained.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ReanchorDecision"
+        },
+        "selected_candidate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Candidate"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "reanchor_review",
+          "default": "reanchor_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "new_anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Anchor Id"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "proposal_id"
+      ],
+      "title": "ReanchorReview",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Published decision and optional newly created immutable quotation anchor.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "review_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Review Id",
+      "type": "string"
+    },
+    "review": {
+      "$ref": "#/$defs/ReanchorReview"
+    },
+    "new_anchor_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "New Anchor Id"
+    },
+    "new_anchor": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Anchor"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "review_id",
+    "review"
+  ],
+  "title": "ReanchorReceipt",
+  "type": "object"
+}

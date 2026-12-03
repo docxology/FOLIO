@@ -1,0 +1,43 @@
+{
+  "additionalProperties": false,
+  "description": "An exact quote plus its declared half-open Unicode source offsets.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "document_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Document Id",
+      "type": "string"
+    },
+    "start": {
+      "maximum": 33554432,
+      "minimum": 0,
+      "title": "Start",
+      "type": "integer"
+    },
+    "end": {
+      "exclusiveMinimum": 0,
+      "maximum": 33554432,
+      "title": "End",
+      "type": "integer"
+    },
+    "exact": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "title": "Exact",
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_id",
+    "start",
+    "end",
+    "exact"
+  ],
+  "title": "LiveAnchorSelection",
+  "type": "object"
+}

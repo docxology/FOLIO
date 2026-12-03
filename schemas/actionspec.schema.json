@@ -1,0 +1,175 @@
+{
+  "$defs": {
+    "ActionAlternative": {
+      "additionalProperties": false,
+      "description": "One frame-qualified alternative with a prediction and its implication.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "predicted_outcome": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "predicted_outcome",
+        "implication"
+      ],
+      "title": "ActionAlternative",
+      "type": "object"
+    },
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionNotes": {
+      "items": {
+        "$ref": "#/$defs/ActionText"
+      },
+      "maxItems": 128,
+      "type": "array"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A human-authored proposal; recording it does not execute an experiment.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "key": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "version": {
+      "minimum": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "revision_of": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Revision Of"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "alternatives": {
+      "items": {
+        "$ref": "#/$defs/ActionAlternative"
+      },
+      "maxItems": 32,
+      "minItems": 2,
+      "title": "Alternatives",
+      "type": "array"
+    },
+    "context_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "maxItems": 128,
+      "title": "Context Ids",
+      "type": "array"
+    },
+    "proposed_observation": {
+      "$ref": "#/$defs/ActionText"
+    },
+    "falsification_conditions": {
+      "items": {
+        "$ref": "#/$defs/ActionText"
+      },
+      "maxItems": 128,
+      "minItems": 1,
+      "title": "Falsification Conditions",
+      "type": "array"
+    },
+    "assumptions": {
+      "$ref": "#/$defs/ActionNotes",
+      "default": []
+    },
+    "limitations": {
+      "$ref": "#/$defs/ActionNotes",
+      "default": []
+    },
+    "rationale": {
+      "$ref": "#/$defs/ActionText"
+    },
+    "author": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "authored_at": {
+      "format": "date-time",
+      "title": "Authored At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "key",
+    "version",
+    "inquiry_id",
+    "alternatives",
+    "proposed_observation",
+    "falsification_conditions",
+    "rationale",
+    "author",
+    "authored_at"
+  ],
+  "title": "ActionSpec",
+  "type": "object"
+}

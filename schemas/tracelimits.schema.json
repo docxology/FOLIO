@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "description": "Hard traversal budgets; exhaustion refuses instead of truncating evidence.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "max_depth": {
+      "default": 16,
+      "maximum": 16,
+      "minimum": 0,
+      "title": "Max Depth",
+      "type": "integer"
+    },
+    "max_record_nodes": {
+      "default": 1000,
+      "maximum": 1000,
+      "minimum": 1,
+      "title": "Max Record Nodes",
+      "type": "integer"
+    },
+    "max_edges": {
+      "default": 4096,
+      "maximum": 4096,
+      "minimum": 0,
+      "title": "Max Edges",
+      "type": "integer"
+    },
+    "max_workspace_records": {
+      "default": 10000,
+      "maximum": 10000,
+      "minimum": 1,
+      "title": "Max Workspace Records",
+      "type": "integer"
+    },
+    "max_examined_references": {
+      "default": 50000,
+      "maximum": 50000,
+      "minimum": 0,
+      "title": "Max Examined References",
+      "type": "integer"
+    }
+  },
+  "title": "TraceLimits",
+  "type": "object"
+}

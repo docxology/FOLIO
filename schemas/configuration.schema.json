@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "Constraint": {
+      "additionalProperties": false,
+      "description": "A whole-set prohibition or a conjunctive requirement.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "forbid_all",
+            "requires"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "required": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Required",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "members",
+        "rationale"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "description": "A categorical choice or measured value in one frame.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_keys": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Position Keys",
+          "type": "array"
+        },
+        "axis_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axis Value"
+        }
+      },
+      "required": [
+        "frame_id"
+      ],
+      "title": "Selection",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Explicit selections and assumptions for one composition attempt.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "configuration",
+      "default": "configuration",
+      "title": "Kind",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "selections": {
+      "items": {
+        "$ref": "#/$defs/Selection"
+      },
+      "title": "Selections",
+      "type": "array"
+    },
+    "active_conditions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Active Conditions",
+      "type": "array"
+    },
+    "constraints": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      },
+      "title": "Constraints",
+      "type": "array"
+    },
+    "rationale": {
+      "title": "Rationale",
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "selections",
+    "rationale"
+  ],
+  "title": "Configuration",
+  "type": "object"
+}

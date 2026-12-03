@@ -1,0 +1,403 @@
+{
+  "$defs": {
+    "WorkspaceCount": {
+      "additionalProperties": false,
+      "description": "One exact count in a named metadata category.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "count": {
+          "exclusiveMinimum": 0,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "count"
+      ],
+      "title": "WorkspaceCount",
+      "type": "object"
+    },
+    "WorkspaceDocument": {
+      "additionalProperties": false,
+      "description": "A retained source record and its directly attributable metadata counts.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "anchor_count": {
+          "minimum": 0,
+          "title": "Anchor Count",
+          "type": "integer"
+        },
+        "assessment_count": {
+          "minimum": 0,
+          "title": "Assessment Count",
+          "type": "integer"
+        },
+        "inquiry_count": {
+          "minimum": 0,
+          "title": "Inquiry Count",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revision Of"
+        },
+        "revision_of_retained": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revision Of Retained"
+        }
+      },
+      "required": [
+        "document_id",
+        "label",
+        "anchor_count",
+        "assessment_count",
+        "inquiry_count",
+        "revision_of",
+        "revision_of_retained"
+      ],
+      "title": "WorkspaceDocument",
+      "type": "object"
+    },
+    "WorkspaceEvent": {
+      "additionalProperties": false,
+      "description": "A retained timestamp, its meaning, and explicit context where attributable.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred_at": {
+          "format": "date-time",
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "timestamp_field": {
+          "$ref": "#/$defs/_TimeField"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "inquiry_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Inquiry Id"
+        }
+      },
+      "required": [
+        "record_id",
+        "kind",
+        "occurred_at",
+        "timestamp_field",
+        "label",
+        "document_id",
+        "inquiry_id"
+      ],
+      "title": "WorkspaceEvent",
+      "type": "object"
+    },
+    "_TimeField": {
+      "enum": [
+        "created_at",
+        "authored_at",
+        "reviewed_at",
+        "review.reviewed_at",
+        "recorded_at"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A complete bounded record census and independent metadata pages.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "workspace_corpus",
+      "default": "workspace_corpus",
+      "title": "Kind",
+      "type": "string"
+    },
+    "interpretation": {
+      "const": "retained_record_metadata",
+      "default": "retained_record_metadata",
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "citation_eligibility": {
+      "const": "unchecked",
+      "default": "unchecked",
+      "title": "Citation Eligibility",
+      "type": "string"
+    },
+    "workspace_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Workspace Sha256",
+      "type": "string"
+    },
+    "record_count": {
+      "minimum": 0,
+      "title": "Record Count",
+      "type": "integer"
+    },
+    "document_count": {
+      "minimum": 0,
+      "title": "Document Count",
+      "type": "integer"
+    },
+    "anchor_count": {
+      "minimum": 0,
+      "title": "Anchor Count",
+      "type": "integer"
+    },
+    "assessment_count": {
+      "minimum": 0,
+      "title": "Assessment Count",
+      "type": "integer"
+    },
+    "inquiry_count": {
+      "minimum": 0,
+      "title": "Inquiry Count",
+      "type": "integer"
+    },
+    "frame_count": {
+      "minimum": 0,
+      "title": "Frame Count",
+      "type": "integer"
+    },
+    "frame_position_count": {
+      "minimum": 0,
+      "title": "Frame Position Count",
+      "type": "integer"
+    },
+    "document_revision_count": {
+      "minimum": 0,
+      "title": "Document Revision Count",
+      "type": "integer"
+    },
+    "inquiry_revision_count": {
+      "minimum": 0,
+      "title": "Inquiry Revision Count",
+      "type": "integer"
+    },
+    "unattributed_anchor_count": {
+      "minimum": 0,
+      "title": "Unattributed Anchor Count",
+      "type": "integer"
+    },
+    "unattributed_assessment_count": {
+      "minimum": 0,
+      "title": "Unattributed Assessment Count",
+      "type": "integer"
+    },
+    "missing_inquiry_document_links": {
+      "minimum": 0,
+      "title": "Missing Inquiry Document Links",
+      "type": "integer"
+    },
+    "record_counts": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceCount"
+      },
+      "title": "Record Counts",
+      "type": "array"
+    },
+    "assessment_review_counts": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceCount"
+      },
+      "title": "Assessment Review Counts",
+      "type": "array"
+    },
+    "observation_state_counts": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceCount"
+      },
+      "title": "Observation State Counts",
+      "type": "array"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceDocument"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "documents_total": {
+      "minimum": 0,
+      "title": "Documents Total",
+      "type": "integer"
+    },
+    "document_offset": {
+      "minimum": 0,
+      "title": "Document Offset",
+      "type": "integer"
+    },
+    "next_document_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Document Offset"
+    },
+    "timeline": {
+      "items": {
+        "$ref": "#/$defs/WorkspaceEvent"
+      },
+      "title": "Timeline",
+      "type": "array"
+    },
+    "timeline_total": {
+      "minimum": 0,
+      "title": "Timeline Total",
+      "type": "integer"
+    },
+    "timeline_offset": {
+      "minimum": 0,
+      "title": "Timeline Offset",
+      "type": "integer"
+    },
+    "next_timeline_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Timeline Offset"
+    },
+    "timeline_earliest": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timeline Earliest"
+    },
+    "timeline_latest": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Timeline Latest"
+    }
+  },
+  "required": [
+    "workspace_sha256",
+    "record_count",
+    "document_count",
+    "anchor_count",
+    "assessment_count",
+    "inquiry_count",
+    "frame_count",
+    "frame_position_count",
+    "document_revision_count",
+    "inquiry_revision_count",
+    "unattributed_anchor_count",
+    "unattributed_assessment_count",
+    "missing_inquiry_document_links",
+    "record_counts",
+    "assessment_review_counts",
+    "observation_state_counts",
+    "documents",
+    "documents_total",
+    "document_offset",
+    "next_document_offset",
+    "timeline",
+    "timeline_total",
+    "timeline_offset",
+    "next_timeline_offset",
+    "timeline_earliest",
+    "timeline_latest"
+  ],
+  "title": "WorkspaceCorpus",
+  "type": "object"
+}

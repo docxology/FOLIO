@@ -1,0 +1,1880 @@
+{
+  "passes_per_batch": 128,
+  "public_input_revision": "9c7df292e68c8593c9ac7595936fa6afbeff7c89",
+  "ratios": {
+    "declarations": 9.962157459765116,
+    "source_bytes": 9.97349303489642
+  },
+  "raw_sha256": "0a742dc4ad20b84d9290d961cc0068f777e398fa07572caa53b4bc584f60d5be",
+  "repeats": 32,
+  "runtime": {
+    "citation_verifier_sha256": "d38af96fb3166ce376e1206efe1ac96010847534ec7541e931421dfd3ac367d0",
+    "cpu_affinity": [
+      2
+    ],
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "folio": "0.3.0",
+    "implementation": "CPython",
+    "kernel_release": "6.18.64",
+    "linux_cgroup_cpu_max": "400000 100000",
+    "logical_cpu_count": 5,
+    "machine": "x86_64",
+    "python": "3.15.2",
+    "runner_sha256": "6d07e6700696e976a1022eccf9357b484f2455a8ece2632cc8eed76f5192d862",
+    "scale_runner_sha256": "2f272fdead3203a6077498270bb661a37df98a3945ad79c53d02660133338f37",
+    "system": "Linux",
+    "uv_lock_sha256": "bbd25c639a721188e6f249120b1c1b06833410fa84fcee24c53463996b923b82"
+  },
+  "scales": [
+    {
+      "case_manifest_sha256": "4fb4289eba24307bcb78e01082a6732eedb2cfed8a337f2d056578d1401c017a",
+      "cases": [
+        {
+          "absent_sides": 0,
+          "case_id": "A01",
+          "classification": "identical_bytes",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 16993.5,
+              "median": 8565.9,
+              "min": 8285.4
+            },
+            "declarations_examined": 72,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 16965.8,
+              "median": 8561.4,
+              "min": 8281.3
+            }
+          },
+          "hinted_sides": 0,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 3849.0,
+            "median": 30.0,
+            "min": -5515.3
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 3842.1,
+            "median": 30.3,
+            "min": -5499.9
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 12585.0,
+              "median": 8683.7,
+              "min": 8293.3
+            },
+            "declarations_examined": 72,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 12572.9,
+              "median": 8676.9,
+              "min": 8289.5
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 91950
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A02",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 21867.1,
+              "median": 14364.2,
+              "min": 13766.5
+            },
+            "declarations_examined": 154,
+            "pointer_lookups": 6,
+            "reader_operations": 12,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 21848.6,
+              "median": 14359.1,
+              "min": 13762.0
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -1226.3,
+            "median": -3242.9,
+            "min": -10635.6
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -1234.3,
+            "median": -3244.8,
+            "min": -10626.0
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 17685.9,
+              "median": 11048.3,
+              "min": 10399.4
+            },
+            "declarations_examined": 57,
+            "pointer_lookups": 6,
+            "reader_operations": 8,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 17663.5,
+              "median": 11043.9,
+              "min": 10395.4
+            }
+          },
+          "present_sides": 6,
+          "sides": 6,
+          "source_bytes": 93913
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A03",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 11181.5,
+              "median": 9981.4,
+              "min": 9261.8
+            },
+            "declarations_examined": 94,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 11171.1,
+              "median": 9973.3,
+              "min": 9257.9
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 216.2,
+            "median": -4002.4,
+            "min": -5443.0
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 212.5,
+            "median": -4000.1,
+            "min": -5436.4
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 10167.9,
+              "median": 5884.5,
+              "min": 5527.8
+            },
+            "declarations_examined": 4,
+            "pointer_lookups": 4,
+            "reader_operations": 4,
+            "stable_id_finds": 0,
+            "wall_ns": {
+              "max": 10155.8,
+              "median": 5880.3,
+              "min": 5524.5
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 81744
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A04",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 19302.9,
+              "median": 13712.9,
+              "min": 13062.4
+            },
+            "declarations_examined": 193,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 19292.9,
+              "median": 13707.1,
+              "min": 13058.5
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -2550.0,
+            "median": -3562.2,
+            "min": -8479.5
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -2551.6,
+            "median": -3560.8,
+            "min": -8477.1
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 12001.0,
+              "median": 10061.1,
+              "min": 9478.9
+            },
+            "declarations_examined": 104,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 11991.1,
+              "median": 10054.3,
+              "min": 9473.9
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 93629
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A05",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 21931.5,
+              "median": 10193.3,
+              "min": 9803.9
+            },
+            "declarations_examined": 127,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 21909.9,
+              "median": 10188.6,
+              "min": 9799.2
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -530.1,
+            "median": -2407.4,
+            "min": -5942.1
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -540.6,
+            "median": -2407.4,
+            "min": -5949.8
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 15989.4,
+              "median": 7937.2,
+              "min": 7466.8
+            },
+            "declarations_examined": 55,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 15960.1,
+              "median": 7933.0,
+              "min": 7462.8
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 71371
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A06",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 17188.1,
+              "median": 14821.3,
+              "min": 13925.8
+            },
+            "declarations_examined": 201,
+            "pointer_lookups": 5,
+            "reader_operations": 11,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 17178.6,
+              "median": 14815.3,
+              "min": 13921.5
+            }
+          },
+          "hinted_sides": 5,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -2367.4,
+            "median": -4143.4,
+            "min": -6925.7
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -2368.9,
+            "median": -4143.1,
+            "min": -6921.8
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 12484.6,
+              "median": 10331.1,
+              "min": 9875.1
+            },
+            "declarations_examined": 76,
+            "pointer_lookups": 5,
+            "reader_operations": 6,
+            "stable_id_finds": 1,
+            "wall_ns": {
+              "max": 12476.6,
+              "median": 10326.1,
+              "min": 9871.1
+            }
+          },
+          "present_sides": 5,
+          "sides": 6,
+          "source_bytes": 92406
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A07",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 12599.3,
+              "median": 9705.2,
+              "min": 8968.5
+            },
+            "declarations_examined": 169,
+            "pointer_lookups": 2,
+            "reader_operations": 6,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 12587.2,
+              "median": 9696.7,
+              "min": 8964.4
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 90.6,
+            "median": -1075.8,
+            "min": -4082.5
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 84.2,
+            "median": -1075.8,
+            "min": -4078.8
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 10063.0,
+              "median": 8470.3,
+              "min": 7950.1
+            },
+            "declarations_examined": 144,
+            "pointer_lookups": 2,
+            "reader_operations": 4,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 10050.6,
+              "median": 8461.6,
+              "min": 7945.6
+            }
+          },
+          "present_sides": 2,
+          "sides": 4,
+          "source_bytes": 83224
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A08",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 13049.4,
+              "median": 9906.3,
+              "min": 9275.3
+            },
+            "declarations_examined": 144,
+            "pointer_lookups": 3,
+            "reader_operations": 7,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 16844.1,
+              "median": 9900.3,
+              "min": 9271.5
+            }
+          },
+          "hinted_sides": 1,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 1850.0,
+            "median": -872.5,
+            "min": -4287.2
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 1845.3,
+            "median": -870.7,
+            "min": -8410.7
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 12457.8,
+              "median": 8805.8,
+              "min": 8400.2
+            },
+            "declarations_examined": 119,
+            "pointer_lookups": 3,
+            "reader_operations": 6,
+            "stable_id_finds": 3,
+            "wall_ns": {
+              "max": 12448.1,
+              "median": 8801.6,
+              "min": 8396.5
+            }
+          },
+          "present_sides": 3,
+          "sides": 4,
+          "source_bytes": 82778
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A09",
+          "classification": "encoding_only",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 12900.2,
+              "median": 10300.9,
+              "min": 9677.4
+            },
+            "declarations_examined": 106,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 12890.9,
+              "median": 10294.4,
+              "min": 9673.1
+            }
+          },
+          "hinted_sides": 0,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 1387.0,
+            "median": -141.7,
+            "min": -1592.5
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 1382.8,
+            "median": -141.4,
+            "min": -1587.3
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 12168.7,
+              "median": 10241.3,
+              "min": 9526.2
+            },
+            "declarations_examined": 106,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 12158.7,
+              "median": 10231.4,
+              "min": 9522.4
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 90597
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A10",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 16930.1,
+              "median": 14715.2,
+              "min": 14063.1
+            },
+            "declarations_examined": 159,
+            "pointer_lookups": 6,
+            "reader_operations": 12,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 16920.0,
+              "median": 14708.3,
+              "min": 14058.7
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -1959.2,
+            "median": -3691.0,
+            "min": -5912.0
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -1963.7,
+            "median": -3690.9,
+            "min": -5908.7
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 12479.7,
+              "median": 11062.7,
+              "min": 10318.5
+            },
+            "declarations_examined": 57,
+            "pointer_lookups": 6,
+            "reader_operations": 8,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 12470.8,
+              "median": 11055.9,
+              "min": 10314.5
+            }
+          },
+          "present_sides": 6,
+          "sides": 6,
+          "source_bytes": 89176
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A11",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 11178.7,
+              "median": 9701.9,
+              "min": 9155.9
+            },
+            "declarations_examined": 101,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 11171.0,
+              "median": 9697.9,
+              "min": 9151.7
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 537.8,
+            "median": -1928.9,
+            "min": -3460.6
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 536.4,
+            "median": -1927.9,
+            "min": -3456.8
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 10287.0,
+              "median": 7841.9,
+              "min": 7528.3
+            },
+            "declarations_examined": 55,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 10278.0,
+              "median": 7837.6,
+              "min": 7524.6
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 78596
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A12",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 11215.5,
+              "median": 8970.6,
+              "min": 8558.8
+            },
+            "declarations_examined": 118,
+            "pointer_lookups": 3,
+            "reader_operations": 7,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 11205.9,
+              "median": 8966.4,
+              "min": 8554.4
+            }
+          },
+          "hinted_sides": 3,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -1172.8,
+            "median": -2253.6,
+            "min": -3690.8
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -1177.2,
+            "median": -2253.5,
+            "min": -3689.0
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 8320.9,
+              "median": 6781.1,
+              "min": 6430.1
+            },
+            "declarations_examined": 66,
+            "pointer_lookups": 3,
+            "reader_operations": 4,
+            "stable_id_finds": 1,
+            "wall_ns": {
+              "max": 8313.1,
+              "median": 6776.9,
+              "min": 6426.4
+            }
+          },
+          "present_sides": 3,
+          "sides": 4,
+          "source_bytes": 78964
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A13",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 25973.9,
+              "median": 14101.5,
+              "min": 13128.6
+            },
+            "declarations_examined": 206,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 25954.7,
+              "median": 14093.1,
+              "min": 13124.7
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -1166.2,
+            "median": -3995.6,
+            "min": -8268.7
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -1170.3,
+            "median": -3997.3,
+            "min": -8274.4
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 17705.1,
+              "median": 10267.6,
+              "min": 9434.7
+            },
+            "declarations_examined": 104,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 17680.3,
+              "median": 10260.4,
+              "min": 9430.3
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 80090
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A14",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 13199.1,
+              "median": 9536.6,
+              "min": 8786.1
+            },
+            "declarations_examined": 97,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 13187.2,
+              "median": 9528.6,
+              "min": 8782.1
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -831.2,
+            "median": -1814.2,
+            "min": -4339.8
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -832.6,
+            "median": -1813.0,
+            "min": -4336.6
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 8998.7,
+              "median": 7649.4,
+              "min": 7340.7
+            },
+            "declarations_examined": 55,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 8993.7,
+              "median": 7645.4,
+              "min": 7337.1
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 68617
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A15",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 17315.7,
+              "median": 13040.2,
+              "min": 11931.0
+            },
+            "declarations_examined": 157,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 17299.8,
+              "median": 13033.6,
+              "min": 11926.9
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 514.8,
+            "median": -1648.8,
+            "min": -4909.0
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 512.5,
+            "median": -1646.8,
+            "min": -4898.1
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 13388.3,
+              "median": 11539.6,
+              "min": 10477.5
+            },
+            "declarations_examined": 130,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 13379.5,
+              "median": 11532.4,
+              "min": 10473.3
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 78616
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A16",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 24008.2,
+              "median": 11122.7,
+              "min": 10671.7
+            },
+            "declarations_examined": 119,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 23980.2,
+              "median": 11117.3,
+              "min": 10667.5
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -1585.4,
+            "median": -4121.0,
+            "min": -17429.4
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -1590.6,
+            "median": -4120.9,
+            "min": -17406.1
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 9171.4,
+              "median": 6865.5,
+              "min": 6549.2
+            },
+            "declarations_examined": 4,
+            "pointer_lookups": 4,
+            "reader_operations": 4,
+            "stable_id_finds": 0,
+            "wall_ns": {
+              "max": 9161.9,
+              "median": 6861.3,
+              "min": 6545.3
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 91258
+        }
+      ],
+      "declarations": 6897,
+      "factor": 1,
+      "summary": {
+        "absent_sides": 11,
+        "fallback": {
+          "correct_sides": 76,
+          "cpu_ns": {
+            "max": 199906.7,
+            "median": 187104.4,
+            "min": 181418.2
+          },
+          "declarations_examined": 2217,
+          "pointer_lookups": 65,
+          "reader_operations": 141,
+          "stable_id_finds": 76,
+          "wall_ns": {
+            "max": 199784.2,
+            "median": 187228.8,
+            "min": 181327.4
+          }
+        },
+        "hinted_sides": 45,
+        "paired_pointer_minus_fallback_cpu_ns": {
+          "max": -31527.5,
+          "median": -40180.7,
+          "min": -52465.7
+        },
+        "paired_pointer_minus_fallback_wall_ns": {
+          "max": -31537.7,
+          "median": -40705.3,
+          "min": -52693.2
+        },
+        "pointer": {
+          "correct_sides": 76,
+          "cpu_ns": {
+            "max": 155701.6,
+            "median": 147120.7,
+            "min": 141374.1
+          },
+          "declarations_examined": 1208,
+          "pointer_lookups": 65,
+          "reader_operations": 96,
+          "stable_id_finds": 31,
+          "wall_ns": {
+            "max": 155572.3,
+            "median": 147027.9,
+            "min": 141295.5
+          }
+        },
+        "present_sides": 65,
+        "sides": 76,
+        "source_bytes": 1346929
+      }
+    },
+    {
+      "case_manifest_sha256": "715c7dbc9cb083082ec8669729dea74e50870b55bb31c638dbf2540dce8d219f",
+      "cases": [
+        {
+          "absent_sides": 0,
+          "case_id": "A01",
+          "classification": "identical_bytes",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 37014.1,
+              "median": 24002.2,
+              "min": 22431.7
+            },
+            "declarations_examined": 684,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 36994.4,
+              "median": 23995.6,
+              "min": 22427.2
+            }
+          },
+          "hinted_sides": 0,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 7573.9,
+            "median": -227.9,
+            "min": -12321.2
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 7561.5,
+            "median": -227.4,
+            "min": -12311.3
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 38248.7,
+              "median": 24380.6,
+              "min": 22563.1
+            },
+            "declarations_examined": 684,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 38223.6,
+              "median": 24371.4,
+              "min": 22558.8
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 885534
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A02",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 62394.5,
+              "median": 48401.3,
+              "min": 45307.2
+            },
+            "declarations_examined": 1486,
+            "pointer_lookups": 6,
+            "reader_operations": 12,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 62377.5,
+              "median": 48389.0,
+              "min": 45300.9
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -23152.2,
+            "median": -25273.1,
+            "min": -35156.7
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -23155.8,
+            "median": -25298.2,
+            "min": -35150.7
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 27237.8,
+              "median": 22641.4,
+              "min": 21165.9
+            },
+            "declarations_examined": 516,
+            "pointer_lookups": 6,
+            "reader_operations": 8,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 27226.8,
+              "median": 22632.4,
+              "min": 21161.5
+            }
+          },
+          "present_sides": 6,
+          "sides": 6,
+          "source_bytes": 903139
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A03",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 47706.9,
+              "median": 30145.1,
+              "min": 28449.4
+            },
+            "declarations_examined": 904,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 47681.6,
+              "median": 30137.1,
+              "min": 28444.5
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -22673.8,
+            "median": -23846.1,
+            "min": -41632.5
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -22673.1,
+            "median": -23844.5,
+            "min": -41612.0
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 7097.1,
+              "median": 5962.4,
+              "min": 5469.0
+            },
+            "declarations_examined": 4,
+            "pointer_lookups": 4,
+            "reader_operations": 4,
+            "stable_id_finds": 0,
+            "wall_ns": {
+              "max": 7088.9,
+              "median": 5958.4,
+              "min": 5465.7
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 820140
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A04",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 64133.8,
+              "median": 54845.5,
+              "min": 52230.2
+            },
+            "declarations_examined": 1894,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 64114.1,
+              "median": 54834.2,
+              "min": 52223.4
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -17475.3,
+            "median": -23922.3,
+            "min": -32786.9
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -17483.0,
+            "median": -23920.7,
+            "min": -32775.8
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 37474.5,
+              "median": 30866.7,
+              "min": 28744.9
+            },
+            "declarations_examined": 1004,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 37456.4,
+              "median": 30859.6,
+              "min": 28740.1
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 900245
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A05",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 44267.4,
+              "median": 38139.3,
+              "min": 36076.2
+            },
+            "declarations_examined": 1234,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 44252.3,
+              "median": 38131.3,
+              "min": 36069.2
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -9045.5,
+            "median": -18311.7,
+            "min": -22865.9
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -9058.3,
+            "median": -18309.3,
+            "min": -22855.5
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 27346.3,
+              "median": 19291.3,
+              "min": 17984.5
+            },
+            "declarations_examined": 514,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 27324.5,
+              "median": 19283.9,
+              "min": 17980.3
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 807211
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A06",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 61454.9,
+              "median": 55582.6,
+              "min": 53292.3
+            },
+            "declarations_examined": 1956,
+            "pointer_lookups": 5,
+            "reader_operations": 11,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 61437.6,
+              "median": 55572.1,
+              "min": 53285.4
+            }
+          },
+          "hinted_sides": 5,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -25369.3,
+            "median": -30569.6,
+            "min": -36005.3
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -25371.4,
+            "median": -30565.2,
+            "min": -35993.7
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 28483.7,
+              "median": 24812.8,
+              "min": 23796.7
+            },
+            "declarations_examined": 724,
+            "pointer_lookups": 5,
+            "reader_operations": 6,
+            "stable_id_finds": 1,
+            "wall_ns": {
+              "max": 28471.8,
+              "median": 24830.4,
+              "min": 23792.0
+            }
+          },
+          "present_sides": 5,
+          "sides": 6,
+          "source_bytes": 893460
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A07",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 49272.2,
+              "median": 45913.4,
+              "min": 42942.0
+            },
+            "declarations_examined": 1672,
+            "pointer_lookups": 2,
+            "reader_operations": 6,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 49258.6,
+              "median": 45900.5,
+              "min": 42936.5
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 27105.8,
+            "median": -7134.0,
+            "min": -11690.9
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 27096.4,
+            "median": -7135.8,
+            "min": -11685.9
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 76039.6,
+              "median": 38279.4,
+              "min": 36314.8
+            },
+            "declarations_examined": 1422,
+            "pointer_lookups": 2,
+            "reader_operations": 4,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 76015.2,
+              "median": 38270.6,
+              "min": 36309.5
+            }
+          },
+          "present_sides": 2,
+          "sides": 4,
+          "source_bytes": 828010
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A08",
+          "classification": "declared_change",
+          "domain": "ScienceResearch",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 62946.2,
+              "median": 40881.8,
+              "min": 39376.7
+            },
+            "declarations_examined": 1422,
+            "pointer_lookups": 3,
+            "reader_operations": 7,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 62768.6,
+              "median": 40869.8,
+              "min": 39370.7
+            }
+          },
+          "hinted_sides": 1,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 4011.9,
+            "median": -6683.4,
+            "min": -12440.6
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 4002.5,
+            "median": -6682.1,
+            "min": -12438.6
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 55500.2,
+              "median": 35165.4,
+              "min": 32686.4
+            },
+            "declarations_examined": 1172,
+            "pointer_lookups": 3,
+            "reader_operations": 6,
+            "stable_id_finds": 3,
+            "wall_ns": {
+              "max": 54574.1,
+              "median": 35154.8,
+              "min": 32680.5
+            }
+          },
+          "present_sides": 3,
+          "sides": 4,
+          "source_bytes": 826286
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A09",
+          "classification": "encoding_only",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 36777.4,
+              "median": 33043.3,
+              "min": 30970.5
+            },
+            "declarations_examined": 1024,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 36765.6,
+              "median": 33033.5,
+              "min": 30965.2
+            }
+          },
+          "hinted_sides": 0,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 4073.6,
+            "median": 675.7,
+            "min": -3733.3
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 4067.5,
+            "median": 674.9,
+            "min": -3729.9
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 36617.0,
+              "median": 33304.9,
+              "min": 30187.3
+            },
+            "declarations_examined": 1024,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 36605.6,
+              "median": 33297.8,
+              "min": 30182.1
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 869295
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A10",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 53325.2,
+              "median": 48283.7,
+              "min": 46808.6
+            },
+            "declarations_examined": 1536,
+            "pointer_lookups": 6,
+            "reader_operations": 12,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 53311.9,
+              "median": 48273.0,
+              "min": 46799.8
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -24082.4,
+            "median": -25733.6,
+            "min": -30451.6
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -24081.0,
+            "median": -25733.1,
+            "min": -30445.0
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 25652.2,
+              "median": 22412.6,
+              "min": 21139.8
+            },
+            "declarations_examined": 516,
+            "pointer_lookups": 6,
+            "reader_operations": 8,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 25640.0,
+              "median": 22433.0,
+              "min": 21135.1
+            }
+          },
+          "present_sides": 6,
+          "sides": 6,
+          "source_bytes": 857938
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A11",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 95035.8,
+              "median": 31731.5,
+              "min": 29858.5
+            },
+            "declarations_examined": 974,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 94836.6,
+              "median": 31723.3,
+              "min": 29853.6
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -8653.9,
+            "median": -12519.1,
+            "min": -63258.7
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -8660.1,
+            "median": -12516.8,
+            "min": -63092.0
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 31777.0,
+              "median": 19072.5,
+              "min": 18075.4
+            },
+            "declarations_examined": 514,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 31744.5,
+              "median": 19067.5,
+              "min": 18071.4
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 793808
+        },
+        {
+          "absent_sides": 1,
+          "case_id": "A12",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 39479.3,
+              "median": 34546.1,
+              "min": 32547.6
+            },
+            "declarations_examined": 1162,
+            "pointer_lookups": 3,
+            "reader_operations": 7,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 39465.3,
+              "median": 34538.5,
+              "min": 32542.4
+            }
+          },
+          "hinted_sides": 3,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -11062.5,
+            "median": -14192.5,
+            "min": -18990.9
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -11062.1,
+            "median": -14190.9,
+            "min": -18987.1
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 22560.4,
+              "median": 19585.5,
+              "min": 18780.9
+            },
+            "declarations_examined": 642,
+            "pointer_lookups": 3,
+            "reader_operations": 4,
+            "stable_id_finds": 1,
+            "wall_ns": {
+              "max": 22550.9,
+              "median": 19580.2,
+              "min": 18776.5
+            }
+          },
+          "present_sides": 3,
+          "sides": 4,
+          "source_bytes": 799000
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A13",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 86295.4,
+              "median": 58032.9,
+              "min": 54736.2
+            },
+            "declarations_examined": 2024,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 86272.3,
+              "median": 58021.8,
+              "min": 54729.4
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -22331.1,
+            "median": -27128.4,
+            "min": -55085.3
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -22330.5,
+            "median": -27124.3,
+            "min": -55071.4
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 39692.7,
+              "median": 31180.5,
+              "min": 29843.1
+            },
+            "declarations_examined": 1004,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 39677.4,
+              "median": 31171.2,
+              "min": 29837.1
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 798704
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A14",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 38336.3,
+              "median": 30118.4,
+              "min": 29099.2
+            },
+            "declarations_examined": 934,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 38325.3,
+              "median": 30109.7,
+              "min": 29094.2
+            }
+          },
+          "hinted_sides": 2,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": 1049.3,
+            "median": -10767.6,
+            "min": -15726.4
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": 1035.0,
+            "median": -10766.0,
+            "min": -15722.2
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 32138.7,
+              "median": 19563.0,
+              "min": 17967.7
+            },
+            "declarations_examined": 514,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 32111.6,
+              "median": 19556.9,
+              "min": 17963.6
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 780427
+        },
+        {
+          "absent_sides": 2,
+          "case_id": "A15",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 67127.7,
+              "median": 45571.6,
+              "min": 42859.6
+            },
+            "declarations_examined": 1516,
+            "pointer_lookups": 4,
+            "reader_operations": 10,
+            "stable_id_finds": 6,
+            "wall_ns": {
+              "max": 67103.1,
+              "median": 45560.2,
+              "min": 42853.9
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -2651.5,
+            "median": -7454.2,
+            "min": -26906.8
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -2657.8,
+            "median": -7454.5,
+            "min": -26894.6
+          },
+          "pointer": {
+            "correct_sides": 6,
+            "cpu_ns": {
+              "max": 44053.8,
+              "median": 38203.3,
+              "min": 36089.1
+            },
+            "declarations_examined": 1264,
+            "pointer_lookups": 4,
+            "reader_operations": 6,
+            "stable_id_finds": 2,
+            "wall_ns": {
+              "max": 44037.8,
+              "median": 38191.8,
+              "min": 36083.3
+            }
+          },
+          "present_sides": 4,
+          "sides": 6,
+          "source_bytes": 793828
+        },
+        {
+          "absent_sides": 0,
+          "case_id": "A16",
+          "classification": "declared_change",
+          "domain": "MathEducation",
+          "fallback": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 100669.7,
+              "median": 36679.2,
+              "min": 35497.3
+            },
+            "declarations_examined": 1154,
+            "pointer_lookups": 4,
+            "reader_operations": 8,
+            "stable_id_finds": 4,
+            "wall_ns": {
+              "max": 100482.4,
+              "median": 36669.5,
+              "min": 35492.0
+            }
+          },
+          "hinted_sides": 4,
+          "paired_pointer_minus_fallback_cpu_ns": {
+            "max": -28131.3,
+            "median": -29868.9,
+            "min": -93769.2
+          },
+          "paired_pointer_minus_fallback_wall_ns": {
+            "max": -28132.0,
+            "median": -29862.9,
+            "min": -93587.8
+          },
+          "pointer": {
+            "correct_sides": 4,
+            "cpu_ns": {
+              "max": 8538.2,
+              "median": 6907.1,
+              "min": 6540.0
+            },
+            "declarations_examined": 4,
+            "pointer_lookups": 4,
+            "reader_operations": 4,
+            "stable_id_finds": 0,
+            "wall_ns": {
+              "max": 8528.2,
+              "median": 6902.2,
+              "min": 6535.7
+            }
+          },
+          "present_sides": 4,
+          "sides": 4,
+          "source_bytes": 876562
+        }
+      ],
+      "declarations": 68709,
+      "factor": 10,
+      "summary": {
+        "absent_sides": 11,
+        "fallback": {
+          "correct_sides": 76,
+          "cpu_ns": {
+            "max": 729399.1,
+            "median": 664804.5,
+            "min": 644068.1
+          },
+          "declarations_examined": 21576,
+          "pointer_lookups": 65,
+          "reader_operations": 141,
+          "stable_id_finds": 76,
+          "wall_ns": {
+            "max": 728920.6,
+            "median": 664656.2,
+            "min": 643931.1
+          }
+        },
+        "hinted_sides": 45,
+        "paired_pointer_minus_fallback_cpu_ns": {
+          "max": -228643.8,
+          "median": -270455.0,
+          "min": -345231.7
+        },
+        "paired_pointer_minus_fallback_wall_ns": {
+          "max": -228654.6,
+          "median": -270375.6,
+          "min": -344859.3
+        },
+        "pointer": {
+          "correct_sides": 76,
+          "cpu_ns": {
+            "max": 445213.8,
+            "median": 396862.5,
+            "min": 384167.3
+          },
+          "declarations_examined": 11522,
+          "pointer_lookups": 65,
+          "reader_operations": 96,
+          "stable_id_finds": 31,
+          "wall_ns": {
+            "max": 445050.7,
+            "median": 396740.1,
+            "min": 384061.3
+          }
+        },
+        "present_sides": 65,
+        "sides": 76,
+        "source_bytes": 13433587
+      }
+    }
+  ],
+  "schema_version": "folio.p3if-navigation-input-scale.v1",
+  "scope": "same public pairs and query IDs, with deterministic unchanged distractors",
+  "source_case_count": 16,
+  "summary_timing_scope": "sum of case-pass times within each paired round",
+  "timing_unit": "nanoseconds per complete case pass",
+  "warmups": 6
+}

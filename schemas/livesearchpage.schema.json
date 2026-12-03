@@ -1,0 +1,280 @@
+{
+  "$defs": {
+    "SearchContinuation": {
+      "additionalProperties": false,
+      "description": "Locate the first withheld match after the bounded hit offset is exhausted.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_offset": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Document Offset",
+          "type": "integer"
+        },
+        "source_start": {
+          "maximum": 33554432,
+          "minimum": 0,
+          "title": "Source Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "document_offset",
+        "source_start"
+      ],
+      "title": "SearchContinuation",
+      "type": "object"
+    },
+    "SearchHit": {
+      "additionalProperties": false,
+      "description": "A directly citable result; obtaining it does not create an Anchor.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "maxLength": 32,
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "maxLength": 32,
+          "title": "Suffix",
+          "type": "string"
+        },
+        "locators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locators",
+          "type": "array"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix",
+        "locators",
+        "document_id"
+      ],
+      "title": "SearchHit",
+      "type": "object"
+    },
+    "SearchUnavailable": {
+      "additionalProperties": false,
+      "description": "A document whose source cannot support exact matching.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/_Unavailable"
+        }
+      },
+      "required": [
+        "document_id",
+        "reason"
+      ],
+      "title": "SearchUnavailable",
+      "type": "object"
+    },
+    "_Unavailable": {
+      "enum": [
+        "unavailable",
+        "integrity_failure",
+        "source_budget",
+        "replay_deadline"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Exact matches and coverage for a deterministic window of retained documents.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "live_search_page",
+      "default": "live_search_page",
+      "title": "Kind",
+      "type": "string"
+    },
+    "matching": {
+      "const": "exact_case_sensitive_overlapping",
+      "default": "exact_case_sensitive_overlapping",
+      "title": "Matching",
+      "type": "string"
+    },
+    "workspace_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Workspace Sha256",
+      "type": "string"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "hits": {
+      "items": {
+        "$ref": "#/$defs/SearchHit"
+      },
+      "title": "Hits",
+      "type": "array"
+    },
+    "offset": {
+      "title": "Offset",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    },
+    "document_offset": {
+      "title": "Document Offset",
+      "type": "integer"
+    },
+    "next_document_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Document Offset"
+    },
+    "source_start": {
+      "default": 0,
+      "maximum": 33554432,
+      "minimum": 0,
+      "title": "Source Start",
+      "type": "integer"
+    },
+    "next_match": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SearchContinuation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "total_documents": {
+      "title": "Total Documents",
+      "type": "integer"
+    },
+    "checked_documents": {
+      "title": "Checked Documents",
+      "type": "integer"
+    },
+    "verified_documents": {
+      "title": "Verified Documents",
+      "type": "integer"
+    },
+    "unavailable_documents": {
+      "title": "Unavailable Documents",
+      "type": "integer"
+    },
+    "documents_with_unavailable_regions": {
+      "title": "Documents With Unavailable Regions",
+      "type": "integer"
+    },
+    "unavailable": {
+      "items": {
+        "$ref": "#/$defs/SearchUnavailable"
+      },
+      "title": "Unavailable",
+      "type": "array"
+    },
+    "searched_codepoints": {
+      "title": "Searched Codepoints",
+      "type": "integer"
+    },
+    "scope_complete": {
+      "title": "Scope Complete",
+      "type": "boolean"
+    },
+    "stop_reason": {
+      "enum": [
+        "end",
+        "hit_window",
+        "source_budget",
+        "replay_deadline"
+      ],
+      "title": "Stop Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_sha256",
+    "query",
+    "hits",
+    "offset",
+    "next_offset",
+    "document_offset",
+    "next_document_offset",
+    "total_documents",
+    "checked_documents",
+    "verified_documents",
+    "unavailable_documents",
+    "documents_with_unavailable_regions",
+    "unavailable",
+    "searched_codepoints",
+    "scope_complete",
+    "stop_reason"
+  ],
+  "title": "LiveSearchPage",
+  "type": "object"
+}

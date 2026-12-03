@@ -1,0 +1,66 @@
+"""Compatibility re-export of the vendored public P3IF wire contract.
+
+``folio._vendor.interchange`` is a byte-identical copy of the public
+``p3if/src/p3if/interchange.py``; FOLIO modules that predate that layout keep
+importing from this name. The re-export adds no behavior.
+"""
+
+from folio._vendor.interchange import (
+    FORMAT,
+    MAX_AXIS_ITEMS,
+    MAX_BYTES,
+    MAX_DEPTH,
+    MAX_JSON_VALUES,
+    MAX_RELATIONSHIPS,
+    SCHEMA_ID,
+    VERSION,
+    Description,
+    Domain,
+    FrameworkIdentity,
+    Identity,
+    Interchange,
+    InterchangeError,
+    InterchangePerspective,
+    InterchangeProcess,
+    InterchangeProperty,
+    InterchangeRelationship,
+    JSONMap,
+    Name,
+    Nullable,
+    Score,
+    canonical_bytes,
+    decode_json,
+    interchange_schema,
+    interchange_sha256,
+    load_interchange,
+)
+
+__all__ = [
+    "FORMAT",
+    "MAX_AXIS_ITEMS",
+    "MAX_BYTES",
+    "MAX_DEPTH",
+    "MAX_JSON_VALUES",
+    "MAX_RELATIONSHIPS",
+    "SCHEMA_ID",
+    "VERSION",
+    "Description",
+    "Domain",
+    "FrameworkIdentity",
+    "Identity",
+    "Interchange",
+    "InterchangeError",
+    "InterchangePerspective",
+    "InterchangeProcess",
+    "InterchangeProperty",
+    "InterchangeRelationship",
+    "JSONMap",
+    "Name",
+    "Nullable",
+    "Score",
+    "canonical_bytes",
+    "decode_json",
+    "interchange_schema",
+    "interchange_sha256",
+    "load_interchange",
+]

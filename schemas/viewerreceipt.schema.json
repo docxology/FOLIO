@@ -1,0 +1,64 @@
+{
+  "additionalProperties": false,
+  "description": "Identify a newly created, immutable snapshot of a validated inquiry.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "offline_viewer",
+      "default": "offline_viewer",
+      "title": "Kind",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "destination": {
+      "format": "path",
+      "title": "Destination",
+      "type": "string"
+    },
+    "bytes_written": {
+      "exclusiveMinimum": 0,
+      "title": "Bytes Written",
+      "type": "integer"
+    },
+    "sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Sha256",
+      "type": "string"
+    },
+    "document_count": {
+      "minimum": 0,
+      "title": "Document Count",
+      "type": "integer"
+    },
+    "passage_count": {
+      "minimum": 0,
+      "title": "Passage Count",
+      "type": "integer"
+    },
+    "cell_count": {
+      "minimum": 0,
+      "title": "Cell Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "destination",
+    "bytes_written",
+    "sha256",
+    "document_count",
+    "passage_count",
+    "cell_count"
+  ],
+  "title": "ViewerReceipt",
+  "type": "object"
+}

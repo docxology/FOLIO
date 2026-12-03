@@ -1,0 +1,119 @@
+{
+  "additionalProperties": false,
+  "description": "Evidence access and relevance, separate from an assessor's stance.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "evidence",
+      "default": "evidence",
+      "title": "Kind",
+      "type": "string"
+    },
+    "claim_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "document_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Id"
+    },
+    "anchor_id": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anchor Id"
+    },
+    "locator": {
+      "minLength": 1,
+      "title": "Locator",
+      "type": "string"
+    },
+    "relation": {
+      "default": "contextual",
+      "enum": [
+        "support",
+        "challenge",
+        "mixed",
+        "contextual"
+      ],
+      "title": "Relation",
+      "type": "string"
+    },
+    "access": {
+      "default": "not_checked",
+      "enum": [
+        "available",
+        "unavailable",
+        "not_checked"
+      ],
+      "title": "Access",
+      "type": "string"
+    },
+    "verification": {
+      "default": "unverified",
+      "enum": [
+        "verified",
+        "unverified",
+        "failed"
+      ],
+      "title": "Verification",
+      "type": "string"
+    },
+    "directness": {
+      "default": "unspecified",
+      "minLength": 1,
+      "title": "Directness",
+      "type": "string"
+    },
+    "scope_match": {
+      "default": "unspecified",
+      "minLength": 1,
+      "title": "Scope Match",
+      "type": "string"
+    },
+    "limitations": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Limitations",
+      "type": "array"
+    },
+    "dependency_clusters": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Dependency Clusters",
+      "type": "array"
+    }
+  },
+  "required": [
+    "claim_id",
+    "locator"
+  ],
+  "title": "Evidence",
+  "type": "object"
+}

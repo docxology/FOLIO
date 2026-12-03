@@ -1,0 +1,362 @@
+{
+  "$defs": {
+    "FrameOperation": {
+      "additionalProperties": false,
+      "description": "Preserved inputs and outputs of one derivation or relation proposal.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "proposer": {
+          "minLength": 1,
+          "title": "Proposer",
+          "type": "string"
+        },
+        "authored_at": {
+          "format": "date-time",
+          "title": "Authored At",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "kind": {
+          "const": "frame_operation",
+          "default": "frame_operation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/OperationAction"
+        },
+        "input_frame_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Input Frame Ids",
+          "type": "array"
+        },
+        "output_frame_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Output Frame Ids",
+          "type": "array"
+        },
+        "position_mappings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PositionMapping"
+          },
+          "title": "Position Mappings",
+          "type": "array"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationProposal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rationale",
+        "proposer",
+        "authored_at",
+        "action",
+        "input_frame_ids"
+      ],
+      "title": "FrameOperation",
+      "type": "object"
+    },
+    "FrameOperationReview": {
+      "additionalProperties": false,
+      "description": "An independently retained acceptance or rejection of one operation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ReviewDecision"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "frame_operation_review",
+          "default": "frame_operation_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Operation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "operation_id"
+      ],
+      "title": "FrameOperationReview",
+      "type": "object"
+    },
+    "OperationAction": {
+      "enum": [
+        "merge",
+        "split",
+        "transform",
+        "relation"
+      ],
+      "type": "string"
+    },
+    "OperationStatus": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "PositionMapping": {
+      "additionalProperties": false,
+      "description": "One caller-declared correspondence between frame-qualified positions.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Option"
+        },
+        "target": {
+          "$ref": "#/$defs/Option"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "PositionMapping",
+      "type": "object"
+    },
+    "RelationKind": {
+      "enum": [
+        "complement",
+        "logical_contrary",
+        "blakean_contrary",
+        "compatible",
+        "independent",
+        "entails",
+        "transforms",
+        "refines",
+        "challenges",
+        "context_dependent"
+      ],
+      "type": "string"
+    },
+    "RelationProposal": {
+      "additionalProperties": false,
+      "description": "Scoped relation endpoints; a proposal never edits a frame's relations.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "endpoints": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "endpoints",
+        "scope",
+        "rationale"
+      ],
+      "title": "RelationProposal",
+      "type": "object"
+    },
+    "ReviewDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All independent review evidence without implicit relation promotion.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operation_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/FrameOperation"
+    },
+    "status": {
+      "$ref": "#/$defs/OperationStatus"
+    },
+    "review_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Review Ids",
+      "type": "array"
+    },
+    "reviews": {
+      "items": {
+        "$ref": "#/$defs/FrameOperationReview"
+      },
+      "title": "Reviews",
+      "type": "array"
+    }
+  },
+  "required": [
+    "operation_id",
+    "operation",
+    "status",
+    "review_ids",
+    "reviews"
+  ],
+  "title": "OperationInspection",
+  "type": "object"
+}

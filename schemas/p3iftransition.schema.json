@@ -1,0 +1,271 @@
+{
+  "$defs": {
+    "InterchangeTransition": {
+      "additionalProperties": false,
+      "description": "Ordered snapshot identities and their sparse coordinate changes.",
+      "properties": {
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "before_sha256": {
+          "title": "Before Sha256",
+          "type": "string"
+        },
+        "after_sha256": {
+          "title": "After Sha256",
+          "type": "string"
+        },
+        "axes": {
+          "$ref": "#/$defs/TransitionAxes"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/TransitionEvent"
+          },
+          "title": "Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "framework_id",
+        "before_sha256",
+        "after_sha256",
+        "axes",
+        "events"
+      ],
+      "title": "InterchangeTransition",
+      "type": "object"
+    },
+    "TransitionAxes": {
+      "additionalProperties": false,
+      "description": "Sorted unions of the identities declared on each axis.",
+      "properties": {
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Properties"
+        },
+        "processes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Processes",
+          "type": "array"
+        },
+        "perspectives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Perspectives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "properties",
+        "processes",
+        "perspectives"
+      ],
+      "title": "TransitionAxes",
+      "type": "object"
+    },
+    "TransitionEvent": {
+      "additionalProperties": false,
+      "description": "One stable identity change and its declared coordinate at each stage.",
+      "properties": {
+        "kind": {
+          "enum": [
+            "framework",
+            "property",
+            "process",
+            "perspective",
+            "relationship"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "change": {
+          "enum": [
+            "added",
+            "removed",
+            "modified"
+          ],
+          "title": "Change",
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "rewired": {
+          "title": "Rewired",
+          "type": "boolean"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Before"
+        },
+        "after": {
+          "anyOf": [
+            {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "After"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "change",
+        "fields",
+        "rewired",
+        "before",
+        "after"
+      ],
+      "title": "TransitionEvent",
+      "type": "object"
+    },
+    "_Count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Public sparse transition bound to the exact imports and its visible event window.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "before_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Before Import Id",
+      "type": "string"
+    },
+    "after_import_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "After Import Id",
+      "type": "string"
+    },
+    "transition": {
+      "$ref": "#/$defs/InterchangeTransition"
+    },
+    "total": {
+      "$ref": "#/$defs/_Count"
+    },
+    "offset": {
+      "$ref": "#/$defs/_Count"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "before_import_id",
+    "after_import_id",
+    "transition",
+    "total",
+    "offset",
+    "next_offset"
+  ],
+  "title": "P3IFTransition",
+  "type": "object"
+}

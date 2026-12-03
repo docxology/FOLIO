@@ -1,0 +1,454 @@
+{
+  "cases": [
+    {
+      "after_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+      "before_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+      "case_id": "A01",
+      "citations": [
+        {
+          "after": {
+            "end_byte": 20456,
+            "end_char": 20428,
+            "pointer": "/properties/23",
+            "quote_sha256": "82e8ffd31d48dd7771ece60e01b8676644009152dfb95c15679b0a2064747038",
+            "source_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+            "start_byte": 20298,
+            "start_char": 20270
+          },
+          "before": {
+            "end_byte": 20456,
+            "end_char": 20428,
+            "pointer": "/properties/23",
+            "quote_sha256": "82e8ffd31d48dd7771ece60e01b8676644009152dfb95c15679b0a2064747038",
+            "source_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+            "start_byte": 20298,
+            "start_char": 20270
+          },
+          "id": "68718748-9a33-4c3d-bfa9-54b1c471850d",
+          "kind": "property"
+        },
+        {
+          "after": {
+            "end_byte": 9837,
+            "end_char": 9809,
+            "pointer": "/processes/9",
+            "quote_sha256": "0aef12c8b7c56cc98d43c920b684191f5ceaa3970828fba731fda89d7275ec23",
+            "source_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+            "start_byte": 9682,
+            "start_char": 9654
+          },
+          "before": {
+            "end_byte": 9837,
+            "end_char": 9809,
+            "pointer": "/processes/9",
+            "quote_sha256": "0aef12c8b7c56cc98d43c920b684191f5ceaa3970828fba731fda89d7275ec23",
+            "source_sha256": "7b1c51898114a9a95f988c5402dd05e9cf62f8d7e9a2e2010b346229acd98910",
+            "start_byte": 9682,
+            "start_char": 9654
+          },
+          "id": "276432ec-2682-4744-9e5c-18edaa629209",
+          "kind": "process"
+        }
+      ],
+      "domain": "ScienceResearch",
+      "expected": {
+        "case_id": "A01",
+        "classification": "identical_bytes",
+        "events": []
+      },
+      "intervention": "byte_identical_context_citations",
+      "questions": [
+        {
+          "id": "68718748-9a33-4c3d-bfa9-54b1c471850d",
+          "kind": "property"
+        },
+        {
+          "id": "276432ec-2682-4744-9e5c-18edaa629209",
+          "kind": "process"
+        }
+      ]
+    },
+    {
+      "after_sha256": "4ef60c5ba7a022837ab1a9205f7dc4c0fcf3b1fc96fd533b4daaacf9c605d763",
+      "before_sha256": "eb8f66732624b54f4bbf44240f3c64030c351422acec328985aca80c29d8ba2a",
+      "case_id": "A04",
+      "citations": [
+        {
+          "after": null,
+          "before": {
+            "end_byte": 19133,
+            "end_char": 19105,
+            "pointer": "/properties/15",
+            "quote_sha256": "0b5f5eee1a6f165b0d1e404d0b215b3fe041ca74a6dbb76c9f2a77d9c1887ac5",
+            "source_sha256": "eb8f66732624b54f4bbf44240f3c64030c351422acec328985aca80c29d8ba2a",
+            "start_byte": 18970,
+            "start_char": 18942
+          },
+          "id": "43bbdf6b-9e6e-49d1-b39b-8afdc108a5ec",
+          "kind": "property"
+        },
+        {
+          "after": {
+            "end_byte": 17463,
+            "end_char": 17425,
+            "pointer": "/properties/0",
+            "quote_sha256": "1449b068ef766b8cd6d90e41733456bf154c3b8c66410a03d7bda89b56ab4aca",
+            "source_sha256": "4ef60c5ba7a022837ab1a9205f7dc4c0fcf3b1fc96fd533b4daaacf9c605d763",
+            "start_byte": 17113,
+            "start_char": 17085
+          },
+          "before": null,
+          "id": "p3if.navigation-study.scienceresearch/property~reporting-revision",
+          "kind": "property"
+        },
+        {
+          "after": {
+            "end_byte": 34739,
+            "end_char": 34701,
+            "pointer": "/relationships/28",
+            "quote_sha256": "3321111f4bf04329a5f5d255c763b758fb637aa219b915bc6d3234dfc390940d",
+            "source_sha256": "4ef60c5ba7a022837ab1a9205f7dc4c0fcf3b1fc96fd533b4daaacf9c605d763",
+            "start_byte": 34410,
+            "start_char": 34372
+          },
+          "before": {
+            "end_byte": 37588,
+            "end_char": 37560,
+            "pointer": "/relationships/42",
+            "quote_sha256": "30dc6fb0380ca5e76a4aa2b63c9b0654c98d947583c815f7b3824405c87bb964",
+            "source_sha256": "eb8f66732624b54f4bbf44240f3c64030c351422acec328985aca80c29d8ba2a",
+            "start_byte": 37295,
+            "start_char": 37267
+          },
+          "id": "9facc6b7-ad5f-4138-968f-d3ccc87c74f7",
+          "kind": "relationship"
+        }
+      ],
+      "domain": "ScienceResearch",
+      "expected": {
+        "case_id": "A04",
+        "classification": "declared_change",
+        "events": [
+          {
+            "after": null,
+            "before": {
+              "coordinate": [
+                "43bbdf6b-9e6e-49d1-b39b-8afdc108a5ec",
+                null,
+                null
+              ],
+              "scores": null
+            },
+            "change": "removed",
+            "fields": [],
+            "id": "43bbdf6b-9e6e-49d1-b39b-8afdc108a5ec",
+            "kind": "property",
+            "rewired": false
+          },
+          {
+            "after": {
+              "coordinate": [
+                "p3if.navigation-study.scienceresearch/property~reporting-revision",
+                null,
+                null
+              ],
+              "scores": null
+            },
+            "before": null,
+            "change": "added",
+            "fields": [],
+            "id": "p3if.navigation-study.scienceresearch/property~reporting-revision",
+            "kind": "property",
+            "rewired": false
+          },
+          {
+            "after": {
+              "coordinate": [
+                "p3if.navigation-study.scienceresearch/property~reporting-revision",
+                "996f0d67-ce74-4379-bee5-13aae30a3c53",
+                "9795b784-a46b-4192-bdc0-ade4cc9710a6"
+              ],
+              "scores": {
+                "confidence": "reported_nonzero",
+                "strength": "reported_nonzero"
+              }
+            },
+            "before": {
+              "coordinate": [
+                "43bbdf6b-9e6e-49d1-b39b-8afdc108a5ec",
+                "996f0d67-ce74-4379-bee5-13aae30a3c53",
+                "9795b784-a46b-4192-bdc0-ade4cc9710a6"
+              ],
+              "scores": {
+                "confidence": "reported_nonzero",
+                "strength": "reported_nonzero"
+              }
+            },
+            "change": "modified",
+            "fields": [
+              "property_id"
+            ],
+            "id": "9facc6b7-ad5f-4138-968f-d3ccc87c74f7",
+            "kind": "relationship",
+            "rewired": true
+          }
+        ]
+      },
+      "intervention": "same_label_replacement_and_stable_relationship_rewire",
+      "questions": [
+        {
+          "id": "43bbdf6b-9e6e-49d1-b39b-8afdc108a5ec",
+          "kind": "property"
+        },
+        {
+          "id": "p3if.navigation-study.scienceresearch/property~reporting-revision",
+          "kind": "property"
+        },
+        {
+          "id": "9facc6b7-ad5f-4138-968f-d3ccc87c74f7",
+          "kind": "relationship"
+        }
+      ]
+    },
+    {
+      "after_sha256": "78b63c2e8c487a9d164581e7322ead113e3d43e62ebbbd1f9a52a84aad80f0d8",
+      "before_sha256": "cda21b03da682332e37a19236cf6bc12918da19e03bcfec9d29f4fd5e586974e",
+      "case_id": "A09",
+      "citations": [
+        {
+          "after": {
+            "end_byte": 14870,
+            "end_char": 14831,
+            "pointer": "/processes/30",
+            "quote_sha256": "2b3ed73bcbe451fc2d73ccadc86f83f2289f0e97b977d866edcbec2e04cb1f2d",
+            "source_sha256": "78b63c2e8c487a9d164581e7322ead113e3d43e62ebbbd1f9a52a84aad80f0d8",
+            "start_byte": 14704,
+            "start_char": 14665
+          },
+          "before": {
+            "end_byte": 12649,
+            "end_char": 12649,
+            "pointer": "/processes/19",
+            "quote_sha256": "344f8f3f53e14dbe29736732688a7a506e3ace0c87df99418cd091a17dc03f10",
+            "source_sha256": "cda21b03da682332e37a19236cf6bc12918da19e03bcfec9d29f4fd5e586974e",
+            "start_byte": 12488,
+            "start_char": 12488
+          },
+          "id": "795b66ee-4a26-4d4e-8ff5-aae6702b1aa8",
+          "kind": "process"
+        },
+        {
+          "after": {
+            "end_byte": 6575,
+            "end_char": 6536,
+            "pointer": "/perspectives/32",
+            "quote_sha256": "e376e92480645930155717bed0d045c9a6dc0fe1fddaae5186ec8484997d9e43",
+            "source_sha256": "78b63c2e8c487a9d164581e7322ead113e3d43e62ebbbd1f9a52a84aad80f0d8",
+            "start_byte": 6165,
+            "start_char": 6137
+          },
+          "before": {
+            "end_byte": 3985,
+            "end_char": 3985,
+            "pointer": "/perspectives/17",
+            "quote_sha256": "a77468ece75916f5f595629cf40fb68b6eec8d70574c4127518382bf5876dda9",
+            "source_sha256": "cda21b03da682332e37a19236cf6bc12918da19e03bcfec9d29f4fd5e586974e",
+            "start_byte": 3563,
+            "start_char": 3563
+          },
+          "id": "51f41036-6e1b-4fc3-b939-f522eaeafdca",
+          "kind": "perspective"
+        }
+      ],
+      "domain": "MathEducation",
+      "expected": {
+        "case_id": "A09",
+        "classification": "encoding_only",
+        "events": []
+      },
+      "intervention": "transport_only_movement_and_multilingual_metadata",
+      "questions": [
+        {
+          "id": "795b66ee-4a26-4d4e-8ff5-aae6702b1aa8",
+          "kind": "process"
+        },
+        {
+          "id": "51f41036-6e1b-4fc3-b939-f522eaeafdca",
+          "kind": "perspective"
+        }
+      ]
+    },
+    {
+      "after_sha256": "c58118c91e966fb3823ccf685a5bf3c4a0b7df4e4dfc8c50a2564c95538077bf",
+      "before_sha256": "9b7dc46357b04b0d1b09b7fdd8aecf7d06de1c0c83772f6a5164f5cdd93b5b02",
+      "case_id": "A13",
+      "citations": [
+        {
+          "after": null,
+          "before": {
+            "end_byte": 11284,
+            "end_char": 11256,
+            "pointer": "/processes/36",
+            "quote_sha256": "e59836cd9221ca6ce0abea916342b511b3653c71631871b6ea138b9111f240a0",
+            "source_sha256": "9b7dc46357b04b0d1b09b7fdd8aecf7d06de1c0c83772f6a5164f5cdd93b5b02",
+            "start_byte": 11151,
+            "start_char": 11123
+          },
+          "id": "b4a10a18-6c46-4298-8b2a-5ee316928e88",
+          "kind": "process"
+        },
+        {
+          "after": {
+            "end_byte": 9704,
+            "end_char": 9664,
+            "pointer": "/processes/0",
+            "quote_sha256": "5a60afaa3e560878ed98723a4dea1edcf65419dd94bf5c37f5c3decafe384a27",
+            "source_sha256": "c58118c91e966fb3823ccf685a5bf3c4a0b7df4e4dfc8c50a2564c95538077bf",
+            "start_byte": 9359,
+            "start_char": 9331
+          },
+          "before": null,
+          "id": "p3if.navigation-study.matheducation/process~instructional-revision",
+          "kind": "process"
+        },
+        {
+          "after": {
+            "end_byte": 32406,
+            "end_char": 32366,
+            "pointer": "/relationships/18",
+            "quote_sha256": "1be1629c9cb80e95dfdf25555e5c2f20209db2fdd74b91809a18115583840d13",
+            "source_sha256": "c58118c91e966fb3823ccf685a5bf3c4a0b7df4e4dfc8c50a2564c95538077bf",
+            "start_byte": 32076,
+            "start_char": 32036
+          },
+          "before": {
+            "end_byte": 29805,
+            "end_char": 29777,
+            "pointer": "/relationships/44",
+            "quote_sha256": "223f502cfd09da6d18f9ee776656939a90e0e4586704c98f87a30258084037c9",
+            "source_sha256": "9b7dc46357b04b0d1b09b7fdd8aecf7d06de1c0c83772f6a5164f5cdd93b5b02",
+            "start_byte": 29565,
+            "start_char": 29537
+          },
+          "id": "ccd9eeb8-048e-4e92-9687-59026102457a",
+          "kind": "relationship"
+        }
+      ],
+      "domain": "MathEducation",
+      "expected": {
+        "case_id": "A13",
+        "classification": "declared_change",
+        "events": [
+          {
+            "after": null,
+            "before": {
+              "coordinate": [
+                null,
+                "b4a10a18-6c46-4298-8b2a-5ee316928e88",
+                null
+              ],
+              "scores": null
+            },
+            "change": "removed",
+            "fields": [],
+            "id": "b4a10a18-6c46-4298-8b2a-5ee316928e88",
+            "kind": "process",
+            "rewired": false
+          },
+          {
+            "after": {
+              "coordinate": [
+                null,
+                "p3if.navigation-study.matheducation/process~instructional-revision",
+                null
+              ],
+              "scores": null
+            },
+            "before": null,
+            "change": "added",
+            "fields": [],
+            "id": "p3if.navigation-study.matheducation/process~instructional-revision",
+            "kind": "process",
+            "rewired": false
+          },
+          {
+            "after": {
+              "coordinate": [
+                "ff60080a-bf7b-4818-acb2-bac3e4c5e39e",
+                "p3if.navigation-study.matheducation/process~instructional-revision",
+                "5a986385-0725-46b9-827e-e0069f74759e"
+              ],
+              "scores": {
+                "confidence": "reported_nonzero",
+                "strength": "reported_nonzero"
+              }
+            },
+            "before": {
+              "coordinate": [
+                "ff60080a-bf7b-4818-acb2-bac3e4c5e39e",
+                "b4a10a18-6c46-4298-8b2a-5ee316928e88",
+                "5a986385-0725-46b9-827e-e0069f74759e"
+              ],
+              "scores": {
+                "confidence": "reported_nonzero",
+                "strength": "reported_nonzero"
+              }
+            },
+            "change": "modified",
+            "fields": [
+              "process_id"
+            ],
+            "id": "ccd9eeb8-048e-4e92-9687-59026102457a",
+            "kind": "relationship",
+            "rewired": true
+          }
+        ]
+      },
+      "intervention": "same_label_process_replacement_and_relationship_rewire",
+      "questions": [
+        {
+          "id": "b4a10a18-6c46-4298-8b2a-5ee316928e88",
+          "kind": "process"
+        },
+        {
+          "id": "p3if.navigation-study.matheducation/process~instructional-revision",
+          "kind": "process"
+        },
+        {
+          "id": "ccd9eeb8-048e-4e92-9687-59026102457a",
+          "kind": "relationship"
+        }
+      ]
+    }
+  ],
+  "domains": {
+    "MathEducation": {
+      "fixture": "matheducation.json",
+      "fixture_sha256": "bf7189b9901e965610fd246dd98b85276dfca316365ffd7b41f055ba57ecbea0",
+      "framework": {
+        "id": "p3if.navigation-study.matheducation",
+        "name": "Math education"
+      }
+    },
+    "ScienceResearch": {
+      "fixture": "scienceresearch.json",
+      "fixture_sha256": "79878b37cd39517c1a766bc9c7e0f08437105bbf2fe6d8b5ee36d456156e085c",
+      "framework": {
+        "id": "p3if.navigation-study.scienceresearch",
+        "name": "Science research"
+      }
+    }
+  },
+  "schema_version": "p3if.citation-case-manifest.v1",
+  "specification_sha256": "e764bc8afcff197dcaa919a198d82d662a02e8e312a24980c2c3fa47168a7a32",
+  "subset_of": {
+    "cases": [
+      "A01",
+      "A04",
+      "A09",
+      "A13"
+    ],
+    "manifest_sha256": "4fb4289eba24307bcb78e01082a6732eedb2cfed8a337f2d056578d1401c017a",
+    "p3if_revision": "9c7df292e68c8593c9ac7595936fa6afbeff7c89"
+  }
+}

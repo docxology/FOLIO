@@ -1,0 +1,29 @@
+```latex
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{etoolbox}
+\floatplacement{figure}{H}
+\captionsetup[figure]{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\definecolor{foliolink}{HTML}{A71930}
+\AtBeginDocument{%
+  \hypersetup{bookmarksdepth=4,linkcolor={foliolink},urlcolor={foliolink},citecolor={foliolink}}}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=3000
+\widowpenalty=3000
+\newcommand{\folioanchor}[1]{%
+  \nointerlineskip
+  \hbox to 0pt{\raisebox{1.6em}[0pt][0pt]{\hypertarget{#1}{}}\hss}%
+  \nointerlineskip
+}
+\makeatletter
+\newcommand{\foliocontentsleading}{%
+  \patchcmd{\l@section}{1.0em \@plus\p@}{0.5em \@plus\p@}{}{}}
+\makeatother
+\AddToHook{env/titlepage/after}{\setcounter{page}{2}}
+\AddToHook{cmd/tableofcontents/before}{%
+  \begingroup\small\setlength{\baselineskip}{11pt}\setcounter{tocdepth}{2}%
+  \foliocontentsleading}
+\AddToHook{cmd/tableofcontents/after}{\endgroup}
+```

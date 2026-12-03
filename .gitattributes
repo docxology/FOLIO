@@ -1,0 +1,5 @@
+# Public P3IF vectors are byte-addressed (SHA-256); never normalize their line endings.
+tests/fixtures/p3if-public/** -text whitespace=cr-at-eol
+
+# Preserve the bytes of PDF figures and exact-citation fixtures.
+*.pdf binary

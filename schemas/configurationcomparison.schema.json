@@ -1,0 +1,295 @@
+{
+  "$defs": {
+    "Axis": {
+      "additionalProperties": false,
+      "description": "A measured continuous dimension with finite, ordered bounds.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "units": {
+          "title": "Units",
+          "type": "string"
+        },
+        "measurement": {
+          "title": "Measurement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "units",
+        "measurement"
+      ],
+      "title": "Axis",
+      "type": "object"
+    },
+    "CompositionResult": {
+      "additionalProperties": false,
+      "description": "A finite report; failed composition never edits any source record.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        },
+        "violations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Violations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "valid"
+      ],
+      "title": "CompositionResult",
+      "type": "object"
+    },
+    "Constraint": {
+      "additionalProperties": false,
+      "description": "A whole-set prohibition or a conjunctive requirement.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "forbid_all",
+            "requires"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "required": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Required",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "members",
+        "rationale"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "ContinuousAxisChange": {
+      "additionalProperties": false,
+      "description": "A measured choice changed within one exact immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Axis"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "left_values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Left Values",
+          "type": "array"
+        },
+        "right_values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Right Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "frame_id",
+        "axis",
+        "left_values",
+        "right_values"
+      ],
+      "title": "ContinuousAxisChange",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Both validity reports and structural differences, without a ranking.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "left_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Left Id",
+      "type": "string"
+    },
+    "right_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Right Id",
+      "type": "string"
+    },
+    "left_result": {
+      "$ref": "#/$defs/CompositionResult"
+    },
+    "right_result": {
+      "$ref": "#/$defs/CompositionResult"
+    },
+    "added_options": {
+      "items": {
+        "$ref": "#/$defs/Option"
+      },
+      "title": "Added Options",
+      "type": "array"
+    },
+    "removed_options": {
+      "items": {
+        "$ref": "#/$defs/Option"
+      },
+      "title": "Removed Options",
+      "type": "array"
+    },
+    "axis_changes": {
+      "items": {
+        "$ref": "#/$defs/ContinuousAxisChange"
+      },
+      "title": "Axis Changes",
+      "type": "array"
+    },
+    "added_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Added Conditions",
+      "type": "array"
+    },
+    "removed_conditions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Removed Conditions",
+      "type": "array"
+    },
+    "added_constraints": {
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      },
+      "title": "Added Constraints",
+      "type": "array"
+    },
+    "removed_constraints": {
+      "items": {
+        "$ref": "#/$defs/Constraint"
+      },
+      "title": "Removed Constraints",
+      "type": "array"
+    }
+  },
+  "required": [
+    "left_id",
+    "right_id",
+    "left_result",
+    "right_result",
+    "added_options",
+    "removed_options",
+    "axis_changes",
+    "added_conditions",
+    "removed_conditions",
+    "added_constraints",
+    "removed_constraints"
+  ],
+  "title": "ConfigurationComparison",
+  "type": "object"
+}

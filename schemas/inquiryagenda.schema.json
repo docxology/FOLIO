@@ -1,0 +1,162 @@
+{
+  "$defs": {
+    "AgendaCategory": {
+      "enum": [
+        "source_problem",
+        "ambiguous_judgment",
+        "selected_unassessed",
+        "unselected_text",
+        "action_review",
+        "outcome_history"
+      ],
+      "type": "string"
+    },
+    "AgendaItem": {
+      "additionalProperties": false,
+      "description": "A traceable administrative reading or review item from existing records.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/AgendaCategory"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "record_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Record Ids",
+          "type": "array"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "frame_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Id"
+        },
+        "position_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Position Key"
+        },
+        "spans": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Span"
+          },
+          "title": "Spans",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "title",
+        "detail"
+      ],
+      "title": "AgendaItem",
+      "type": "object"
+    },
+    "Span": {
+      "additionalProperties": false,
+      "description": "A half-open interval in exact extracted Unicode codepoints.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Span",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Read-only work inventory; its order carries no scientific or causal rank.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "interpretation": {
+      "const": "administrative_review",
+      "default": "administrative_review",
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/AgendaItem"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "items"
+  ],
+  "title": "InquiryAgenda",
+  "type": "object"
+}

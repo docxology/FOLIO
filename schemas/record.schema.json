@@ -1,0 +1,2738 @@
+{
+  "$defs": {
+    "ActionAlternative": {
+      "additionalProperties": false,
+      "description": "One frame-qualified alternative with a prediction and its implication.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "predicted_outcome": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "predicted_outcome",
+        "implication"
+      ],
+      "title": "ActionAlternative",
+      "type": "object"
+    },
+    "ActionDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionNotes": {
+      "items": {
+        "$ref": "#/$defs/ActionText"
+      },
+      "maxItems": 128,
+      "type": "array"
+    },
+    "ActionStatus": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Anchor": {
+      "additionalProperties": false,
+      "description": "A nonempty half-open span measured in Python Unicode code points.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "anchor",
+          "default": "anchor",
+          "title": "Kind",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "title": "Suffix",
+          "type": "string"
+        },
+        "offset_unit": {
+          "const": "unicode_codepoint",
+          "default": "unicode_codepoint",
+          "title": "Offset Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix"
+      ],
+      "title": "Anchor",
+      "type": "object"
+    },
+    "Assessment": {
+      "additionalProperties": false,
+      "description": "A versioned interpretation of one anchor in one immutable frame.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "assessment",
+          "default": "assessment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Id"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "rubric_version": {
+          "minLength": 1,
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "run_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "applicability": {
+          "default": "undetermined",
+          "enum": [
+            "applicable",
+            "not_applicable",
+            "undetermined"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "observations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "review": {
+          "$ref": "#/$defs/Review",
+          "default": {
+            "schema_version": "0.1",
+            "status": "unreviewed",
+            "reviewer": null,
+            "reviewed_at": null,
+            "note": ""
+          }
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "frame_id",
+        "rubric_version",
+        "run_id"
+      ],
+      "title": "Assessment",
+      "type": "object"
+    },
+    "Axis": {
+      "additionalProperties": false,
+      "description": "A measured continuous dimension with finite, ordered bounds.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "units": {
+          "title": "Units",
+          "type": "string"
+        },
+        "measurement": {
+          "title": "Measurement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "units",
+        "measurement"
+      ],
+      "title": "Axis",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "description": "An attributed claim anchored to an immutable quotation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "claim",
+          "default": "claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "claim_type": {
+          "enum": [
+            "empirical",
+            "causal",
+            "predictive",
+            "normative",
+            "definitional"
+          ],
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "speaker": {
+          "minLength": 1,
+          "title": "Speaker",
+          "type": "string"
+        },
+        "attribution": {
+          "default": "unknown",
+          "enum": [
+            "author",
+            "quoted",
+            "unknown"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "claim_type",
+        "speaker"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Configuration": {
+      "additionalProperties": false,
+      "description": "Explicit selections and assumptions for one composition attempt.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "configuration",
+          "default": "configuration",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "selections": {
+          "items": {
+            "$ref": "#/$defs/Selection"
+          },
+          "title": "Selections",
+          "type": "array"
+        },
+        "active_conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Active Conditions",
+          "type": "array"
+        },
+        "constraints": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Constraint"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "selections",
+        "rationale"
+      ],
+      "title": "Configuration",
+      "type": "object"
+    },
+    "Constraint": {
+      "additionalProperties": false,
+      "description": "A whole-set prohibition or a conjunctive requirement.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "forbid_all",
+            "requires"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "required": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Required",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "members",
+        "rationale"
+      ],
+      "title": "Constraint",
+      "type": "object"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "description": "Bind original bytes, exact extracted text, provenance, and revision lineage.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "document",
+          "default": "document",
+          "title": "Kind",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "parser": {
+          "$ref": "#/$defs/ParserProvenance"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        }
+      },
+      "required": [
+        "source_sha256",
+        "text_sha256",
+        "parser"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Engagement": {
+      "enum": [
+        "substantive",
+        "mentions",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "description": "Evidence access and relevance, separate from an assessor's stance.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "evidence",
+          "default": "evidence",
+          "title": "Kind",
+          "type": "string"
+        },
+        "claim_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "document_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Document Id"
+        },
+        "anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Anchor Id"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "relation": {
+          "default": "contextual",
+          "enum": [
+            "support",
+            "challenge",
+            "mixed",
+            "contextual"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "access": {
+          "default": "not_checked",
+          "enum": [
+            "available",
+            "unavailable",
+            "not_checked"
+          ],
+          "title": "Access",
+          "type": "string"
+        },
+        "verification": {
+          "default": "unverified",
+          "enum": [
+            "verified",
+            "unverified",
+            "failed"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "directness": {
+          "default": "unspecified",
+          "minLength": 1,
+          "title": "Directness",
+          "type": "string"
+        },
+        "scope_match": {
+          "default": "unspecified",
+          "minLength": 1,
+          "title": "Scope Match",
+          "type": "string"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "dependency_clusters": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependency Clusters",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claim_id",
+        "locator"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "description": "A versioned inquiry frame whose alternatives retain their provenance.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "frame",
+          "default": "frame",
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "applicability": {
+          "title": "Applicability",
+          "type": "string"
+        },
+        "rubric_version": {
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "relations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "mode": {
+          "$ref": "#/$defs/FrameMode"
+        },
+        "exhaustive": {
+          "default": false,
+          "title": "Exhaustive",
+          "type": "boolean"
+        },
+        "exclusive": {
+          "default": false,
+          "title": "Exclusive",
+          "type": "boolean"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Axis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parent_frame_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Frame Id"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "question",
+        "definition",
+        "scope",
+        "applicability",
+        "rubric_version",
+        "positions",
+        "mode"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "FrameMode": {
+      "enum": [
+        "singular",
+        "discrete",
+        "overlapping",
+        "continuous"
+      ],
+      "type": "string"
+    },
+    "FrameOperation": {
+      "additionalProperties": false,
+      "description": "Preserved inputs and outputs of one derivation or relation proposal.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "proposer": {
+          "minLength": 1,
+          "title": "Proposer",
+          "type": "string"
+        },
+        "authored_at": {
+          "format": "date-time",
+          "title": "Authored At",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "kind": {
+          "const": "frame_operation",
+          "default": "frame_operation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/OperationAction"
+        },
+        "input_frame_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Input Frame Ids",
+          "type": "array"
+        },
+        "output_frame_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Output Frame Ids",
+          "type": "array"
+        },
+        "position_mappings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PositionMapping"
+          },
+          "title": "Position Mappings",
+          "type": "array"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationProposal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rationale",
+        "proposer",
+        "authored_at",
+        "action",
+        "input_frame_ids"
+      ],
+      "title": "FrameOperation",
+      "type": "object"
+    },
+    "FrameOperationReview": {
+      "additionalProperties": false,
+      "description": "An independently retained acceptance or rejection of one operation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ReviewDecision"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "frame_operation_review",
+          "default": "frame_operation_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "operation_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Operation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "operation_id"
+      ],
+      "title": "FrameOperationReview",
+      "type": "object"
+    },
+    "InquiryAction": {
+      "additionalProperties": false,
+      "description": "Immutable inquiry action proposal with no implied review or execution.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "inquiry_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inquiry Id",
+          "type": "string"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/ActionAlternative"
+          },
+          "maxItems": 32,
+          "minItems": 2,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "context_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Context Ids",
+          "type": "array"
+        },
+        "proposed_observation": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "falsification_conditions": {
+          "items": {
+            "$ref": "#/$defs/ActionText"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Falsification Conditions",
+          "type": "array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "limitations": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "rationale": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "author": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "authored_at": {
+          "format": "date-time",
+          "title": "Authored At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action",
+          "default": "inquiry_action",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "inquiry_id",
+        "alternatives",
+        "proposed_observation",
+        "falsification_conditions",
+        "rationale",
+        "author",
+        "authored_at"
+      ],
+      "title": "InquiryAction",
+      "type": "object"
+    },
+    "InquiryActionOutcome": {
+      "additionalProperties": false,
+      "description": "An immutable observed outcome with a validated historical review snapshot.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "summary": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/OutcomeObservation"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Observations",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "review_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Review Ids",
+          "type": "array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "author": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action_outcome",
+          "default": "inquiry_action_outcome",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Action Id",
+          "type": "string"
+        },
+        "review_status_at_recording": {
+          "$ref": "#/$defs/ActionStatus"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "summary",
+        "observations",
+        "evidence_ids",
+        "author",
+        "recorded_at",
+        "action_id",
+        "review_status_at_recording"
+      ],
+      "title": "InquiryActionOutcome",
+      "type": "object"
+    },
+    "InquiryActionReview": {
+      "additionalProperties": false,
+      "description": "A decision on one exact immutable action, without replacing other decisions.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ActionDecision"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "rationale": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action_review",
+          "default": "inquiry_action_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Action Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "action_id"
+      ],
+      "title": "InquiryActionReview",
+      "type": "object"
+    },
+    "InquiryObject": {
+      "additionalProperties": false,
+      "description": "An immutable inquiry, independent of any current assessment result.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "question": {
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "document_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "anchor_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Anchor Ids",
+          "type": "array"
+        },
+        "frame_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Frame Ids",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry",
+          "default": "inquiry",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "name",
+        "question",
+        "definition",
+        "scope",
+        "document_ids",
+        "anchor_ids",
+        "frame_ids",
+        "rationale"
+      ],
+      "title": "InquiryObject",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "description": "Independent state, stance, engagement, and assessor confidence.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "minLength": 1,
+          "title": "Position Key",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/State",
+          "default": "not_assessed"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance",
+          "default": "unspecified"
+        },
+        "engagement": {
+          "$ref": "#/$defs/Engagement",
+          "default": "unspecified"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "expressed_uncertainty": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expressed Uncertainty"
+        },
+        "assessor_confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "position_key"
+      ],
+      "title": "Observation",
+      "type": "object"
+    },
+    "OperationAction": {
+      "enum": [
+        "merge",
+        "split",
+        "transform",
+        "relation"
+      ],
+      "type": "string"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "OutcomeObservation": {
+      "additionalProperties": false,
+      "description": "An observation and implication for one of an action's alternatives.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "observation": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "observation",
+        "implication"
+      ],
+      "title": "OutcomeObservation",
+      "type": "object"
+    },
+    "P3IFAxis": {
+      "enum": [
+        "property",
+        "process",
+        "perspective"
+      ],
+      "type": "string"
+    },
+    "P3IFCounts": {
+      "additionalProperties": false,
+      "description": "Counts of explicitly declared nodes and sparse relationships.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/_Count"
+        },
+        "processes": {
+          "$ref": "#/$defs/_Count"
+        },
+        "perspectives": {
+          "$ref": "#/$defs/_Count"
+        },
+        "relationships": {
+          "$ref": "#/$defs/_Count"
+        }
+      },
+      "required": [
+        "properties",
+        "processes",
+        "perspectives",
+        "relationships"
+      ],
+      "title": "P3IFCounts",
+      "type": "object"
+    },
+    "P3IFFrameBinding": {
+      "additionalProperties": false,
+      "description": "A deterministic FOLIO frame for one nonempty P3IF dimension.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "axis": {
+          "$ref": "#/$defs/P3IFAxis"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_count": {
+          "exclusiveMinimum": 0,
+          "title": "Position Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axis",
+        "frame_id",
+        "position_count"
+      ],
+      "title": "P3IFFrameBinding",
+      "type": "object"
+    },
+    "P3IFImport": {
+      "additionalProperties": false,
+      "description": "Bind exact source bytes, a normalized graph, and deterministic frame outputs.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "semantic_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/P3IFCounts"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/P3IFFrameBinding"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "kind": {
+          "const": "p3if_import",
+          "default": "p3if_import",
+          "title": "Kind",
+          "type": "string"
+        },
+        "interchange_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Interchange Version",
+          "type": "integer"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework_id",
+        "name",
+        "description",
+        "semantic_sha256",
+        "source_sha256",
+        "counts",
+        "frames",
+        "document_id",
+        "structure_id"
+      ],
+      "title": "P3IFImport",
+      "type": "object"
+    },
+    "Parameter": {
+      "additionalProperties": false,
+      "description": "An immutable scalar adapter parameter, retained in the run identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/ParameterValue"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ],
+      "title": "Parameter",
+      "type": "object"
+    },
+    "ParameterValue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ParserProvenance": {
+      "additionalProperties": false,
+      "description": "The complete extraction policy bound into a document's identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "encoding": {
+          "const": "utf-8",
+          "default": "utf-8",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "normalization": {
+          "const": "none",
+          "default": "none",
+          "title": "Normalization",
+          "type": "string"
+        },
+        "newline_policy": {
+          "const": "preserve",
+          "default": "preserve",
+          "title": "Newline Policy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "title": "ParserProvenance",
+      "type": "object"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "description": "An explicit editorial intention, never a truth or quality score.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "policy",
+          "default": "policy",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "document_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "metric": {
+          "default": "position_coverage",
+          "enum": [
+            "position_coverage",
+            "attention_share"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "denominator": {
+          "const": "assessed_anchors",
+          "default": "assessed_anchors",
+          "title": "Denominator",
+          "type": "string"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "authority": {
+          "minLength": 1,
+          "title": "Authority",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "frame_id",
+        "authority",
+        "rationale"
+      ],
+      "title": "Policy",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "description": "A source-preserving position, interpreted within an explicit scope.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/PositionKind"
+        },
+        "examples": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "definition",
+        "scope",
+        "kind"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "PositionKind": {
+      "enum": [
+        "hypothesis",
+        "heuristic",
+        "interpretation",
+        "value",
+        "model",
+        "policy",
+        "practice",
+        "prior"
+      ],
+      "type": "string"
+    },
+    "PositionMapping": {
+      "additionalProperties": false,
+      "description": "One caller-declared correspondence between frame-qualified positions.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Option"
+        },
+        "target": {
+          "$ref": "#/$defs/Option"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "PositionMapping",
+      "type": "object"
+    },
+    "QuoteSpan": {
+      "additionalProperties": false,
+      "description": "A codepoint quotation with exact bounded context and structural locators.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "maxLength": 32,
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "maxLength": 32,
+          "title": "Suffix",
+          "type": "string"
+        },
+        "locators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locators",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix",
+        "locators"
+      ],
+      "title": "QuoteSpan",
+      "type": "object"
+    },
+    "ReanchorDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ReanchorProposal": {
+      "additionalProperties": false,
+      "description": "All exact candidates up to a fixed bound; truncation never implies uniqueness.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "reanchor_proposal",
+          "default": "reanchor_proposal",
+          "title": "Kind",
+          "type": "string"
+        },
+        "original_anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Original Anchor Id",
+          "type": "string"
+        },
+        "target_document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Target Document Id",
+          "type": "string"
+        },
+        "target_structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Target Structure Id",
+          "type": "string"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/QuoteSpan"
+          },
+          "maxItems": 1000,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "truncated": {
+          "title": "Truncated",
+          "type": "boolean"
+        },
+        "candidate_limit": {
+          "const": 1000,
+          "default": 1000,
+          "title": "Candidate Limit",
+          "type": "integer"
+        },
+        "algorithm_version": {
+          "const": "literal-codepoint-v1",
+          "default": "literal-codepoint-v1",
+          "title": "Algorithm Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "original_anchor_id",
+        "target_document_id",
+        "target_structure_id",
+        "exact",
+        "candidates",
+        "truncated"
+      ],
+      "title": "ReanchorProposal",
+      "type": "object"
+    },
+    "ReanchorReview": {
+      "additionalProperties": false,
+      "description": "An independent immutable decision; prior decisions remain retained.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ReanchorDecision"
+        },
+        "selected_candidate": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selected Candidate"
+        },
+        "reviewer": {
+          "minLength": 1,
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "reanchor_review",
+          "default": "reanchor_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "proposal_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "new_anchor_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Anchor Id"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "proposal_id"
+      ],
+      "title": "ReanchorReview",
+      "type": "object"
+    },
+    "Relation": {
+      "additionalProperties": false,
+      "description": "A declared relation; endpoint order gives entails its direction.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "positions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "status": {
+          "default": "proposed",
+          "enum": [
+            "proposed",
+            "declared",
+            "reviewed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "positions",
+        "scope",
+        "rationale"
+      ],
+      "title": "Relation",
+      "type": "object"
+    },
+    "RelationKind": {
+      "enum": [
+        "complement",
+        "logical_contrary",
+        "blakean_contrary",
+        "compatible",
+        "independent",
+        "entails",
+        "transforms",
+        "refines",
+        "challenges",
+        "context_dependent"
+      ],
+      "type": "string"
+    },
+    "RelationProposal": {
+      "additionalProperties": false,
+      "description": "Scoped relation endpoints; a proposal never edits a frame's relations.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "endpoints": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "endpoints",
+        "scope",
+        "rationale"
+      ],
+      "title": "RelationProposal",
+      "type": "object"
+    },
+    "Review": {
+      "additionalProperties": false,
+      "description": "Human review provenance; unreviewed never silently means approved.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "default": "unreviewed",
+          "enum": [
+            "unreviewed",
+            "approved",
+            "rejected",
+            "changes_requested"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewer"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed At"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Review",
+      "type": "object"
+    },
+    "ReviewDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "Exact inputs and attributable execution provenance for an assessment.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "run",
+          "default": "run",
+          "title": "Kind",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "assessor": {
+          "minLength": 1,
+          "title": "Assessor",
+          "type": "string"
+        },
+        "adapter": {
+          "minLength": 1,
+          "title": "Adapter",
+          "type": "string"
+        },
+        "adapter_version": {
+          "minLength": 1,
+          "title": "Adapter Version",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider"
+        },
+        "model_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Revision"
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Sha256"
+        },
+        "parameters": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Parameter"
+          },
+          "title": "Parameters",
+          "type": "array"
+        },
+        "retrieval_snapshot": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieval Snapshot"
+        },
+        "input_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Input Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "created_at",
+        "assessor",
+        "adapter",
+        "adapter_version",
+        "input_ids"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "The domain and boundaries in which a frame has meaning.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "population": {
+          "title": "Population",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "boundaries": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "scale",
+        "time",
+        "population",
+        "purpose"
+      ],
+      "title": "Scope",
+      "type": "object"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "description": "A categorical choice or measured value in one frame.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_keys": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Position Keys",
+          "type": "array"
+        },
+        "axis_value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Axis Value"
+        }
+      },
+      "required": [
+        "frame_id"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "SourceRegion": {
+      "additionalProperties": false,
+      "description": "A stable structural locator and an optional exact Unicode text span.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "locator",
+        "available"
+      ],
+      "title": "SourceRegion",
+      "type": "object"
+    },
+    "SourceStructure": {
+      "additionalProperties": false,
+      "description": "Replayable structural citations bound to one immutable document.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "source_structure",
+          "default": "source_structure",
+          "title": "Kind",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "parser": {
+          "$ref": "#/$defs/ParserProvenance"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/$defs/SourceRegion"
+          },
+          "title": "Regions",
+          "type": "array"
+        },
+        "limitations": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "parser",
+        "regions"
+      ],
+      "title": "SourceStructure",
+      "type": "object"
+    },
+    "Stance": {
+      "enum": [
+        "endorses",
+        "rejects",
+        "mixed",
+        "neutral",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "State": {
+      "enum": [
+        "observed",
+        "not_observed",
+        "not_applicable",
+        "not_assessed",
+        "abstained",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "description": "An editorial target for one frame position.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "minLength": 1,
+          "title": "Position Key",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/Confidence"
+        }
+      },
+      "required": [
+        "position_key",
+        "value"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "_Count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "discriminator": {
+    "mapping": {
+      "anchor": "#/$defs/Anchor",
+      "assessment": "#/$defs/Assessment",
+      "claim": "#/$defs/Claim",
+      "configuration": "#/$defs/Configuration",
+      "document": "#/$defs/Document",
+      "evidence": "#/$defs/Evidence",
+      "frame": "#/$defs/Frame",
+      "frame_operation": "#/$defs/FrameOperation",
+      "frame_operation_review": "#/$defs/FrameOperationReview",
+      "inquiry": "#/$defs/InquiryObject",
+      "inquiry_action": "#/$defs/InquiryAction",
+      "inquiry_action_outcome": "#/$defs/InquiryActionOutcome",
+      "inquiry_action_review": "#/$defs/InquiryActionReview",
+      "p3if_import": "#/$defs/P3IFImport",
+      "policy": "#/$defs/Policy",
+      "reanchor_proposal": "#/$defs/ReanchorProposal",
+      "reanchor_review": "#/$defs/ReanchorReview",
+      "run": "#/$defs/Run",
+      "source_structure": "#/$defs/SourceStructure"
+    },
+    "propertyName": "kind"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Document"
+    },
+    {
+      "$ref": "#/$defs/Anchor"
+    },
+    {
+      "$ref": "#/$defs/Frame"
+    },
+    {
+      "$ref": "#/$defs/Configuration"
+    },
+    {
+      "$ref": "#/$defs/Claim"
+    },
+    {
+      "$ref": "#/$defs/Evidence"
+    },
+    {
+      "$ref": "#/$defs/Run"
+    },
+    {
+      "$ref": "#/$defs/Assessment"
+    },
+    {
+      "$ref": "#/$defs/Policy"
+    },
+    {
+      "$ref": "#/$defs/SourceStructure"
+    },
+    {
+      "$ref": "#/$defs/InquiryObject"
+    },
+    {
+      "$ref": "#/$defs/FrameOperation"
+    },
+    {
+      "$ref": "#/$defs/FrameOperationReview"
+    },
+    {
+      "$ref": "#/$defs/ReanchorProposal"
+    },
+    {
+      "$ref": "#/$defs/ReanchorReview"
+    },
+    {
+      "$ref": "#/$defs/InquiryAction"
+    },
+    {
+      "$ref": "#/$defs/InquiryActionReview"
+    },
+    {
+      "$ref": "#/$defs/InquiryActionOutcome"
+    },
+    {
+      "$ref": "#/$defs/P3IFImport"
+    }
+  ]
+}

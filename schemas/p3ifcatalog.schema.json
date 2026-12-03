@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "P3IFAxis": {
+      "enum": [
+        "property",
+        "process",
+        "perspective"
+      ],
+      "type": "string"
+    },
+    "P3IFCounts": {
+      "additionalProperties": false,
+      "description": "Counts of explicitly declared nodes and sparse relationships.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "properties": {
+          "$ref": "#/$defs/_Count"
+        },
+        "processes": {
+          "$ref": "#/$defs/_Count"
+        },
+        "perspectives": {
+          "$ref": "#/$defs/_Count"
+        },
+        "relationships": {
+          "$ref": "#/$defs/_Count"
+        }
+      },
+      "required": [
+        "properties",
+        "processes",
+        "perspectives",
+        "relationships"
+      ],
+      "title": "P3IFCounts",
+      "type": "object"
+    },
+    "P3IFEntry": {
+      "additionalProperties": false,
+      "description": "A retained import together with its full content address.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "framework_id": {
+          "title": "Framework Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "semantic_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Semantic Sha256",
+          "type": "string"
+        },
+        "source_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Sha256",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/P3IFCounts"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/P3IFFrameBinding"
+          },
+          "title": "Frames",
+          "type": "array"
+        },
+        "kind": {
+          "const": "p3if_import",
+          "default": "p3if_import",
+          "title": "Kind",
+          "type": "string"
+        },
+        "interchange_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Interchange Version",
+          "type": "integer"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Id",
+          "type": "string"
+        },
+        "import_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Import Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "framework_id",
+        "name",
+        "description",
+        "semantic_sha256",
+        "source_sha256",
+        "counts",
+        "frames",
+        "document_id",
+        "structure_id",
+        "import_id"
+      ],
+      "title": "P3IFEntry",
+      "type": "object"
+    },
+    "P3IFFrameBinding": {
+      "additionalProperties": false,
+      "description": "A deterministic FOLIO frame for one nonempty P3IF dimension.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "axis": {
+          "$ref": "#/$defs/P3IFAxis"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_count": {
+          "exclusiveMinimum": 0,
+          "title": "Position Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "axis",
+        "frame_id",
+        "position_count"
+      ],
+      "title": "P3IFFrameBinding",
+      "type": "object"
+    },
+    "_Count": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One bounded metadata page, independently of replay availability.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/P3IFEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    },
+    "total": {
+      "$ref": "#/$defs/_Count"
+    },
+    "offset": {
+      "$ref": "#/$defs/_Count"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    }
+  },
+  "required": [
+    "entries",
+    "total",
+    "offset",
+    "next_offset"
+  ],
+  "title": "P3IFCatalog",
+  "type": "object"
+}

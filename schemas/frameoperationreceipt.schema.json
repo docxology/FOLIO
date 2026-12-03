@@ -1,0 +1,675 @@
+{
+  "$defs": {
+    "Axis": {
+      "additionalProperties": false,
+      "description": "A measured continuous dimension with finite, ordered bounds.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "minimum": {
+          "title": "Minimum",
+          "type": "number"
+        },
+        "maximum": {
+          "title": "Maximum",
+          "type": "number"
+        },
+        "units": {
+          "title": "Units",
+          "type": "string"
+        },
+        "measurement": {
+          "title": "Measurement",
+          "type": "string"
+        }
+      },
+      "required": [
+        "minimum",
+        "maximum",
+        "units",
+        "measurement"
+      ],
+      "title": "Axis",
+      "type": "object"
+    },
+    "Frame": {
+      "additionalProperties": false,
+      "description": "A versioned inquiry frame whose alternatives retain their provenance.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "frame",
+          "default": "frame",
+          "title": "Kind",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "applicability": {
+          "title": "Applicability",
+          "type": "string"
+        },
+        "rubric_version": {
+          "title": "Rubric Version",
+          "type": "string"
+        },
+        "positions": {
+          "items": {
+            "$ref": "#/$defs/Position"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "relations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "mode": {
+          "$ref": "#/$defs/FrameMode"
+        },
+        "exhaustive": {
+          "default": false,
+          "title": "Exhaustive",
+          "type": "boolean"
+        },
+        "exclusive": {
+          "default": false,
+          "title": "Exclusive",
+          "type": "boolean"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Axis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "parent_frame_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Frame Id"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "question",
+        "definition",
+        "scope",
+        "applicability",
+        "rubric_version",
+        "positions",
+        "mode"
+      ],
+      "title": "Frame",
+      "type": "object"
+    },
+    "FrameMode": {
+      "enum": [
+        "singular",
+        "discrete",
+        "overlapping",
+        "continuous"
+      ],
+      "type": "string"
+    },
+    "FrameOperation": {
+      "additionalProperties": false,
+      "description": "Preserved inputs and outputs of one derivation or relation proposal.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assumptions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "proposer": {
+          "minLength": 1,
+          "title": "Proposer",
+          "type": "string"
+        },
+        "authored_at": {
+          "format": "date-time",
+          "title": "Authored At",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "kind": {
+          "const": "frame_operation",
+          "default": "frame_operation",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/OperationAction"
+        },
+        "input_frame_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Input Frame Ids",
+          "type": "array"
+        },
+        "output_frame_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "title": "Output Frame Ids",
+          "type": "array"
+        },
+        "position_mappings": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PositionMapping"
+          },
+          "title": "Position Mappings",
+          "type": "array"
+        },
+        "relation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationProposal"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "rationale",
+        "proposer",
+        "authored_at",
+        "action",
+        "input_frame_ids"
+      ],
+      "title": "FrameOperation",
+      "type": "object"
+    },
+    "OperationAction": {
+      "enum": [
+        "merge",
+        "split",
+        "transform",
+        "relation"
+      ],
+      "type": "string"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "description": "A source-preserving position, interpreted within an explicit scope.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "definition": {
+          "title": "Definition",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/PositionKind"
+        },
+        "examples": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        },
+        "sources": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "key",
+        "label",
+        "definition",
+        "scope",
+        "kind"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "PositionKind": {
+      "enum": [
+        "hypothesis",
+        "heuristic",
+        "interpretation",
+        "value",
+        "model",
+        "policy",
+        "practice",
+        "prior"
+      ],
+      "type": "string"
+    },
+    "PositionMapping": {
+      "additionalProperties": false,
+      "description": "One caller-declared correspondence between frame-qualified positions.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Option"
+        },
+        "target": {
+          "$ref": "#/$defs/Option"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "PositionMapping",
+      "type": "object"
+    },
+    "Relation": {
+      "additionalProperties": false,
+      "description": "A declared relation; endpoint order gives entails its direction.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "positions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Positions",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "status": {
+          "default": "proposed",
+          "enum": [
+            "proposed",
+            "declared",
+            "reviewed"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "positions",
+        "scope",
+        "rationale"
+      ],
+      "title": "Relation",
+      "type": "object"
+    },
+    "RelationKind": {
+      "enum": [
+        "complement",
+        "logical_contrary",
+        "blakean_contrary",
+        "compatible",
+        "independent",
+        "entails",
+        "transforms",
+        "refines",
+        "challenges",
+        "context_dependent"
+      ],
+      "type": "string"
+    },
+    "RelationProposal": {
+      "additionalProperties": false,
+      "description": "Scoped relation endpoints; a proposal never edits a frame's relations.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RelationKind"
+        },
+        "endpoints": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "universe": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Universe"
+        },
+        "logic": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Logic"
+        },
+        "conditions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Conditions",
+          "type": "array"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "endpoints",
+        "scope",
+        "rationale"
+      ],
+      "title": "RelationProposal",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "The domain and boundaries in which a frame has meaning.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "population": {
+          "title": "Population",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "boundaries": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "scale",
+        "time",
+        "population",
+        "purpose"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Identities and actual records published by one successful operation.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operation_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Operation Id",
+      "type": "string"
+    },
+    "operation": {
+      "$ref": "#/$defs/FrameOperation"
+    },
+    "output_frame_ids": {
+      "default": [],
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Output Frame Ids",
+      "type": "array"
+    },
+    "output_frames": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Frame"
+      },
+      "title": "Output Frames",
+      "type": "array"
+    }
+  },
+  "required": [
+    "operation_id",
+    "operation"
+  ],
+  "title": "FrameOperationReceipt",
+  "type": "object"
+}

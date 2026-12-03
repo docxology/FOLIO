@@ -1,0 +1,220 @@
+{
+  "$defs": {
+    "InquiryCatalogEntry": {
+      "additionalProperties": false,
+      "description": "A retained declaration and its declared memberships and revision links.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "inquiry_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inquiry Id",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "document_count": {
+          "minimum": 0,
+          "title": "Document Count",
+          "type": "integer"
+        },
+        "anchor_count": {
+          "minimum": 0,
+          "title": "Anchor Count",
+          "type": "integer"
+        },
+        "frame_count": {
+          "minimum": 0,
+          "title": "Frame Count",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revision Of"
+        },
+        "revision_of_retained": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Revision Of Retained"
+        },
+        "declared_successor_count": {
+          "minimum": 0,
+          "title": "Declared Successor Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "inquiry_id",
+        "key",
+        "version",
+        "name",
+        "question",
+        "scope",
+        "document_count",
+        "anchor_count",
+        "frame_count",
+        "revision_of",
+        "revision_of_retained",
+        "declared_successor_count"
+      ],
+      "title": "InquiryCatalogEntry",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "description": "The domain and boundaries in which a frame has meaning.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "scale": {
+          "title": "Scale",
+          "type": "string"
+        },
+        "time": {
+          "title": "Time",
+          "type": "string"
+        },
+        "population": {
+          "title": "Population",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "boundaries": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Boundaries",
+          "type": "array"
+        }
+      },
+      "required": [
+        "domain",
+        "scale",
+        "time",
+        "population",
+        "purpose"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A page sorted by key, descending version, then inquiry ID.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "const": "inquiry_catalog",
+      "default": "inquiry_catalog",
+      "title": "Kind",
+      "type": "string"
+    },
+    "interpretation": {
+      "const": "declared_metadata",
+      "default": "declared_metadata",
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "catalog_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Catalog Sha256",
+      "type": "string"
+    },
+    "total": {
+      "minimum": 0,
+      "title": "Total",
+      "type": "integer"
+    },
+    "offset": {
+      "minimum": 0,
+      "title": "Offset",
+      "type": "integer"
+    },
+    "limit": {
+      "maximum": 100,
+      "minimum": 1,
+      "title": "Limit",
+      "type": "integer"
+    },
+    "next_offset": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Next Offset"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/InquiryCatalogEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "catalog_sha256",
+    "total",
+    "offset",
+    "limit",
+    "next_offset",
+    "entries"
+  ],
+  "title": "InquiryCatalog",
+  "type": "object"
+}

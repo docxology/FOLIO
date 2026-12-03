@@ -1,0 +1,533 @@
+{
+  "$defs": {
+    "ActionAlternative": {
+      "additionalProperties": false,
+      "description": "One frame-qualified alternative with a prediction and its implication.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "predicted_outcome": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "predicted_outcome",
+        "implication"
+      ],
+      "title": "ActionAlternative",
+      "type": "object"
+    },
+    "ActionDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ActionHistoryEligibility": {
+      "additionalProperties": false,
+      "description": "Closure integrity for an exact retained review or outcome.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "eligibility": {
+          "$ref": "#/$defs/RecordEligibility"
+        }
+      },
+      "required": [
+        "id",
+        "eligibility"
+      ],
+      "title": "ActionHistoryEligibility",
+      "type": "object"
+    },
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionNotes": {
+      "items": {
+        "$ref": "#/$defs/ActionText"
+      },
+      "maxItems": 128,
+      "type": "array"
+    },
+    "ActionStatus": {
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    },
+    "EligibilityState": {
+      "enum": [
+        "verified",
+        "unavailable",
+        "mismatch"
+      ],
+      "type": "string"
+    },
+    "Freshness": {
+      "enum": [
+        "current",
+        "stale",
+        "ambiguous"
+      ],
+      "type": "string"
+    },
+    "InquiryAction": {
+      "additionalProperties": false,
+      "description": "Immutable inquiry action proposal with no implied review or execution.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "inquiry_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Inquiry Id",
+          "type": "string"
+        },
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/ActionAlternative"
+          },
+          "maxItems": 32,
+          "minItems": 2,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "context_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Context Ids",
+          "type": "array"
+        },
+        "proposed_observation": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "falsification_conditions": {
+          "items": {
+            "$ref": "#/$defs/ActionText"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Falsification Conditions",
+          "type": "array"
+        },
+        "assumptions": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "limitations": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "rationale": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "author": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "authored_at": {
+          "format": "date-time",
+          "title": "Authored At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action",
+          "default": "inquiry_action",
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "inquiry_id",
+        "alternatives",
+        "proposed_observation",
+        "falsification_conditions",
+        "rationale",
+        "author",
+        "authored_at"
+      ],
+      "title": "InquiryAction",
+      "type": "object"
+    },
+    "InquiryActionOutcome": {
+      "additionalProperties": false,
+      "description": "An immutable observed outcome with a validated historical review snapshot.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "revision_of": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Revision Of"
+        },
+        "summary": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/OutcomeObservation"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Observations",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "review_ids": {
+          "default": [],
+          "items": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "maxItems": 128,
+          "title": "Review Ids",
+          "type": "array"
+        },
+        "limitations": {
+          "$ref": "#/$defs/ActionNotes",
+          "default": []
+        },
+        "author": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "recorded_at": {
+          "format": "date-time",
+          "title": "Recorded At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action_outcome",
+          "default": "inquiry_action_outcome",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Action Id",
+          "type": "string"
+        },
+        "review_status_at_recording": {
+          "$ref": "#/$defs/ActionStatus"
+        }
+      },
+      "required": [
+        "key",
+        "version",
+        "summary",
+        "observations",
+        "evidence_ids",
+        "author",
+        "recorded_at",
+        "action_id",
+        "review_status_at_recording"
+      ],
+      "title": "InquiryActionOutcome",
+      "type": "object"
+    },
+    "InquiryActionReview": {
+      "additionalProperties": false,
+      "description": "A decision on one exact immutable action, without replacing other decisions.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ActionDecision"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/ActionKey"
+        },
+        "rationale": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "reviewed_at": {
+          "format": "date-time",
+          "title": "Reviewed At",
+          "type": "string"
+        },
+        "kind": {
+          "const": "inquiry_action_review",
+          "default": "inquiry_action_review",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Action Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "decision",
+        "reviewer",
+        "rationale",
+        "reviewed_at",
+        "action_id"
+      ],
+      "title": "InquiryActionReview",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "description": "A position reference qualified by its immutable frame identity.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "frame_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Frame Id",
+          "type": "string"
+        },
+        "position_key": {
+          "title": "Position Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "frame_id",
+        "position_key"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "OutcomeObservation": {
+      "additionalProperties": false,
+      "description": "An observation and implication for one of an action's alternatives.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/Option"
+        },
+        "observation": {
+          "$ref": "#/$defs/ActionText"
+        },
+        "implication": {
+          "$ref": "#/$defs/ActionText"
+        }
+      },
+      "required": [
+        "position",
+        "observation",
+        "implication"
+      ],
+      "title": "OutcomeObservation",
+      "type": "object"
+    },
+    "RecordEligibility": {
+      "additionalProperties": false,
+      "description": "The observed integrity of a record's required reference closure.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/EligibilityState"
+        },
+        "reasons": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "RecordEligibility",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A proposal and its full retained history, with no implied execution authority.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "action_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Action Id",
+      "type": "string"
+    },
+    "action": {
+      "$ref": "#/$defs/InquiryAction"
+    },
+    "status": {
+      "$ref": "#/$defs/ActionStatus"
+    },
+    "review_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Review Ids",
+      "type": "array"
+    },
+    "reviews": {
+      "items": {
+        "$ref": "#/$defs/InquiryActionReview"
+      },
+      "title": "Reviews",
+      "type": "array"
+    },
+    "outcome_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Outcome Ids",
+      "type": "array"
+    },
+    "outcomes": {
+      "items": {
+        "$ref": "#/$defs/InquiryActionOutcome"
+      },
+      "title": "Outcomes",
+      "type": "array"
+    },
+    "input_freshness": {
+      "$ref": "#/$defs/Freshness"
+    },
+    "freshness_reasons": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Freshness Reasons",
+      "type": "array"
+    },
+    "source_eligibility": {
+      "$ref": "#/$defs/RecordEligibility"
+    },
+    "history_eligibility": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/ActionHistoryEligibility"
+      },
+      "title": "History Eligibility",
+      "type": "array"
+    }
+  },
+  "required": [
+    "action_id",
+    "action",
+    "status",
+    "review_ids",
+    "reviews",
+    "outcome_ids",
+    "outcomes",
+    "input_freshness",
+    "source_eligibility"
+  ],
+  "title": "ActionInspection",
+  "type": "object"
+}

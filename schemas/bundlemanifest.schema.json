@@ -1,0 +1,66 @@
+{
+  "$defs": {
+    "BundleEntry": {
+      "additionalProperties": false,
+      "description": "Bind one allowed object name to its exact bytes.",
+      "properties": {
+        "name": {
+          "pattern": "^(sources|texts|records)/[0-9a-f]{64}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size": {
+          "minimum": 0,
+          "title": "Size",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "size"
+      ],
+      "title": "BundleEntry",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Describe every retained workspace object, including unreferenced blobs.",
+  "properties": {
+    "kind": {
+      "const": "workspace_bundle",
+      "default": "workspace_bundle",
+      "title": "Kind",
+      "type": "string"
+    },
+    "format_version": {
+      "const": "0.2",
+      "default": "0.2",
+      "title": "Format Version",
+      "type": "string"
+    },
+    "scope": {
+      "const": "all_workspace_objects",
+      "default": "all_workspace_objects",
+      "title": "Scope",
+      "type": "string"
+    },
+    "entries": {
+      "items": {
+        "$ref": "#/$defs/BundleEntry"
+      },
+      "title": "Entries",
+      "type": "array"
+    }
+  },
+  "required": [
+    "entries"
+  ],
+  "title": "BundleManifest",
+  "type": "object"
+}

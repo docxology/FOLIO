@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "_Actor": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Explanation": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "An explicit operator decision on one immutable assessment head.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "assessment_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Assessment Id",
+      "type": "string"
+    },
+    "reviewer": {
+      "$ref": "#/$defs/_Actor"
+    },
+    "status": {
+      "enum": [
+        "approved",
+        "rejected",
+        "changes_requested"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "note": {
+      "$ref": "#/$defs/_Explanation"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "assessment_id",
+    "reviewer",
+    "status",
+    "note"
+  ],
+  "title": "LiveAssessmentReview",
+  "type": "object"
+}

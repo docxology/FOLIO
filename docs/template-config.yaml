@@ -1,0 +1,25 @@
+paper:
+  title: "FOLIO for Exact Citation and Traceable Review"
+  subtitle: "Frame-Oriented Library of Inquiry Objects"
+  date: "2026-12-03"
+  cover:
+    image: "figures/graphical-cover.pdf"
+    alt: "Two source paths enter FOLIO. Local documents supply exact text passages. P3IF Before and After graphs are matched by stable ID to compare their endpoints. FOLIO cites the original JSON or verifies absence, and populated P3IF axes supply local frames. Retained sources and anchors support scoped inquiries, attributed assessments and reviews, and local inspection or offline export."
+  frontmatter: FOLIO_FRONT_MATTER
+authors:
+  - name: "Daniel Ari Friedman"
+    affiliation: "Active Inference Institute"
+    orcid: "0000-0001-6232-9096"
+publication:
+  doi: "10.5281/zenodo.24803915"
+  repository_url: "https://github.com/docxology/FOLIO/tree/FOLIO_REVISION"
+  repository_label: "FOLIO source repository, revision FOLIO_REVISION"
+metadata:
+  language: "en"
+  geometry: "letterpaper,margin=0.50in,headheight=14pt,headsep=0.17in,footskip=0.27in"
+  fontsize: "11pt"
+rendering:
+  section_breaks: false
+  figure_height_fraction: 0.68
+  cover_height_fraction: 0.68
+  front_matter_figure_height_fraction: 0.87

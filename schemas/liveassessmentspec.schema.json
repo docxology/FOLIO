@@ -1,0 +1,263 @@
+{
+  "$defs": {
+    "Confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Engagement": {
+      "enum": [
+        "substantive",
+        "mentions",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "LiveAssessmentCitation": {
+      "additionalProperties": false,
+      "description": "A selected exact passage and its declared relation to the source claim.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "anchor_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Anchor Id",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "support",
+            "challenge",
+            "mixed",
+            "contextual"
+          ],
+          "title": "Relation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "anchor_id",
+        "relation"
+      ],
+      "title": "LiveAssessmentCitation",
+      "type": "object"
+    },
+    "LiveAssessmentClaim": {
+      "additionalProperties": false,
+      "description": "Operator-declared attribution for the assessed quotation.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "speaker": {
+          "$ref": "#/$defs/_Actor"
+        },
+        "claim_type": {
+          "enum": [
+            "empirical",
+            "causal",
+            "predictive",
+            "normative",
+            "definitional"
+          ],
+          "title": "Claim Type",
+          "type": "string"
+        },
+        "attribution": {
+          "default": "unknown",
+          "enum": [
+            "author",
+            "quoted",
+            "unknown"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker",
+        "claim_type"
+      ],
+      "title": "LiveAssessmentClaim",
+      "type": "object"
+    },
+    "LiveAssessmentObservation": {
+      "additionalProperties": false,
+      "description": "One explicit rubric observation and its exact citations.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "position_key": {
+          "minLength": 1,
+          "title": "Position Key",
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/State"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance",
+          "default": "unspecified"
+        },
+        "engagement": {
+          "$ref": "#/$defs/Engagement",
+          "default": "unspecified"
+        },
+        "expressed_uncertainty": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expressed Uncertainty"
+        },
+        "assessor_confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "citations": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LiveAssessmentCitation"
+          },
+          "maxItems": 20,
+          "title": "Citations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "position_key",
+        "state"
+      ],
+      "title": "LiveAssessmentObservation",
+      "type": "object"
+    },
+    "Stance": {
+      "enum": [
+        "endorses",
+        "rejects",
+        "mixed",
+        "neutral",
+        "unspecified"
+      ],
+      "type": "string"
+    },
+    "State": {
+      "enum": [
+        "observed",
+        "not_observed",
+        "not_applicable",
+        "not_assessed",
+        "abstained",
+        "conflicting"
+      ],
+      "type": "string"
+    },
+    "_Actor": {
+      "maxLength": 160,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "_Explanation": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Complete input for a new attributed, unreviewed assessment.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "anchor_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Anchor Id",
+      "type": "string"
+    },
+    "frame_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Frame Id",
+      "type": "string"
+    },
+    "assessor": {
+      "$ref": "#/$defs/_Actor"
+    },
+    "rationale": {
+      "$ref": "#/$defs/_Explanation"
+    },
+    "applicability": {
+      "enum": [
+        "applicable",
+        "not_applicable",
+        "undetermined"
+      ],
+      "title": "Applicability",
+      "type": "string"
+    },
+    "observations": {
+      "items": {
+        "$ref": "#/$defs/LiveAssessmentObservation"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "title": "Observations",
+      "type": "array"
+    },
+    "claim": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LiveAssessmentClaim"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "anchor_id",
+    "frame_id",
+    "assessor",
+    "rationale",
+    "applicability",
+    "observations"
+  ],
+  "title": "LiveAssessmentSpec",
+  "type": "object"
+}

@@ -1,0 +1,53 @@
+{
+  "$defs": {
+    "ActionDecision": {
+      "enum": [
+        "accepted",
+        "rejected"
+      ],
+      "type": "string"
+    },
+    "ActionKey": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ActionText": {
+      "maxLength": 16384,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One attributable decision; independence means a separately retained record.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "decision": {
+      "$ref": "#/$defs/ActionDecision"
+    },
+    "reviewer": {
+      "$ref": "#/$defs/ActionKey"
+    },
+    "rationale": {
+      "$ref": "#/$defs/ActionText"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "title": "Reviewed At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "decision",
+    "reviewer",
+    "rationale",
+    "reviewed_at"
+  ],
+  "title": "ActionReviewSpec",
+  "type": "object"
+}

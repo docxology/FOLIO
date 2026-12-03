@@ -1,0 +1,260 @@
+{
+  "$defs": {
+    "SearchDocument": {
+      "additionalProperties": false,
+      "description": "Actual scanned source scope, including explicitly unavailable structures.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        },
+        "structure_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Structure Id",
+          "type": "string"
+        },
+        "text_length": {
+          "minimum": 0,
+          "title": "Text Length",
+          "type": "integer"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "unavailable_regions": {
+          "items": {
+            "$ref": "#/$defs/SourceRegion"
+          },
+          "title": "Unavailable Regions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document_id",
+        "structure_id",
+        "text_length",
+        "limitations",
+        "unavailable_regions"
+      ],
+      "title": "SearchDocument",
+      "type": "object"
+    },
+    "SearchHit": {
+      "additionalProperties": false,
+      "description": "A directly citable result; obtaining it does not create an Anchor.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        },
+        "end": {
+          "exclusiveMinimum": 0,
+          "title": "End",
+          "type": "integer"
+        },
+        "exact": {
+          "minLength": 1,
+          "title": "Exact",
+          "type": "string"
+        },
+        "prefix": {
+          "maxLength": 32,
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "maxLength": 32,
+          "title": "Suffix",
+          "type": "string"
+        },
+        "locators": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Locators",
+          "type": "array"
+        },
+        "document_id": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Document Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "exact",
+        "prefix",
+        "suffix",
+        "locators",
+        "document_id"
+      ],
+      "title": "SearchHit",
+      "type": "object"
+    },
+    "SourceRegion": {
+      "additionalProperties": false,
+      "description": "A stable structural locator and an optional exact Unicode text span.",
+      "properties": {
+        "schema_version": {
+          "const": "0.1",
+          "default": "0.1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "locator",
+        "available"
+      ],
+      "title": "SourceRegion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Deterministic document/hash then offset results with explicit scan scope.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "query": {
+      "title": "Query",
+      "type": "string"
+    },
+    "matching": {
+      "const": "exact_case_sensitive_overlapping",
+      "default": "exact_case_sensitive_overlapping",
+      "title": "Matching",
+      "type": "string"
+    },
+    "scope": {
+      "enum": [
+        "explicit_documents",
+        "all_documents"
+      ],
+      "title": "Scope",
+      "type": "string"
+    },
+    "document_ids": {
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Document Ids",
+      "type": "array"
+    },
+    "scanned_documents": {
+      "items": {
+        "$ref": "#/$defs/SearchDocument"
+      },
+      "title": "Scanned Documents",
+      "type": "array"
+    },
+    "scanned_codepoints": {
+      "minimum": 0,
+      "title": "Scanned Codepoints",
+      "type": "integer"
+    },
+    "scope_complete": {
+      "title": "Scope Complete",
+      "type": "boolean"
+    },
+    "hits": {
+      "items": {
+        "$ref": "#/$defs/SearchHit"
+      },
+      "title": "Hits",
+      "type": "array"
+    },
+    "limit": {
+      "title": "Limit",
+      "type": "integer"
+    },
+    "truncated": {
+      "title": "Truncated",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "query",
+    "scope",
+    "document_ids",
+    "scanned_documents",
+    "scanned_codepoints",
+    "scope_complete",
+    "hits",
+    "limit",
+    "truncated"
+  ],
+  "title": "LiteralSearchResult",
+  "type": "object"
+}

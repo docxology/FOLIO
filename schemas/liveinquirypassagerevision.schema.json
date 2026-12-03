@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "description": "Select another exact passage and optionally admit its retained document.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "inquiry_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Inquiry Id",
+      "type": "string"
+    },
+    "anchor_id": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Anchor Id",
+      "type": "string"
+    },
+    "include_document": {
+      "default": false,
+      "title": "Include Document",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "inquiry_id",
+    "anchor_id"
+  ],
+  "title": "LiveInquiryPassageRevision",
+  "type": "object"
+}

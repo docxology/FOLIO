@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="$FOLIO_CSP">
+  <title>FOLIO Operator dashboard</title>
+  <style>$FOLIO_CSS</style>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to inquiry overview</a>
+  <aside class="rail">
+    <div class="identity"><strong>FOLIO</strong><span>Operator dashboard</span></div>
+    <nav aria-label="Dashboard sections">
+      <a href="#overview" aria-current="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>
+        Overview
+      </a>
+      <a href="#queue">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1"/></svg>
+        Review queue
+      </a>
+      <a href="#sources">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>
+        Sources
+      </a>
+    </nav>
+    <div class="snapshot">
+      <strong>Local snapshot</strong>
+      <dl id="snapshot-counts"></dl>
+      <p>Private · Offline · Read only</p>
+    </div>
+  </aside>
+  <main id="overview" tabindex="-1">
+    <header class="overview">
+      <div class="overview-heading">
+        <p>Inquiry overview</p>
+        <h1 id="inquiry-name">Operator dashboard</h1>
+        <div id="inquiry-question"></div>
+      </div>
+      <div class="filters" aria-label="Inquiry filters">
+        <label>Frame<select id="frame-filter"><option value="">All frames</option></select></label>
+        <label>Source<select id="source-filter"><option value="">All sources</option></select></label>
+        <button class="secondary" type="button" id="reset-filters" hidden>Reset</button>
+      </div>
+    </header>
+    <noscript><p class="notice">Enable JavaScript in this offline file to use the dashboard.</p></noscript>
+    <p id="load-error" class="notice" role="alert" hidden>The dashboard could not read its inquiry snapshot.</p>
+    <dl class="metrics" id="metrics" aria-label="Selected inquiry totals"></dl>
+    <p class="sr-only" id="scope-status" role="status"></p>
+    <div class="overview-grid">
+      <section class="analysis" aria-labelledby="states-heading">
+        <div class="section-top">
+          <h2 id="states-heading">Assessment states</h2>
+          <p>Selected anchor–position cells</p>
+        </div>
+        <div class="legend" id="state-legend" aria-label="Assessment states in this scope"></div>
+        <div id="state-chart"></div>
+        <div class="pages" id="chart-pages"></div>
+      </section>
+      <section class="queue" id="queue" aria-labelledby="queue-heading">
+        <div class="section-top">
+          <h2 id="queue-heading">Review queue</h2>
+          <p id="queue-total"></p>
+        </div>
+        <label class="queue-filter">Queue category
+          <select id="queue-filter"><option value="open">Open items</option><option value="">All categories</option></select>
+        </label>
+        <div id="queue-items"></div>
+        <div class="pages" id="queue-pages"></div>
+      </section>
+    </div>
+    <section class="sources" id="sources" aria-labelledby="sources-heading">
+      <div class="section-top">
+        <h2 id="sources-heading">Sources</h2>
+        <p>Exact retained text and citation status</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Source</th><th scope="col">Citation</th><th scope="col">Selected passages</th><th scope="col">Gap contexts</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+        </table>
+      </div>
+      <div class="pages" id="source-pages"></div>
+    </section>
+    <section class="notes" aria-label="Snapshot details">
+      <details id="policy-panel"><summary>Editorial policy comparisons</summary><div id="policies"></div></details>
+      <details><summary>Snapshot scope and notes</summary><div id="snapshot-notes"></div></details>
+    </section>
+    <footer>FOLIO · Inquiry data captured at export. Re-export to see workspace changes.</footer>
+  </main>
+  <dialog id="inspector" aria-labelledby="inspector-title">
+    <div class="dialog-heading">
+      <h2 id="inspector-title">Inspect</h2>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </div>
+    <div id="inspector-body"></div>
+  </dialog>
+  <script type="application/json" id="folio-operator-data">$FOLIO_DATA</script>
+  <script>$FOLIO_JS</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+{
+  "additionalProperties": false,
+  "description": "Finite parser budgets; decoder limits are not a hard process RAM ceiling.",
+  "properties": {
+    "schema_version": {
+      "const": "0.1",
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "max_input_bytes": {
+      "default": 33554432,
+      "exclusiveMinimum": 0,
+      "maximum": 33554432,
+      "title": "Max Input Bytes",
+      "type": "integer"
+    },
+    "max_text_bytes": {
+      "default": 8388608,
+      "exclusiveMinimum": 0,
+      "maximum": 8388608,
+      "title": "Max Text Bytes",
+      "type": "integer"
+    },
+    "max_pages": {
+      "default": 1000,
+      "exclusiveMinimum": 0,
+      "maximum": 1000,
+      "title": "Max Pages",
+      "type": "integer"
+    },
+    "max_regions": {
+      "default": 100000,
+      "exclusiveMinimum": 0,
+      "maximum": 100000,
+      "title": "Max Regions",
+      "type": "integer"
+    },
+    "max_xml_depth": {
+      "default": 128,
+      "exclusiveMinimum": 0,
+      "maximum": 128,
+      "title": "Max Xml Depth",
+      "type": "integer"
+    },
+    "max_xml_nodes": {
+      "default": 250000,
+      "exclusiveMinimum": 0,
+      "maximum": 250000,
+      "title": "Max Xml Nodes",
+      "type": "integer"
+    },
+    "max_xml_text_bytes": {
+      "default": 33554432,
+      "exclusiveMinimum": 0,
+      "maximum": 33554432,
+      "title": "Max Xml Text Bytes",
+      "type": "integer"
+    },
+    "max_xml_name_bytes": {
+      "default": 4096,
+      "exclusiveMinimum": 0,
+      "maximum": 4096,
+      "title": "Max Xml Name Bytes",
+      "type": "integer"
+    },
+    "max_xml_metadata_bytes": {
+      "default": 4194304,
+      "exclusiveMinimum": 0,
+      "maximum": 4194304,
+      "title": "Max Xml Metadata Bytes",
+      "type": "integer"
+    },
+    "max_structure_metadata_bytes": {
+      "default": 4194304,
+      "exclusiveMinimum": 0,
+      "maximum": 4194304,
+      "title": "Max Structure Metadata Bytes",
+      "type": "integer"
+    },
+    "max_archive_members": {
+      "default": 4096,
+      "exclusiveMinimum": 0,
+      "maximum": 4096,
+      "title": "Max Archive Members",
+      "type": "integer"
+    },
+    "max_member_bytes": {
+      "default": 16777216,
+      "exclusiveMinimum": 0,
+      "maximum": 16777216,
+      "title": "Max Member Bytes",
+      "type": "integer"
+    },
+    "max_archive_total_bytes": {
+      "default": 67108864,
+      "exclusiveMinimum": 0,
+      "maximum": 67108864,
+      "title": "Max Archive Total Bytes",
+      "type": "integer"
+    },
+    "max_compression_ratio": {
+      "default": 200,
+      "exclusiveMinimum": 0,
+      "maximum": 200,
+      "title": "Max Compression Ratio",
+      "type": "integer"
+    },
+    "wall_seconds": {
+      "default": 15.0,
+      "exclusiveMinimum": 0,
+      "maximum": 15.0,
+      "title": "Wall Seconds",
+      "type": "number"
+    },
+    "cpu_seconds": {
+      "default": 10,
+      "exclusiveMinimum": 0,
+      "maximum": 10,
+      "title": "Cpu Seconds",
+      "type": "integer"
+    },
+    "max_decoded_stream_bytes": {
+      "default": 8388608,
+      "exclusiveMinimum": 0,
+      "maximum": 8388608,
+      "title": "Max Decoded Stream Bytes",
+      "type": "integer"
+    }
+  },
+  "title": "IngestLimits",
+  "type": "object"
+}

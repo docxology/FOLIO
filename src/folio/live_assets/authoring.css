@@ -1,0 +1,11 @@
+.author-steps { display: grid; gap: .9rem; }
+.author-steps h3 { font: 700 1.35rem/1.15 var(--serif); }
+.author-ingest, .author-stage { border: 1px solid var(--rule); padding: .9rem; min-width: 0; }
+.author-ingest .muted { margin-top: .25rem; }
+.author-ingest-form { display: flex; flex-wrap: wrap; gap: .45rem .8rem; align-items: end; margin-block: .6rem; }
+.author-ingest-form label { display: grid; gap: .3rem; min-width: 0; }
+.author-ingest-form input { max-width: 100%; }
+.author-receipt { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-top: .4rem; }
+.author-receipt:empty { display: none; }
+.author-receipt code { overflow-wrap: anywhere; }
+.author-stage { scroll-margin-top: .65rem; }
