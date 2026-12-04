@@ -4,7 +4,7 @@
 
 A local-first Python library and command-line workspace for citable sources, explicit alternative frames, evidence-linked assessments, and accountable inquiry. A folio is a curated, bound, citable collection. FOLIO keeps its source passages fixed while interpretations remain revisable.
 
-**Paper** — Daniel Ari Friedman, *FOLIO for Exact Citation and Traceable Review* (2026). [doi:10.5281/zenodo.24803915](https://doi.org/10.5281/zenodo.24803915) · [Manuscript release](https://github.com/docxology/FOLIO/releases/tag/manuscript-v1) · [Article source](docs/manuscript.md) · [Reproduction guide](docs/reproducibility.md) · [Citation metadata](CITATION.cff)
+**Paper** — Daniel Ari Friedman, *FOLIO for Exact Citation and Traceable Review* (2026). DOI `10.5281/zenodo.24803915` · [Build the manuscript PDF](docs/manuscript/README.md#build-the-manuscript-pdf) · [Article](docs/manuscript.md) · [Reproduction guide](docs/reproducibility.md) · [Citation metadata](CITATION.cff)
 
 ![FOLIO architecture with local sources entering a verified object store, exact quotations entering inquiry and review, and recorded decisions reaching the CLI, dashboard, and exports. The registry below groups citation, inquiry, and P3IF records.](docs/figures/folio-architecture-overview.svg)
 

@@ -54,7 +54,7 @@ class PrintSources:
 
 
 MANUSCRIPT_PDF = "FOLIO-Manuscript.pdf"
-CONFIG = "template-config.yaml"
+CONFIG = "manuscript/config.yaml"
 PREAMBLE = "template-preamble.md"
 COVER = "figures/graphical-cover.pdf"
 FRONT_MATTER = ("p3if-cube", "p3if", "inquiry", "verification")
