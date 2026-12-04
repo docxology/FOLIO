@@ -24,4 +24,4 @@ FOLIO keeps exact source representations and revisable interpretations in a loca
 
 ## Manuscript
 
-[Editorial sources, fact checks and PDF build](manuscript/README.md) · [Paper configuration](manuscript/config.yaml) · [Reproducibility procedures](reproducibility.md)
+[Editorial sources, fact checks and PDF build](manuscript/README.md) · [Paper configuration](manuscript/config.yaml) · [Graphical abstracts](frontmatter/README.md) · [Reproducibility procedures](reproducibility.md)
