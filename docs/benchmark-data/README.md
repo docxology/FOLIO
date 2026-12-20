@@ -1,6 +1,7 @@
 # FOLIO benchmark receipts
 
-These tracked JSON files are the measurement inputs for the manuscript figures.
+The tracked JSON files preserve the benchmark summaries used by the manuscript
+figure recipes and the timing samples used to verify those summaries.
 The [benchmark methods](../evaluation.md#current-benchmark-methods) define the
 workloads and the [reproduction chapter](../reproducibility.md#run-the-current-benchmarks)
 gives the commands for a new run.
