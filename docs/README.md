@@ -18,7 +18,7 @@ FOLIO keeps exact source representations and revisable interpretations in a loca
 
 ## Implement and evaluate
 
-- [Architecture](architecture.md), [record contracts](contracts.md), and the [API and CLI reference](api.md) specify behavior at the workspace boundaries.
+- [Architecture](architecture.md), [record contracts](contracts.md), and the [API guide](api/README.md) specify behavior at the workspace boundaries.
 - The [manuscript](manuscript/README.md) covers the design, worked inquiries, exact citation replay, and synthetic performance benchmarks. The [foundations](foundations.md) and [evaluation record](evaluation.md) give the sources, evidence, and limits.
 - Consult the [research handoff](research-handoff.md) for the original proposal and the [roadmap](roadmap.md) for released and planned capabilities.
 
