@@ -13,6 +13,7 @@ import ast
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 from hashlib import sha1, sha256
 from pathlib import Path
@@ -314,13 +315,30 @@ def _public_names(module: ModuleType) -> frozenset[str]:
     )
 
 
-def _public_root() -> Path | None:
+def _git_revision(root: Path) -> str | None:
+    result = subprocess.run(  # noqa: S603
+        ["git", "-C", str(root), "rev-parse", "HEAD"],  # noqa: S607
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=10,
+    )
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def _public_root() -> tuple[Path | None, str]:
     configured = os.environ.get("FOLIO_P3IF_VENDOR_SOURCE")
     if configured:
         root = Path(configured)
         if not (root / "src" / "p3if" / "interchange.py").is_file():
             pytest.fail(f"FOLIO_P3IF_VENDOR_SOURCE={root} is not a public P3IF checkout")
-        return root
+        revision = _git_revision(root)
+        if revision != _PUBLIC_REVISION:
+            actual = revision or "an unknown revision"
+            prefix = f"FOLIO_P3IF_VENDOR_SOURCE={root} is at {actual}, "
+            suffix = f"not the pinned {_PUBLIC_REVISION}"
+            pytest.fail(prefix + suffix)
+        return root, ""
     checkout = Path(__file__).resolve().parents[1]
     marker = checkout / ".git"
     if marker.is_file():
@@ -328,15 +346,23 @@ def _public_root() -> Path | None:
         if text.startswith("gitdir: "):
             # A linked worktree points at <checkout>/.git/worktrees/<name>.
             checkout = Path(text.removeprefix("gitdir: ")).parents[2]
-    sibling = checkout.parent.parent / "Public" / "p3if"
-    return sibling if (sibling / "src" / "p3if" / "interchange.py").is_file() else None
+    sibling = checkout.parent / "p3if"
+    if not (sibling / "src" / "p3if" / "interchange.py").is_file():
+        return None, "no public P3IF checkout; pinned blob and symbol parity still ran"
+    revision = _git_revision(sibling)
+    if revision != _PUBLIC_REVISION:
+        actual = revision or "an unknown revision"
+        prefix = f"public P3IF checkout at {sibling} is at {actual}, "
+        suffix = f"not the pinned {_PUBLIC_REVISION}; pinned blob and symbol parity still ran"
+        return None, prefix + suffix
+    return sibling, ""
 
 
 @pytest.fixture
 def public_root() -> Path:
-    root = _public_root()
+    root, reason = _public_root()
     if root is None:
-        pytest.skip("no public P3IF checkout; pinned blob and symbol parity still ran")
+        pytest.skip(reason)
     return root
 
 

@@ -9,6 +9,7 @@ import typer
 from pydantic import ValidationError
 
 from folio.adapters import import_assessment
+from folio.bounded_records import RECORD_READ_LIMITS
 from folio.cli_actions import action_app
 from folio.cli_agenda import agenda_command
 from folio.cli_bundle import bundle_app
@@ -118,13 +119,22 @@ def resolve_command(
     )
 
 
+def _read_record_input(path: Path) -> bytes:
+    """Refuse oversized record input before loading it into memory."""
+    if path.stat().st_size > RECORD_READ_LIMITS.object_bytes:
+        limit = RECORD_READ_LIMITS.object_bytes
+        message = f"Record input exceeds the read byte limit ({limit}): {path}"
+        raise FolioError(message)
+    return path.read_bytes()
+
+
 @app.command("put")
 def put_command(
     path: Path,
     workspace: WorkspaceOption = _LIBRARY,
 ) -> None:
     """Import any supported record after semantic validation."""
-    emit(ImportReceipt(id=put_record(parse_record(path.read_bytes()), Store(workspace))))
+    emit(ImportReceipt(id=put_record(parse_record(_read_record_input(path)), Store(workspace))))
 
 
 @app.command("register")
@@ -133,7 +143,7 @@ def register_command(
     workspace: WorkspaceOption = _LIBRARY,
 ) -> None:
     """Register or revise an explicit inquiry frame."""
-    record = Frame.model_validate_json(path.read_bytes(), strict=True)
+    record = Frame.model_validate_json(_read_record_input(path), strict=True)
     emit(ImportReceipt(id=put_record(record, Store(workspace))))
 
 
@@ -143,14 +153,14 @@ def assess_command(
     workspace: WorkspaceOption = _LIBRARY,
 ) -> None:
     """Import an attributable assessment, checking its source and frame references."""
-    record = import_assessment(path.read_bytes())
+    record = import_assessment(_read_record_input(path))
     emit(ImportReceipt(id=put_record(record, Store(workspace))))
 
 
 @app.command("validate")
 def validate_command(path: Path) -> None:
     """Validate a record schema; use verify for workspace semantics."""
-    record = parse_record(path.read_bytes())
+    record = parse_record(_read_record_input(path))
     emit(record)
 
 
