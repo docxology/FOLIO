@@ -16,7 +16,6 @@ import sys
 from dataclasses import asdict, dataclass, replace
 from hashlib import sha256
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, Any
 
 from benchmark_p3if_navigation import (
@@ -31,6 +30,7 @@ from benchmark_p3if_navigation import (
     _summarize,
     _write,
 )
+from p3if_workdir import resolved_temporary_directory
 from verify_p3if_citation import COLLECTIONS, element_intervals
 
 if TYPE_CHECKING:
@@ -268,8 +268,7 @@ def main() -> None:
         MANIFEST_SHA256.get(sha256(original).hexdigest()) == "full",
         "Use the complete pinned public case directory for the input-scale benchmark.",
     )
-    with TemporaryDirectory(prefix="folio-p3if-scale-") as temporary:
-        scratch = Path(temporary)
+    with resolved_temporary_directory("folio-p3if-scale-") as scratch:
         derived = args.generated_cases or (scratch / "expanded")
         scaled_manifest = _write_expansion(args.cases, derived, original)
         base = _prepare(args.cases, scratch / "baseline-workspaces", original)

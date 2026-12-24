@@ -20,10 +20,10 @@ from hashlib import sha256
 from importlib.metadata import version
 from pathlib import Path
 from statistics import median
-from tempfile import TemporaryDirectory
 from time import perf_counter_ns, process_time_ns
 from typing import TYPE_CHECKING, ClassVar, Literal
 
+from p3if_workdir import resolved_temporary_directory
 from pydantic import BaseModel, ConfigDict
 from verify_p3if_citation import COLLECTIONS, _pointer_interval, element_intervals, verify
 
@@ -477,8 +477,8 @@ def main() -> None:
     _expect(
         manifest_digest in MANIFEST_SHA256, "The case manifest is outside the pinned public suite."
     )
-    with TemporaryDirectory(prefix="folio-p3if-benchmark-") as temporary:
-        workloads = _prepare(args.cases, Path(temporary), manifest_raw)
+    with resolved_temporary_directory("folio-p3if-benchmark-") as temporary:
+        workloads = _prepare(args.cases, temporary, manifest_raw)
     timings: dict[str, list[_PairTiming]] = {workload.key.case_id: [] for workload in workloads}
     if not args.check:
         timings = _measure(
