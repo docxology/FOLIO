@@ -13,10 +13,10 @@ from importlib.metadata import version
 from math import ceil
 from pathlib import Path
 from statistics import median
-from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 from typing import TYPE_CHECKING, ClassVar, Literal, TypedDict
 
+from p3if_workdir import resolved_temporary_directory
 from pydantic import BaseModel, ConfigDict
 
 from folio.p3if_change_evidence import (
@@ -242,8 +242,8 @@ def _benchmark(fixtures: Path, repetitions: int) -> dict[str, object]:
         ordered = cases[index % len(cases) :] + cases[: index % len(cases)]
         for case in ordered:
             before, after = sources[case.case_id]
-            with TemporaryDirectory(prefix="folio-replay-benchmark-") as workspace:
-                timings = _sample(Path(workspace), case, before, after)
+            with resolved_temporary_directory("folio-replay-benchmark-") as workspace:
+                timings = _sample(workspace, case, before, after)
             if index:
                 for phase, nanoseconds in timings.items():
                     samples[case.case_id].setdefault(phase, []).append(nanoseconds)
