@@ -42,3 +42,50 @@ jobs:
       - run: uv build
       - run: uv run folio demo --workspace "$RUNNER_TEMP/folio-demo"
       - run: uv run folio verify --workspace "$RUNNER_TEMP/folio-demo"
+      - name: Smoke-test the built wheel
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          uv venv --python "${{ matrix.python }}" "$RUNNER_TEMP/folio-wheel-venv"
+          uv pip install --python "$RUNNER_TEMP/folio-wheel-venv/bin/python" "$GITHUB_WORKSPACE"/dist/*.whl
+          "$RUNNER_TEMP/folio-wheel-venv/bin/folio" demo --workspace "$RUNNER_TEMP/folio-wheel-demo"
+          "$RUNNER_TEMP/folio-wheel-venv/bin/folio" verify --workspace "$RUNNER_TEMP/folio-wheel-demo"
+          "$RUNNER_TEMP/folio-wheel-venv/bin/python" - <<'PY'
+          from importlib.resources import files
+
+          for name in (
+              "live_assets/index.html",
+              "viewer_assets/viewer.html",
+              "operator_assets/operator.html",
+              "_vendor/p3if-interchange-v1.schema.json",
+          ):
+              assert files("folio").joinpath(name).is_file(), name
+          PY
+          "$RUNNER_TEMP/folio-wheel-venv/bin/folio" serve --workspace "$RUNNER_TEMP/folio-wheel-demo" --port 0 > "$RUNNER_TEMP/folio-wheel-serve.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 100); do
+            if grep -q "FOLIO dashboard at" "$RUNNER_TEMP/folio-wheel-serve.log"; then break; fi
+            sleep 0.1
+          done
+          url=$(sed -n 's/^FOLIO dashboard at //p' "$RUNNER_TEMP/folio-wheel-serve.log" | head -n1)
+          test -n "$url"
+          curl --fail --silent --show-error "$url" >/dev/null
+          curl --fail --silent --show-error "${url}assets/dashboard.js" >/dev/null
+  verify-macos:
+    # Exercise the Darwin-only renameatx_np directory publication path.
+    if: ${{ !github.event.repository.private || github.event_name == 'workflow_dispatch' }}
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: '3.13'
+          version: '0.13.7'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --frozen
+      - run: uv run pytest tests/test_bundle.py tests/test_bundle_durability.py tests/test_bundle_races.py tests/test_bundle_records.py tests/test_bundle_validation.py tests/test_viewer.py tests/test_viewer_actions.py tests/test_viewer_embedding.py tests/test_live_server.py tests/test_live_server_hardening.py

@@ -9,7 +9,11 @@ from pydantic import ValidationError
 
 from folio.action_models import InquiryAction, InquiryActionOutcome
 from folio.assessment import Assessment
-from folio.bounded_records import RECORD_READ_LIMITS, load_bounded_records
+from folio.bounded_records import (
+    RECORD_READ_LIMITS,
+    admit_record_append,
+    load_bounded_records,
+)
 from folio.bundle_files import directory_handle
 from folio.contracts import FolioError, Hash, canonical_bytes, record_id
 from folio.inquiry_models import InquiryObject
@@ -178,9 +182,11 @@ def _put_candidates(
     identities = tuple(record_id(record) for record in candidates)
     pending = dict(zip(identities, candidates, strict=True))
     known = {**retained, **pending}
-    if limits and len(known) > limits.max_records:
-        message = "The appended records exceed the workspace record budget"
-        raise FolioError(message)
+    admit_record_append(
+        retained,
+        candidates,
+        max_records=limits.max_records if limits else None,
+    )
     order = dependency_order(known, identities)
     with SourceVerification(
         store,

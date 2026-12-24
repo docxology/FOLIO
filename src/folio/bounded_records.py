@@ -12,9 +12,10 @@ from folio.bounded_lru import BoundedLru
 from folio.bundle_files import FileVersion, directory_handle, read_regular
 from folio.contracts import FolioError, Hash, canonical_bytes
 from folio.record_types import AnyRecord, parse_record
-from folio.source_objects import ObjectReadLimits
+from folio.source_objects import ObjectReadBudgetError, ObjectReadLimits
 from folio.storage import Store, digest_filename
 
+RECORD_COUNT_LIMIT: Final = 10_000
 RECORD_READ_LIMITS: Final = ObjectReadLimits(
     object_bytes=16 * 1024 * 1024, total_bytes=64 * 1024 * 1024
 )
@@ -34,19 +35,35 @@ type RecordSnapshotCache = BoundedLru[RecordSnapshotKey, RecordSnapshot]
 
 
 def admit_record_append(
-    retained: Mapping[Hash, AnyRecord], candidates: tuple[AnyRecord, ...]
+    retained: Mapping[Hash, AnyRecord],
+    candidates: tuple[AnyRecord, ...],
+    *,
+    max_records: int | None = None,
 ) -> None:
     """Keep an append within the bounded reader's budget before publishing any objects."""
+    limit = RECORD_COUNT_LIMIT if max_records is None else max_records
     new_sizes: dict[Hash, int] = {}
     for record in candidates:
         data = canonical_bytes(record)
         identity = hashlib.sha256(data).hexdigest()
         if identity not in retained:
             new_sizes[identity] = len(data)
-    if new_sizes:
-        total = sum(len(canonical_bytes(record)) for record in retained.values())
-        for size in new_sizes.values():
-            total = RECORD_READ_LIMITS.admit(total, size)
+    if not new_sizes:
+        return
+    if len(retained) + len(new_sizes) > limit:
+        message = f"Workspace records exceed the input limit ({limit})"
+        raise FolioError(message)
+    total = sum(len(canonical_bytes(record)) for record in retained.values())
+    for identity, size in new_sizes.items():
+        if size > RECORD_READ_LIMITS.object_bytes:
+            limit = RECORD_READ_LIMITS.object_bytes
+            message = f"Record {identity} exceeds the read byte limit ({limit})"
+            raise ObjectReadBudgetError(message)
+        if total + size > RECORD_READ_LIMITS.total_bytes:
+            limit = RECORD_READ_LIMITS.total_bytes
+            message = f"Appending {identity} exceeds the aggregate read byte limit ({limit})"
+            raise ObjectReadBudgetError(message)
+        total += size
 
 
 def _preflight(directory: int, max_records: int) -> Mapping[Hash, FileVersion]:
