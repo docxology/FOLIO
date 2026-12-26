@@ -1,4 +1,5 @@
 paper:
+  version: "0.3.0"
   title: "FOLIO for Exact Citation and Traceable Review"
   subtitle: "Frame-Oriented Library of Inquiry Objects"
   date: "2026-12-03"
@@ -23,3 +24,11 @@ rendering:
   figure_height_fraction: 0.68
   cover_height_fraction: 0.68
   front_matter_figure_height_fraction: 0.87
+
+files:
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_methods.md"
+  - "03_results.md"
+  - "04_discussion.md"
+  - "99_references.md"

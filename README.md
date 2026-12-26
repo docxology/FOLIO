@@ -155,3 +155,5 @@ uv build
 The [GitHub Actions verification job](.github/workflows/ci.yml) runs the full matrix on pushes to `main`, pull requests, and manual dispatches.
 
 The import package is `folio` and the distribution name is `folio-inquiry`. Distribution terms are in [LICENSE](LICENSE). The package runs locally.
+
+## Repository standard
