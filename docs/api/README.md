@@ -1,5 +1,8 @@
 # FOLIO API surfaces
 
+Use [the inspection guide](index.md) to check a saved action history and
+distinguish record integrity from current workspace status.
+
 | Surface | Entry point | Reference |
 | --- | --- | --- |
 | Python library | The distribution is `folio-inquiry`. Import the package as `folio` and use feature submodules for typed services. | [Python module map](python.md) · [Install a built wheel](../api.md#install-a-built-wheel) |
