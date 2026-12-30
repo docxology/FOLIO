@@ -13,7 +13,12 @@ from folio.extraction_models import ExtractedSource, IngestLimits, SourceRegion
 from folio.parser_runner import run_pdf_parser
 from folio.source_models import ParserProvenance
 
-PDF_PARSER: Final = ParserProvenance(name="folio.pdf.pypdf", version="7.0.0-policy1")
+PYPDF_VERSION: Final = "7.2.0"
+PDF_PARSER: Final = ParserProvenance(name="folio.pdf.pypdf", version=f"{PYPDF_VERSION}-policy1")
+PDF_7_0_PARSER: Final = ParserProvenance(name="folio.pdf.pypdf", version="7.0.0-policy1")
+BACKEND_UNAVAILABLE: Final = (
+    f"PDF backend unavailable: recorded policy requires pypdf=={PYPDF_VERSION}"
+)
 _SEPARATOR: Final = "\n\f\n"
 
 
@@ -21,9 +26,8 @@ def _admit_pdf(data: bytes, limits: IngestLimits) -> None:
     if len(data) > limits.max_input_bytes:
         message = "PDF source exceeds the child input budget"
         raise FolioError(message)
-    if version("pypdf") != "7.0.0":
-        message = "PDF backend unavailable: recorded policy requires pypdf7.0.0"
-        raise FolioError(message)
+    if version("pypdf") != PYPDF_VERSION:
+        raise FolioError(BACKEND_UNAVAILABLE)
 
 
 def extract_pdf(data: bytes, limits: IngestLimits) -> ExtractedSource:

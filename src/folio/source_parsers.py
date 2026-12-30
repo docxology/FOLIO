@@ -7,7 +7,13 @@ from typing import Final, Literal, assert_never
 from folio.contracts import FolioError
 from folio.docx_reader import DOCX_PARSER, DOCX_POLICY1_PARSER, extract_docx
 from folio.extraction_models import ExtractedSource, IngestLimits, SourceRegion
-from folio.pdf_reader import PDF_PARSER, extract_pdf
+from folio.pdf_reader import (
+    BACKEND_UNAVAILABLE,
+    PDF_7_0_PARSER,
+    PDF_PARSER,
+    PYPDF_VERSION,
+    extract_pdf,
+)
 from folio.source_errors import SourceUnavailableError
 from folio.source_models import ParserProvenance
 
@@ -68,15 +74,17 @@ def require_replay_backend(parser: ParserProvenance) -> None:
             msg = "DOCX XML backend unavailable: Expat >= 2.7.2 required"
             raise SourceUnavailableError(msg)
         return
+    if parser == PDF_7_0_PARSER:
+        # The older policy must be replayed with the matching archived implementation.
+        msg = "PDF backend unavailable: replay this record in the original pypdf==7.0.0 environment"
+        raise SourceUnavailableError(msg)
     if parser == PDF_PARSER:
         try:
             installed = version("pypdf")
         except PackageNotFoundError as error:
-            msg = "PDF backend unavailable: recorded policy requires pypdf7.0.0"
-            raise SourceUnavailableError(msg) from error
-        if installed != "7.0.0":
-            msg = "PDF backend unavailable: recorded policy requires pypdf7.0.0"
-            raise SourceUnavailableError(msg)
+            raise SourceUnavailableError(BACKEND_UNAVAILABLE) from error
+        if installed != PYPDF_VERSION:
+            raise SourceUnavailableError(BACKEND_UNAVAILABLE)
         return
     msg = "Unsupported parser provenance"
     raise SourceUnavailableError(msg)
