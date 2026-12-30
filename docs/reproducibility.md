@@ -211,7 +211,7 @@ The printed edition links to its exact FOLIO revision in the publicly viewable s
 
 | Claim or artifact | Inputs and access | Expected check |
 | --- | --- | --- |
-| Worked review chain | FOLIO software version 0.3.0 at the printed revision, with a synthetic source, declared frame, and runnable example | Exact quotations, stable original target, later witness, separate decisions, and both inquiry scope reports |
+| Worked review chain | FOLIO software version 2026.12.30 at the printed revision, with a synthetic source, declared frame, and runnable example | Exact quotations, stable original target, later witness, separate decisions, and both inquiry scope reports |
 | Exact P3IF declaration citation | Original public case sources and expected results bundled in the checkout | Match the source digest, pointer, both intervals and quotation digest, or verify absence with a null span |
 | FOLIO and P3IF benchmark receipts | Runnable scripts, generated corpora or bundled fixtures, and the measured receipts checked into FOLIO | Repeat the named workloads, check the expected proof or output, and compare timing distributions with their environments recorded |
 | Figures and integrated manuscript PDF | FOLIO source, measured inputs, case fixtures, and the pinned public Template renderer | Rebuild the figures and PDF, verify navigation and source links, and compare bytes under the same toolchain |

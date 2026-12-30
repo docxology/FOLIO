@@ -1,6 +1,6 @@
 [project]
 name = "folio-inquiry"
-version = "0.3.0"
+version = "2026.12.30"
 description = "Frame-Oriented Library of Inquiry Objects: citable sources and accountable inquiry"
 readme = "README.md"
 requires-python = ">=3.13"

@@ -10,6 +10,11 @@ A local-first Python library and command-line workspace for citable sources, exp
 
 The architecture diagram traces retained source bytes through the verified store to evidence-linked judgments. The registry below it groups records by role, including the P3IF import that binds an interchange snapshot to its retained source and projected frames. [Architecture](docs/architecture.md) · [Figure generator](docs/figures/render_architecture_svg.py)
 
+The [development version](docs/guides/versioning-and-releases.md) is **2026.12.30**.
+The [repository summary](docs/manuscript/README.md#repository-summary) has a separate
+PDF and HTML build. See the [release citation](docs/releases/v0.3.0/CITATION.cff)
+for the published software.
+
 Version **0.3.0** adds human-authored inquiry actions, independent reviews and recorded outcomes, a reading and review agenda, labeled provenance traversal, and a paginated offline history ledger with exact source-gap excerpts. It also strengthens complete reference-closure validation, source replay and position-level assessment resolution. Structured DOCX/PDF extraction, exact local search, reviewed reanchoring, frame operations, configuration comparison and verified portable bundles remain available.
 
 The registry supports 19 immutable record kinds, including exact P3IF imports. Existing kinds retain their fields, defaults, `schema_version: "0.1"` envelopes and canonical identities. Bundles retain format `0.2`. These software contracts do not establish source truth, corpus completeness, ontology validity or scientific efficacy.

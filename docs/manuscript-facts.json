@@ -608,7 +608,7 @@
       "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
     },
     "software.version": {
-      "value": "0.3.0",
+      "value": "2026.12.30",
       "kind": "computed",
       "source": "Recomputed from pyproject.toml by tests/test_manuscript_facts.py"
     },

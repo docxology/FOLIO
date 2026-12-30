@@ -3,8 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "FOLIO",
   "description": "Frame-Oriented Library of Inquiry Objects",
-  "version": "0.3.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "2026.12.30",
+  "license": "https://github.com/docxology/FOLIO/blob/main/LICENSE",
   "codeRepository": "https://github.com/docxology/FOLIO",
   "author": [
     {
@@ -12,6 +12,5 @@
       "givenName": "Daniel Ari",
       "familyName": "Friedman"
     }
-  ],
-  "dateCreated": "2026-12-26"
+  ]
 }

@@ -488,6 +488,6 @@ A retained inquiry connects a quotation, the scope in which it was used, and the
 
 ### Software and study artifacts
 
-- Friedman, Daniel Ari. 2026. *FOLIO: Frame-Oriented Library of Inquiry Objects*. Software, version 0.3.0 with unreleased development additions. The printed edition links to the exact revision in the publicly viewable source repository. [Repository](https://github.com/docxology/FOLIO)
+- Friedman, Daniel Ari. 2026. *FOLIO: Frame-Oriented Library of Inquiry Objects*. Software, development version 2026.12.30 based on version 0.3.0. The printed edition links to the exact revision in the publicly viewable source repository. [Repository](https://github.com/docxology/FOLIO)
 - Friedman, Daniel Ari. 2026a. *P3IF interchange and comparison software*. Vendored interface revision `e3bf81e`. [Pinned interchange v1](https://github.com/docxology/p3if/blob/e3bf81edd60439a227d04a84f2505c31ca6138e7/docs/interchange.md) · [Pinned measurement methods](https://github.com/docxology/p3if/blob/e3bf81edd60439a227d04a84f2505c31ca6138e7/docs/manuscript/METHODS.md) · [Software citation file](https://github.com/docxology/p3if/blob/e3bf81edd60439a227d04a84f2505c31ca6138e7/CITATION.cff)
 - Gius, Evelyn, Jan Christoph Meister, Malte Meister, Immanuel von Detten, Marco Petris, and Stefanie Messner. 2026. *CATMA*. Software, concept DOI, which resolved to version 7.4.0 on 24 November 2026. [doi:10.5281/zenodo.1470118](https://doi.org/10.5281/zenodo.1470118)

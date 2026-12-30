@@ -66,7 +66,7 @@ wheels = [
 
 [[package]]
 name = "folio-inquiry"
-version = "0.3.0"
+version = "2026.12.30"
 source = { editable = "." }
 dependencies = [
     { name = "pydantic" },

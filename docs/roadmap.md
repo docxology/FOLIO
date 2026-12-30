@@ -12,7 +12,7 @@ The validation boundary now checks complete required reference closures and pend
 
 | Component | Released in 0.3.0 | Development version on `main` |
 | --- | --- | --- |
-| Software version | `0.3.0` | `0.3.0` with unreleased additions |
+| Software version | `0.3.0` | `2026.12.30` (unreleased) |
 | Record `schema_version` | `0.1` | `0.1` |
 | Bundle format | `0.2` | `0.2` |
 | Record kinds | 18 | 19, adding `p3if_import` |
@@ -20,7 +20,7 @@ The validation boundary now checks complete required reference closures and pend
 | P3IF workbench and citation replay | Absent | Present |
 | Inquiry inspection scope labels and coverage rows | Absent | Present, as derived views |
 
-Software version is `0.3.0`; bundle format remains `0.2`. The prior 15 persisted kinds retain their fields, defaults and `schema_version: "0.1"` canonical IDs. The three action kinds are additive, bringing the registry to 18 kinds. Parser versions identify their exact backend and extraction policy; a different backend is not silently treated as compatible.
+The release uses software version `0.3.0`; bundle format remains `0.2`. The prior 15 persisted kinds retain their fields, defaults and `schema_version: "0.1"` canonical IDs. The three action kinds are additive, bringing the registry to 18 kinds. Parser versions identify their exact backend and extraction policy; a different backend is not silently treated as compatible.
 
 ## Available on main
 

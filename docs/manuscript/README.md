@@ -15,7 +15,7 @@ The check fails on a typed number in prose, an unknown token, a fact unused acro
 
 ## Build the manuscript PDF
 
-FOLIO renders a single manuscript with the combined-PDF renderer from [docxology/template](https://github.com/docxology/template/tree/3c5a577b568e005406ff9521e8af1f55b557a7af). The build reads the [paper configuration](config.yaml) and prepares a disposable manuscript project from the pinned renderer, article, guides, and vector figures. The driver fills in the source revision and staged front-matter paths during the build. The article and both supplements share a table of contents, page sequence, and links between sections.
+FOLIO renders a single manuscript with the combined-PDF renderer from [the pinned Template renderer](https://github.com/docxology/template/tree/3c5a577b568e005406ff9521e8af1f55b557a7af). The build reads the [paper configuration](print.yaml) and prepares a disposable manuscript project from the pinned renderer, article, guides, and vector figures. The driver fills in the source revision and staged front-matter paths during the build. The article and both supplements share a table of contents, page sequence, and links between sections.
 
 Use Python 3.13 or later to run the FOLIO driver and a locked Python 3.14 environment for Template. Install Pandoc 3 and XeLaTeX from TeX Live with Latexmk and the packages required by the build. Provision the pinned public dependency in a separate directory once. [Template setup guide](https://github.com/docxology/template/blob/3c5a577b568e005406ff9521e8af1f55b557a7af/START_HERE.md)
 
@@ -41,7 +41,7 @@ Provisioning uses public dependencies. Rendering uses local source and a local t
 
 The build writes `FOLIO-Manuscript.pdf` on US Letter with half-inch text margins. The cover maps document citation and P3IF comparison into the FOLIO workspace. Four graphical abstracts occupy PDF pages 2 through 5, before the linked contents. PDF bookmarks reach the graphical abstracts and detailed article and supplement headings. Build from a clean, committed FOLIO checkout so links to repository material can point to immutable sources. [Reading the P3IF Cube](../frontmatter/p3if-cube.md) · [Citing a P3IF Graph Change](../frontmatter/p3if.md) · [Revising a Judgment with New Evidence](../frontmatter/inquiry.md) · [Exact Replay and Measured Performance](../frontmatter/verification.md)
 
-The cover byline lists the author, Active Inference Institute, ORCID, and DOI status. The [paper configuration](config.yaml) stores the bare identifier in `publication.doi`. The PDF cover links to that identifier when the field is present. Check the public DOI and release asset separately before citing a published edition. [Zenodo DOI reservation](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
+The cover byline lists the author, Active Inference Institute, ORCID, and DOI status. The [paper configuration](print.yaml) stores the bare identifier in `publication.doi`. The PDF cover links to that identifier when the field is present. Check the public DOI and release asset separately before citing a published edition. [Zenodo DOI reservation](https://help.zenodo.org/docs/deposit/describe-records/reserve-doi/)
 
 | Part | Contents |
 | --- | --- |
@@ -50,3 +50,29 @@ The cover byline lists the author, Active Inference Institute, ORCID, and DOI st
 | Supplement B · Records, Methods, and Reproduction | Runnable examples, study scoring, figure and PDF builds, architecture, record contracts, API, and evaluation methods |
 
 The Markdown pages linked above remain the editable sources for the supplements. [Figure regeneration](../figures/README.md)
+
+## Repository summary
+
+The six sections listed in [config.yaml](config.yaml) form a short development
+guide. The [print configuration](print.yaml) is reserved for the research
+article and its two supplements. Its source revision and front matter are
+resolved only by `docs/build_pdfs.py`.
+
+Use [Template](https://github.com/docxology/template/tree/5b3b6a1a2776081ba4a51c85a334b9bd4b985b96)
+at the linked revision with its locked environment, Pandoc, pandoc-crossref
+and TeX. From the Template root, register a fresh copy of a reviewed FOLIO
+commit as `projects/working/FOLIO`. Copy the tracked cover and architecture
+drawing without altering the originals.
+
+```sh
+project=projects/working/FOLIO
+mkdir -p "$project/output/figures"
+cp "$project/docs/figures/graphical-cover.png" "$project/docs/figures/architecture.png" "$project/output/figures/"
+cp "$project/docs/manuscript/figures/figure_registry.json" "$project/output/figures/"
+uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/FOLIO
+uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/FOLIO
+```
+
+Check `output/pdf/FOLIO_combined.pdf` and `output/web/index.html` under
+the registered project. Verify the section order, image sources and local
+links. Keep these readers separate from `FOLIO-Manuscript.pdf`.

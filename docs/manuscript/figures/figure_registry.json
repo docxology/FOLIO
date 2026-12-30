@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "figures": [
+    {
+      "figure_id": "architecture",
+      "filename": "architecture.png",
+      "label": "fig:architecture",
+      "path": "output/figures/architecture.png",
+      "caption": "Arrows show dependencies between retained records. The top row follows the source bytes and extracted text to a document and its exact quotation anchor. The inquiry row links selected sources and frames to a judgment and its attributed review successors. The command line, dashboard, and offline viewer read those retained records.",
+      "alt_text": "Arrows show dependencies between retained records. The top row follows the source bytes and extracted text to a document and its exact quotation anchor. The inquiry row links selected sources and frames to a judgment and its attributed review successors. The command line, dashboard, and offline viewer read those retained records.",
+      "source": "docs/figures/architecture.png",
+      "source_sha256": "7bddb9d31c2cd849f30c1a74bc76baaa353640cf6a478d901298887ebdfcc0ae"
+    }
+  ]
+}

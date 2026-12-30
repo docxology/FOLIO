@@ -1,8 +1,10 @@
 # Introduction
 
-`FOLIO` is a docxology repository. Frame-Oriented Library of Inquiry Objects
+A reviewer needs to know which words an assessment relied on and which
+version of the source contained them. FOLIO starts with local source bytes
+and a recorded extraction. A quotation points into that exact text.
+Assessments can then change without rewriting the original passage.
 
-The repository follows the docxology public-repository standard: documentation
-lives under `docs/`, manuscript sources under `docs/manuscript/`, API
-documentation under `docs/api/`, and verification is reproducible from the
-tracked tests and configuration.
+For a worked inquiry, begin with `examples/worked-inquiry.txt` and the
+[reproduction guide](https://github.com/docxology/FOLIO/blob/main/docs/reproducibility.md).
+The example uses a synthetic source. It shows what can be verified locally.
