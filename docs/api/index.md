@@ -92,7 +92,7 @@ round-trip a synthetic inspection entirely in memory. Its retained decision is
 `accepted`, but the unavailable review closure leaves the inspection `unreviewed`.
 
 ```sh
-python -B - <<'PY'
+python -B -c '
 from datetime import UTC, datetime
 
 from folio import record_id
@@ -132,5 +132,5 @@ inspection = ActionInspection(
 loaded = ActionInspection.model_validate_json(inspection.model_dump_json())
 print(loaded.reviews[0].decision, loaded.status, loaded.input_freshness)
 # accepted unreviewed current
-PY
+'
 ```

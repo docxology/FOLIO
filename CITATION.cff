@@ -2,8 +2,7 @@ cff-version: 1.2.0
 message: "Cite the paper for the methods and evaluation. Cite the software and exact source revision for computational use."
 type: software
 title: "FOLIO: Frame-Oriented Library of Inquiry Objects"
-version: 0.3.0
-date-released: "2026-11-06"
+version: "2026.12.30"
 authors:
   - family-names: Friedman
     given-names: Daniel Ari

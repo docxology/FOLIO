@@ -9,7 +9,7 @@ The current registry contains 19 kinds. The released 0.3 set includes the follow
 - `frame_operation`, `frame_operation_review`, `reanchor_proposal`, and `reanchor_review`
 - `inquiry_action`, `inquiry_action_review`, and `inquiry_action_outcome`
 
-The P3IF integration adds `p3if_import`. Existing record encodings remain valid. The distribution version `0.3.0`, persisted record envelope `0.1`, and portable bundle format `0.2` identify separate contracts.
+The P3IF integration adds `p3if_import`. Existing record encodings remain valid. The distribution version `2026.12.30`, persisted record envelope `0.1`, and portable bundle format `0.2` identify separate contracts.
 
 ## Source and anchor
 

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## [2026.12.30] (planned)
+
+- Use a calendar version for development while keeping the software release and paper citation distinct.
+- Separate the repository summary from the full print edition so the summary can be read in PDF and HTML.
+
+- Point CodeMeta readers to FOLIO's proprietary license and check it against the package and citation metadata.
+
 - Regroup the article and technical supplements around evidence, worked inquiries, evaluation, and reproduction. Restyle the figures in black, white, and red, and condense the cover byline with a Zenodo DOI status.
 
 - Redesign the cover, add standalone graphical abstracts on P3IF, inquiry revision, and evaluation before the contents, and restore red PDF hyperlinks. Refine the article's section titles, evidence comparisons, and scholarly references.

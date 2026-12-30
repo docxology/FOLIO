@@ -9,7 +9,7 @@ From a checkout, build and install the wheel into a separate environment on Linu
 ```sh
 uv build --wheel
 uv venv --python 3.13 .folio/installed
-uv pip install --python .folio/installed/bin/python dist/folio_inquiry-0.3.0-py3-none-any.whl
+uv pip install --python .folio/installed/bin/python dist/folio_inquiry-2026.12.30-py3-none-any.whl
 .folio/installed/bin/folio demo --workspace .folio/installed-demo
 .folio/installed/bin/folio verify --workspace .folio/installed-demo
 ```

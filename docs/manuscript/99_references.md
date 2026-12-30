@@ -1,4 +1,5 @@
 # References
 
-The bibliography is maintained in `references.bib` (repository citation,
-docxology/template, and software citation principles).
+The entries below come from `docs/manuscript/references.bib`. The software
+citation identifies FOLIO. The rendering reference identifies the Template
+project used to prepare this guide [@docxology_template].
