@@ -1,5 +1,6 @@
 """Operation-owned replay reuse and used-object interference detection."""
 
+from importlib.metadata import version
 from pathlib import Path
 from typing import Literal, assert_never
 
@@ -158,6 +159,18 @@ def test_cached_extraction_cannot_authorize_different_parser_provenance(tmp_path
         _ = verification.document(document)
         with pytest.raises(SourceUnavailableError):
             _ = verification.document(future)
+
+
+def test_pdf_extraction_policy_matches_the_exact_installed_release() -> None:
+    assert ParserProvenance(name="folio.pdf.pypdf", version="7.2.0-policy1") == PDF_PARSER
+    assert version("pypdf") == "7.2.0"
+    source_parsers.require_replay_backend(PDF_PARSER)
+
+
+def test_original_pdf_records_are_not_reinterpreted_by_the_new_backend() -> None:
+    original = ParserProvenance(name="folio.pdf.pypdf", version="7.0.0-policy1")
+    with pytest.raises(SourceUnavailableError, match=r"pypdf==7\.0\.0"):
+        _ = replay_source(b"%PDF-1.7", original, IngestLimits())
 
 
 def test_unavailable_backend_has_a_typed_outcome(monkeypatch: pytest.MonkeyPatch) -> None:

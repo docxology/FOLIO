@@ -558,7 +558,7 @@
       "source": "Asserted on every run by examples/worked_inquiry.py and tests/test_inquiry_scope.py"
     },
     "pdf.pin": {
-      "value": "7.0.0",
+      "value": "7.2.0",
       "kind": "computed",
       "source": "Recomputed from pyproject.toml by tests/test_manuscript_facts.py"
     },

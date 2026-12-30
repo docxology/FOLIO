@@ -28,7 +28,14 @@ Use the intake receipt's exact Document ID as input to `outline` and `validate`.
 
 ## Extraction policies
 
-UTF-8 text/Markdown remains exact, including CRLF and combining characters. No normalization or inferred sentence splitting changes offsets. File intake checks that the input's identity and version stay stable while it reads the bytes. DOCX extracts paragraphs from the main document body and tables in document order, joining adjacent runs and retaining tabs/breaks under the recorded policy. Header/footer, drawing and other unsupported story content is reported explicitly. PDF extracts each page's text layer using exactly `pypdf==7.0.0`. Page text is separated by `\n\f\n`, with `pdf/page/N` locators. Empty pages are unavailable regions. Entirely empty text layers, encrypted PDFs, and malformed PDFs fail explicitly. Extraction depends on the text layer. Images, reconstructed mathematics, and visual reading order are outside the extraction contract.
+New PDF records identify their parser as `folio.pdf.pypdf` with version `7.2.0-policy1`.
+For records created with `7.0.0-policy1`, use the original locked FOLIO
+environment from commit `b6e99f1e5e06`.
+This version reports the older backend as unavailable. To use the current
+extractor, import the original PDF as a new record and verify its anchors.
+Keep the original record and citation history intact.
+
+UTF-8 text/Markdown remains exact, including CRLF and combining characters. No normalization or inferred sentence splitting changes offsets. File intake checks that the input's identity and version stay stable while it reads the bytes. DOCX extracts paragraphs from the main document body and tables in document order, joining adjacent runs and retaining tabs/breaks under the recorded policy. Header/footer, drawing and other unsupported story content is reported explicitly. PDF extracts each page's text layer using exactly `pypdf==7.2.0`. Page text is separated by `\n\f\n`, with `pdf/page/N` locators. Empty pages are unavailable regions. Entirely empty text layers, encrypted PDFs, and malformed PDFs fail explicitly. Extraction depends on the text layer. Images, reconstructed mathematics, and visual reading order are outside the extraction contract.
 
 Extracted PDF text follows the text layer, which can differ from the order a reader sees. A tested synthetic page draws a footnote, “Observed only in adults.”, lower on the page and earlier in the content stream than the sentence it limits, “Recovery improved after treatment.” The extraction returns the footnote first. Both anchors replay exactly and carry the locator `pdf/page/1`, which names the page and no position on it. Check the visual context of a quotation in the original file before relying on the order of two extracted passages. Three outcomes stay separate: an unsupported region inside an accepted file is reported as an unavailable region, a file the policy refuses publishes no document, and a search that finds nothing in accepted text is a valid empty result.
 

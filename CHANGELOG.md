@@ -4,6 +4,9 @@
 
 ## [2026.12.30] (planned)
 
+- Pin pypdf 7.2.0 for new PDF records. Preserve the parser identities of existing
+  records and require the original environment to replay 7.0.0 extractions.
+
 - Use a calendar version for development while keeping the software release and paper citation distinct.
 - Separate the repository summary from the full print edition so the summary can be read in PDF and HTML.
 

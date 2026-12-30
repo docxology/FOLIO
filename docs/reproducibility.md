@@ -15,7 +15,7 @@ uv run --frozen pytest
 folio_run=$(cd "$(mktemp -d)" && pwd -P)
 ```
 
-The first checks cover the hydrated prose and software contracts. PDF citation replay uses the retained parser identity and the pinned `pypdf` release 7.0.0. The focused tests exercise repeated quotations, parser versions, source changes, unavailable inputs, and inquiry coverage. They compare completed cold and warm outputs and check that an input changed during replay cannot support a successful result. [Source extraction policies](sources.md#extraction-policies) · [Byte closure and citation contracts](contracts.md) · [Vendored P3IF canonicalization](https://github.com/docxology/p3if/blob/e3bf81edd60439a227d04a84f2505c31ca6138e7/src/p3if/interchange.py)
+The first checks cover the hydrated prose and software contracts. PDF citation replay uses the retained parser identity and the pinned `pypdf` release 7.2.0. The focused tests exercise repeated quotations, parser versions, source changes, unavailable inputs, and inquiry coverage. They compare completed cold and warm outputs and check that an input changed during replay cannot support a successful result. [Source extraction policies](sources.md#extraction-policies) · [Byte closure and citation contracts](contracts.md) · [Vendored P3IF canonicalization](https://github.com/docxology/p3if/blob/e3bf81edd60439a227d04a84f2505c31ca6138e7/src/p3if/interchange.py)
 
 ```sh
 uv run --frozen pytest tests/test_source_verification.py \
