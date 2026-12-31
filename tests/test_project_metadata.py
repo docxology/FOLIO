@@ -25,7 +25,7 @@ def test_codemeta_points_to_the_proprietary_license() -> None:
     assert "All rights reserved" in terms
     assert "FOLIO software is proprietary" in terms
     assert project["license"] == "LicenseRef-Proprietary"
-    assert f"license: {project['license']}" in citation
+    assert not any(line.startswith("license:") for line in citation)
     assert codemeta["license"] == f"{codemeta['codeRepository']}/blob/main/LICENSE"
     assert f'license-url: "{codemeta["license"]}"' in citation
 
