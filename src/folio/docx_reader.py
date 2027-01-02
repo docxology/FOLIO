@@ -11,6 +11,9 @@ from folio.source_docx_package import read_docx_package
 from folio.source_models import ParserProvenance
 
 DOCX_PARSER: Final = ParserProvenance(
+    name="folio.docx.expat", version=f"{pyexpat.EXPAT_VERSION}-policy3"
+)
+DOCX_POLICY2_PARSER: Final = ParserProvenance(
     name="folio.docx.expat", version=f"{pyexpat.EXPAT_VERSION}-policy2"
 )
 DOCX_POLICY1_PARSER: Final = ParserProvenance(
@@ -25,6 +28,7 @@ class _Body:
     """Mutable extraction buffers held by one deterministic traversal."""
 
     limits: IngestLimits
+    preserve_paragraph_properties: bool
     pieces: list[str] = field(default_factory=list)
     regions: list[SourceRegion] = field(default_factory=list)
     limitations: set[str] = field(default_factory=set)
@@ -71,7 +75,9 @@ class _Body:
             for child in element:
                 visit(child)
 
-        visit(node)
+        for child in node:
+            if self.preserve_paragraph_properties or child.tag != f"{_WORD}pPr":
+                visit(child)
         value = "".join(parts)
         separator = "\n" if self.pieces else ""
         start = self.lengths[0] + len(separator)
@@ -108,10 +114,12 @@ class _Body:
             self.unavailable(path, f"unsupported_body_element:{local}")
 
 
-def extract_docx(data: bytes, limits: IngestLimits) -> ExtractedSource:
-    """Read an identified OOXML package using shared archive safety rules."""
+def extract_docx(
+    data: bytes, limits: IngestLimits, *, preserve_paragraph_properties: bool = False
+) -> ExtractedSource:
+    """Read an OOXML package, preserving older extraction only for replay."""
     package = read_docx_package(data, limits)
-    result = _Body(limits)
+    result = _Body(limits, preserve_paragraph_properties=preserve_paragraph_properties)
     result.limitations.update({"layout_and_pagination_unavailable", "numbering_not_rendered"})
     result.blocks(package.body, "/word/document.xml/body")
     for name, index in package.external_relations:
@@ -120,7 +128,7 @@ def extract_docx(data: bytes, limits: IngestLimits) -> ExtractedSource:
         result.unavailable("/" + name, "unsupported_story")
     return ExtractedSource(
         text="".join(result.pieces),
-        parser=DOCX_PARSER,
+        parser=DOCX_POLICY2_PARSER if preserve_paragraph_properties else DOCX_PARSER,
         regions=tuple(result.regions),
         limitations=tuple(sorted(result.limitations)),
     )

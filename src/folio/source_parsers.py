@@ -5,7 +5,7 @@ from importlib.metadata import PackageNotFoundError, version
 from typing import Final, Literal, assert_never
 
 from folio.contracts import FolioError
-from folio.docx_reader import DOCX_PARSER, DOCX_POLICY1_PARSER, extract_docx
+from folio.docx_reader import DOCX_PARSER, DOCX_POLICY1_PARSER, DOCX_POLICY2_PARSER, extract_docx
 from folio.extraction_models import ExtractedSource, IngestLimits, SourceRegion
 from folio.pdf_reader import (
     BACKEND_UNAVAILABLE,
@@ -40,7 +40,13 @@ def _utf8_extraction(data: bytes) -> ExtractedSource:
     )
 
 
-def parse_source(data: bytes, source_format: SourceFormat, limits: IngestLimits) -> ExtractedSource:
+def parse_source(
+    data: bytes,
+    source_format: SourceFormat,
+    limits: IngestLimits,
+    *,
+    preserve_docx_paragraph_properties: bool = False,
+) -> ExtractedSource:
     """Identify supported structured bytes before invoking their bounded parser."""
     if len(data) > limits.max_input_bytes:
         msg = "Source exceeds input byte budget"
@@ -55,7 +61,9 @@ def parse_source(data: bytes, source_format: SourceFormat, limits: IngestLimits)
             if not data.startswith(b"PK\x03\x04"):
                 msg = "Supported source formats require a valid DOCX package signature"
                 raise FolioError(msg)
-            return extract_docx(data, limits)
+            return extract_docx(
+                data, limits, preserve_paragraph_properties=preserve_docx_paragraph_properties
+            )
         case ".pdf":
             if not data.startswith(b"%PDF-"):
                 msg = "Supported source formats require a valid PDF signature"
@@ -69,7 +77,7 @@ def require_replay_backend(parser: ParserProvenance) -> None:
     """Refuse provenance whose recorded backend is not available in this runtime."""
     if parser == UTF8_PARSER:
         return
-    if parser in (DOCX_PARSER, DOCX_POLICY1_PARSER):
+    if parser in (DOCX_PARSER, DOCX_POLICY1_PARSER, DOCX_POLICY2_PARSER):
         if pyexpat.version_info < (2, 7, 2):
             msg = "DOCX XML backend unavailable: Expat >= 2.7.2 required"
             raise SourceUnavailableError(msg)
@@ -97,7 +105,7 @@ def replay_source(data: bytes, parser: ParserProvenance, limits: IngestLimits) -
         return _utf8_extraction(data)
     if parser == DOCX_PARSER:
         return parse_source(data, ".docx", limits)
-    if parser == DOCX_POLICY1_PARSER:
-        extracted = parse_source(data, ".docx", limits)
+    if parser in (DOCX_POLICY1_PARSER, DOCX_POLICY2_PARSER):
+        extracted = parse_source(data, ".docx", limits, preserve_docx_paragraph_properties=True)
         return extracted.model_copy(update={"parser": parser})
     return parse_source(data, ".pdf", limits)
