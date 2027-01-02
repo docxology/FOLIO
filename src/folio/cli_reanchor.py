@@ -6,20 +6,14 @@ from typing import Annotated, Final
 import typer
 
 from folio.cli_context import LIBRARY, WorkspaceOption, emit, open_workspace
-from folio.contracts import Hash, Record
 from folio.reanchor import propose_reanchor, review_reanchor
-from folio.reanchor_models import ReanchorProposal, ReanchorReviewSpec
+from folio.reanchor_models import ReanchorProposalReceipt, ReanchorReviewSpec
+
+__all__ = ["ReanchorProposalReceipt", "propose_command", "reanchor_app", "review_command"]
 
 reanchor_app: Final = typer.Typer(
     no_args_is_help=True, help="Propose exact matches and retain explicit independent reviews."
 )
-
-
-class ReanchorProposalReceipt(Record):
-    """Identity and actual immutable candidate proposal saved by a command."""
-
-    proposal_id: Hash
-    proposal: ReanchorProposal
 
 
 @reanchor_app.command("propose")

@@ -63,6 +63,13 @@ class ReanchorProposal(Record):
         return self
 
 
+class ReanchorProposalReceipt(Record):
+    """Identity and actual immutable candidate proposal saved by a command."""
+
+    proposal_id: Hash
+    proposal: ReanchorProposal
+
+
 class ReanchorReviewSpec(Record):
     """An explicit candidate choice, reviewer, rationale and aware decision time."""
 

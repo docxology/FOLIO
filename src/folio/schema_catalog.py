@@ -64,7 +64,7 @@ from folio.p3if_models import (
     P3IFPreview,
     P3IFTransition,
 )
-from folio.reanchor_models import ReanchorReceipt, ReanchorReviewSpec
+from folio.reanchor_models import ReanchorProposalReceipt, ReanchorReceipt, ReanchorReviewSpec
 from folio.records import MODELS
 from folio.report_models import Report
 from folio.search import LiteralSearchResult
@@ -124,6 +124,7 @@ SCHEMA_MODELS: Final[tuple[type[BaseModel], ...]] = (
     OperationInspection,
     ConfigurationComparison,
     ReanchorReviewSpec,
+    ReanchorProposalReceipt,
     ReanchorReceipt,
     LiteralSearchResult,
     IngestLimits,

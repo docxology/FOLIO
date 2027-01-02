@@ -152,6 +152,7 @@ def test_schema_export_reproduces_committed_schemas(tmp_path: Path) -> None:
     assert result.exit_code == 0, result.stderr
     generated = {path.name: path.read_bytes() for path in output.iterdir()}
     assert len(generated) >= 80
+    assert "reanchorproposalreceipt.schema.json" in generated
     assert all(not name.startswith(".") for name in generated)
     assert set(generated) == {path.name for path in committed.iterdir()}
     differing = {
