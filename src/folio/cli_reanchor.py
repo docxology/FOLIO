@@ -9,6 +9,8 @@ from folio.cli_context import LIBRARY, WorkspaceOption, emit, open_workspace
 from folio.reanchor import propose_reanchor, review_reanchor
 from folio.reanchor_models import ReanchorProposalReceipt, ReanchorReviewSpec
 
+__all__ = ["ReanchorProposalReceipt", "propose_command", "reanchor_app", "review_command"]
+
 reanchor_app: Final = typer.Typer(
     no_args_is_help=True, help="Propose exact matches and retain explicit independent reviews."
 )
