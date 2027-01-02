@@ -50,10 +50,9 @@ def test_unsafe_policy1_input_fails_hardened_admission() -> None:
 def test_docx_paragraph_tab_stops_keep_old_offsets_only_on_replay(
     legacy_parser: ParserProvenance,
 ) -> None:
-    data = docx_bytes(
-        '<w:p><w:pPr><w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs></w:pPr>'
-        "<w:r><w:t>Alpha</w:t><w:tab/><w:t>Beta</w:t></w:r></w:p>"
-    )
+    properties = '<w:pPr><w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs></w:pPr>'
+    run = "<w:r><w:t>Alpha</w:t><w:tab/><w:t>Beta</w:t></w:r>"
+    data = docx_bytes(f"<w:p>{properties}{run}</w:p>")
 
     legacy = replay_source(data, legacy_parser, DEFAULT_INGEST_LIMITS)
     current = parse_source(data, ".docx", DEFAULT_INGEST_LIMITS)
