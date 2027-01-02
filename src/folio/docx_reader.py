@@ -1,6 +1,7 @@
 """Deterministic DOCX body/table extraction without rendering or external content."""
 
 import pyexpat
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Final
 from xml.etree.ElementTree import Element
@@ -52,6 +53,13 @@ class _Body:
         self.regions.append(SourceRegion(locator=locator, available=False, reason=reason))
         self.limitations.add(reason)
 
+    def _paragraph_children(self, node: Element) -> Iterator[Element]:
+        return (
+            child
+            for child in node
+            if self.preserve_paragraph_properties or child.tag != f"{_WORD}pPr"
+        )
+
     def paragraph(self, node: Element, locator: str) -> None:
         parts: list[str] = []
 
@@ -75,9 +83,8 @@ class _Body:
             for child in element:
                 visit(child)
 
-        for child in node:
-            if self.preserve_paragraph_properties or child.tag != f"{_WORD}pPr":
-                visit(child)
+        for child in self._paragraph_children(node):
+            visit(child)
         value = "".join(parts)
         separator = "\n" if self.pieces else ""
         start = self.lengths[0] + len(separator)
